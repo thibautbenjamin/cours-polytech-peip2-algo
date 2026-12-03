@@ -145,7 +145,7 @@
 }]]>
 </html:code></html:pre>
 Bien sûr, si l'on ne complète pas la fonction de fusion de manière adéquate, notre algorithme récursif ne va pas trier le tableau. Cependant, cela va nous permettre de bien comprendre la structure de la récursion.
-<html:ol><html:li>Ecrire un algorithme <html:code>triFusionRec</html:code> qui prend en entrée un tableau et deux indices, et qui effectue le tri fusion, en appelant la fausse fonction de fusion (donc qui pour l'instant ne trie pas le tableau, mais met en place le principe récursif du tri fusion).</html:li>
+<html:ol><html:li>Ecrire un algorithme <html:code>triFusionRec</html:code> qui prend en entrée un tableau et deux indices, et qui effectue le tri fusion, en appelant la fausse fonction de fusion (donc qui pour l'instant ne trie pas le tableau, mais met en place le principe récursif du tri fusion). On utilisera la <fr:link href="/cours-polytech-peip2-algo/007U/" title="Représebtation d'une portion de tableau" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/007U/" display-uri="007U" type="local">convetion</fr:link>.</html:li>
 <html:li>Ecrire une fonction <html:code>triFusion</html:code> qui prend en entrée un entier <html:code>n</html:code> et un tableau de taille <html:code>n</html:code> et qui appelle <html:code>triFusionRec</html:code> avec les bons indices pour parcourir l'ensemble du tableau.</html:li>
 <html:li>Tester la fonction <html:code>triFusion</html:code> sur quelques exemples. Que fait elle?.</html:li>
 <html:li>Ajouter une ligne d'affichage (avec <html:code>cout</html:code>) à votre fonction <html:code>triFusionRec</html:code> de manière à suivre les appels récursifs et leurs arguments.</html:li>

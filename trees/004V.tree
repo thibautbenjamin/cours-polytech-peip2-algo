@@ -13,7 +13,7 @@ void fusion (int tab[], int i, int j, int k){
 }
 Bien sûr, si l'on ne complète pas la fonction de fusion de manière adéquate, notre algorithme récursif ne va pas trier le tableau. Cependant, cela va nous permettre de bien comprendre la structure de la récursion.
 \ol{
-\li{Ecrire un algorithme \code{triFusionRec} qui prend en entrée un tableau et deux indices, et qui effectue le tri fusion, en appelant la fausse fonction de fusion (donc qui pour l'instant ne trie pas le tableau, mais met en place le principe récursif du tri fusion).}
+\li{Ecrire un algorithme \code{triFusionRec} qui prend en entrée un tableau et deux indices, et qui effectue le tri fusion, en appelant la fausse fonction de fusion (donc qui pour l'instant ne trie pas le tableau, mais met en place le principe récursif du tri fusion). On utilisera la [convetion](007U).}
 \li{Ecrire une fonction \code{triFusion} qui prend en entrée un entier \code{n} et un tableau de taille \code{n} et qui appelle \code{triFusionRec} avec les bons indices pour parcourir l'ensemble du tableau.}
 \li{Tester la fonction \code{triFusion} sur quelques exemples. Que fait elle?.}
 \li{Ajouter une ligne d'affichage (avec \code{cout}) à votre fonction \code{triFusionRec} de manière à suivre les appels récursifs et leurs arguments.}
