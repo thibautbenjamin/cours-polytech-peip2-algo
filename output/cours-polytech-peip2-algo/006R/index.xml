@@ -301,17 +301,14 @@ Pensez à la manière dont s'exécute le programme, prenez un exemple et essayez
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006K/" title="Preuves d'implémentations du tri par insertion" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006K/" display-uri="006K" type="local">TP1</fr:link></html:strong>: Preuves d'implémentations du tri par insertion</html:p>
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006Q/" title="Preuves d'implémentations du tri par sélection" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006Q/" display-uri="006Q" type="local">TP2</fr:link></html:strong>: Preuves d'implémentations du tri par sélection</html:p>
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006R/" title="Preuves d'implémentations du tri par sélection" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006R/" display-uri="006R" type="local">TP3 (Bonus)</fr:link></html:strong>: Preuves d'implémentations du tri fusion</html:p>
-            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmia6mboh2uhqcfuuuv6x3sd35has7ftzm42eujmhvyftnuhru5vje4.pdf">Sujet d'examen</html:a></html:span></html:strong> 🔒</html:p>
             <html:p>
-              <html:strong>
-                <html:span class="link local">
-                  <html:a href="/cours-polytech-peip2-algo/bafkrmih6r65z76fd4peasn2d34dw3ktta3mod6xdtliyppif6f3yr3bk6u.pdf">Sujet d'examen annexe</html:a>
-                </html:span>
-              </html:strong>
+              <html:strong>Receuil d'examens</html:strong>
             </html:p>
-            <html:strong>
-              <fr:link href="https://www.why3.org/try/?name=isqrt.c&amp;lang=micro-C&amp;code=A2voidyincrementerTableau" type="external">fichier Wh3</fr:link>
-            </html:strong>
+            <html:p>
+              <html:span class="link local">
+                <html:a href="/cours-polytech-peip2-algo/bafkrmicq4e6gtlk4ucexdkxcweqgphak26imq52msp6llr6vpy576uu7dy.pdf">2025-2026</html:a>
+              </html:span>
+            </html:p>
           </fr:mainmatter>
         </fr:tree>
       </fr:mainmatter>

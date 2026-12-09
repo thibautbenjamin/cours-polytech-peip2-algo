@@ -113,7 +113,7 @@
 
 \title{Introduction à la vérification de programmes}
 \subtitle{Polytech Paris-Saclay, PEIP 2, Informatique Option S3}
-\author{Thibaut Benjamin, Henri Saudubray, Philippe Volte--Vieira}
+\author{Thibaut Benjamin, Ma\"iga Saudubray, Philippe Volte--Vieira}
 \date{11 Décembre 2025}
 \institute{Cours 1}
 \begin{document}
@@ -256,7 +256,7 @@
   La quantité \lstinline|10-i| est toujours positive et décroit à chaque passage
   au point où le variant est indiqué.
 
-  \onslide<2->\alert{\href{https://www.why3.org/try/?name=test.c&lang=micro-C&code=A1int2main7HI7J1forA7npzi7yz07wq7x010qqA7KKI7L7OO15variantoA7sAonD79H4returnjqNq}{Démonstration avec Why3}}
+  \onslide<2->\alert{\href{https://why3.org/try/?name=test.c&lang=micro-C&code=A1int2main7HI7H1for7npzi7yz07wq7x010qqA7KKI7J7OO15variantoA7sAonH4printfA7Hh4valeur0deo7v7kAzd7Brp7IwF79H4returnagNq}{Démonstration avec Why3}}
 \end{frame}
 
 \begin{frame}
@@ -266,8 +266,30 @@
   La quantité \lstinline|10-i| est toujours positive mais ne décroit pas à
   chaque passage.
 
-  \onslide<2->\alert{\href{https://www.why3.org/try/?name=test.c&lang=micro-C&code=A1int2main7HI7J1forA7npzi7yz07wq7x010qqA7KKI7L7OO15variantoA7sAonHsA7MMwD79H4returnioNq}{Démonstration avec Why3}}
+  \onslide<2->\alert{\href{https://why3.org/try/?name=test.c&lang=micro-C&code=A1int2main7HI7H1for7npzi7yz07wq7x010qqA7KKI7J7OO1B5varianto7sonHsksAqAz1pF79H4returnhqNq}{Démonstration avec Why3}}
 \end{frame}
+
+\begin{frame}
+  \frametitle{Que déduire quand Why3 ne prouve pas un variant?}
+
+  \begin{itemize}
+  \item<1-> Dans l'exemple précédent, on avait un programme qui ne terminait
+    pas, et Why3 n'arrivait pas à confirmer le variant proposé.
+
+  \item<2-> Cependant, ce n'est pas parce que Why3 ne peut pas prouver votre
+    variant que nécessairement le programme ne termine pas
+
+    \begin{itemize}
+    \item Il est possible que le variant que vous avez proposé n'est pas bon,
+      mais qu'il existe un autre variant correct permettant de prouver le
+      programme.
+    \item Il est possible que le variant soit un variant valide, mais que Why3
+      ne puisse pas le prouver malgré tout.
+    \end{itemize}
+  \end{itemize}
+
+\end{frame}
+
 
 \begin{frame}
   \frametitle{Affichage des valeurs d'un tableau}
