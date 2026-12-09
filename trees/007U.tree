@@ -1,0 +1,9 @@
+\title{Représebtation d'une portion de tableau}
+\author{thibautbenjamin}
+\import{basemacros}
+\taxon{Convention}
+\date{2026-12-03T10:06:24Z}
+
+
+\p{Pour représenter une portion de tableau, on utilise deux indices que l'on appelle #{i} et #{j}. La portion représentée correspond à la plage d'indices #{[i,\ldots,j-1]}. En d'autre termes, l'indice de gauche est toujours inclus et l'indice de droite est toujours exclus.}
+
