@@ -157,20 +157,26 @@ Ce document est un cours d'algorithmique pour la deuxième année de prépa int�
           </fr:frontmatter>
           <fr:mainmatter>
             <html:p>Cette page est consacrée au matériel du cours d'option informatique qui fait suite au cours d'informatique du semestre 3. Ce cours constitue une petite introduction au sujet de la vérification de programmes.</html:p>
-            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmieagbkhfr3uklxb6gs3mhkq3lzphqecpbhr2wucpwysw3kox7a3lq.pdf">Cours 1</html:a></html:span></html:strong>: Présentation, et terminaison des boucles</html:p>
-            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmig4z5ce4e264rvqcjc76e4bi4itpnuu3m7xq7r432wmbs2x57ehby.pdf">Cours 2</html:a></html:span></html:strong>: Contrats de fonctions et terminaison des fonctions récursives</html:p>
-            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmidm6lfhkkjxhrlc5yszm6d4nkd763rp7maw7wqt7gwbd46urlakvy.pdf">Cours 3</html:a></html:span></html:strong>: Invariants de boucles et preuves de programmes itératifs</html:p>
+            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmiddmiw6mng2ytwl5wqyfro2ne4fokb224kqdyy45zuwrrsyc5nwya.pdf">Cours 1</html:a></html:span></html:strong>: Présentation, et terminaison des boucles</html:p>
+            <html:p><html:strong>Cours 2</html:strong>: Contrats de fonctions et terminaison des fonctions récursives</html:p>
+            <html:p><html:strong>Cours 3</html:strong>: Invariants de boucles et preuves de programmes itératifs</html:p>
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006K/" title="Preuves d'implémentations du tri par insertion" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006K/" display-uri="006K" type="local">TP1</fr:link></html:strong>: Preuves d'implémentations du tri par insertion</html:p>
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006Q/" title="Preuves d'implémentations du tri par sélection" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006Q/" display-uri="006Q" type="local">TP2</fr:link></html:strong>: Preuves d'implémentations du tri par sélection</html:p>
             <html:p><html:strong><fr:link href="/cours-polytech-peip2-algo/006R/" title="Preuves d'implémentations du tri par sélection" uri="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/006R/" display-uri="006R" type="local">TP3 (Bonus)</fr:link></html:strong>: Preuves d'implémentations du tri fusion</html:p>
             <html:p>
-              <html:strong>Receuil d'examens</html:strong>
+              <html:strong>Receuil d'examens:</html:strong>
             </html:p>
             <html:p>
               <html:span class="link local">
                 <html:a href="/cours-polytech-peip2-algo/bafkrmicq4e6gtlk4ucexdkxcweqgphak26imq52msp6llr6vpy576uu7dy.pdf">2025-2026</html:a>
               </html:span>
             </html:p>
+            <html:p>
+              <html:strong>Slides des années précédentes</html:strong>
+            </html:p>
+            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmieagbkhfr3uklxb6gs3mhkq3lzphqecpbhr2wucpwysw3kox7a3lq.pdf">Cours 1</html:a></html:span></html:strong>: Présentation, et terminaison des boucles</html:p>
+            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmig4z5ce4e264rvqcjc76e4bi4itpnuu3m7xq7r432wmbs2x57ehby.pdf">Cours 2</html:a></html:span></html:strong>: Contrats de fonctions et terminaison des fonctions récursives</html:p>
+            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmidm6lfhkkjxhrlc5yszm6d4nkd763rp7maw7wqt7gwbd46urlakvy.pdf">Cours 3</html:a></html:span></html:strong>: Invariants de boucles et preuves de programmes itératifs</html:p>
           </fr:mainmatter>
         </fr:tree>
         <fr:tree show-metadata="true" expanded="false" toc="false" numbered="false">
@@ -195,6 +201,7 @@ Ce document est un cours d'algorithmique pour la deuxième année de prépa int�
             <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmidcd7emct4hkd7i2cvbbvxhh5nk3pib3x6voeo7iruvop6vicw3bi.pdf">Amphi 1</html:a></html:span></html:strong>: Introduction et rappels de <fr:resource hash="9fd1e57f01dc7c94ca6f284db6e1aabb"><fr:resource-content><html:img src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg" /></fr:resource-content><fr:resource-source type="latex" part="preamble"><![CDATA[\newcommand {\CC }{C\nolinebreak \hspace {-.05em}\raisebox {.4ex}{\tiny \bf  +}\nolinebreak \hspace {-.10em}\raisebox {.4ex}{\tiny \bf  +}}]]></fr:resource-source><fr:resource-source type="latex" part="body"><![CDATA[\CC ]]></fr:resource-source></fr:resource></html:p>
             <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmihpsfkhrbamxtxkx3wkhma5zzdhmu365ovgrmtiilpriu3zxculhi.pdf">Amphi 2</html:a></html:span></html:strong>: Les bases de la complexité et premiers algorithmes de tri</html:p>
             <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmifjgtk4qdwdq7ojlcao2yc4j7vs3krqmonjnly5cxttolzebhz2ri.pdf">Amphi 3</html:a></html:span></html:strong>: Récursivité et complexité des fonctions récursives</html:p>
+            <html:p><html:strong><html:span class="link local"><html:a href="/cours-polytech-peip2-algo/bafkrmihu6st7y7zd4gdurtgyncqgpv5m4zs7af3jpmyviibpzblgtmojse.pdf">Amphi 4</html:a></html:span></html:strong>: Sujets d'algorithmique plus avancés</html:p>
             <html:p>
               <html:strong>Slides des années précédentes:</html:strong>
             </html:p>
