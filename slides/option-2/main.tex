@@ -102,8 +102,8 @@
 
 \title{Introduction à la vérification de programmes}
 \subtitle{Polytech Paris-Saclay, PEIP 2, Informatique Option S3}
-\author{Thibaut Benjamin, Henri Saudubray, Philippe Volte--Vieira}
-\date{18 Décembre 2025}
+\author{Thibaut Benjamin, Maiga Saudubray, Philippe Volte--Vieira}
+\date{17 Décembre 2026}
 \institute{Cours 2}
 \begin{document}
 
@@ -114,8 +114,8 @@
   \frametitle{Format et date de l'Examen}
   \begin{itemize}
   \item Examen de 1h30 (2h pour les tiers-temps)
-  \item Le 9 Janvier 2026
-  \item Au format TP, avec des exercices type
+  \item Le 15 Janvier 2026
+  \item Au format TP, avec des exercices type en Why3
   \end{itemize}
 \end{frame}
 
@@ -158,7 +158,7 @@
 
   \slideinputlisting{code/exemple1.cpp}
 
-  \href{https://www.why3.org/try/?name=test.c&lang=micro-C&code=A7Ou5renvoie0le5dernier5element0du5tableauN1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7H4returnr72nA7sAz17YwN79N}{\alert{Démo
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J4returnr72nA7sAz17YwN79CB}{\alert{Démo
       en Why3}}
 
   \begin{itemize}
@@ -179,13 +179,13 @@
     vraies
 
 
-    \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7Ou5renvoie0le5dernier5element0du5tableauN1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO16requiresz17Ryls4lengthjl7IwF4returnr72mA7sAk7YwN79N}{\alert{Démo}}
+    \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO1B6requiresz17Ryls4lengthjl7IwH4returnr72mA7sAk7YwN79CB}{\alert{Démo}}
 
     \vspace{-1cm}
 
   \item A chaque appel de la fonction, il faut prouver les préconditions
 
-    \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7Ou5renvoie0le5dernier5element0du5tableauN1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO16requiresz17Ryls4lengthjl7IwF4returnr72mA7sAk7YwN79NNe2main7HI7JrkBkz5mHqqz0747y0107wHnAngnnz9nHnnz2nnz8nHnnz3nnz7nHnnz4nnz6nHcuDpuGASh7rhRHRYiNT}{\alert{Démo}}
+    \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO1B6requiresz17Ryls4lengthjl7IwH4returnr72mA7sAk7YwN79CNNNe2test7HI7Hrkkz8mH1forAfnzi7yz07wqA7xAkqqA7KKI7Lhhq74kkmDdHRAgiRiWHWkkNk}{\alert{Démo}}
   \end{itemize}
 \end{frame}
 
@@ -200,7 +200,7 @@
     élément du tableau, il faut une précondition plus précise.
   \end{itemize}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7Ou5renvoie0le5dernier5element0du5tableauN1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO16requiresn7Sy4lengthkm7IwHb4Quelle3autre0pr%2FD%2Bpycondition%2F5ajouter70F4returnk72fA7sAz17YwN79NNX2main7HI7JrkBkz5mHqqz0747y0107wHnAngnnz9nHnnz2nnz8nHnnz3nnz7nHnnz4nnz6nHcuCpuFA7nZ7rAhuKHHuK0Si0on3donne0la6mauvaise6longueurko0neBHl2peut1paszv%2FD%2Bp4rifierjuM%2FD%2BpuMHmXydernierFaux%2FXXAXPdBXXHuNz0SN79}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyrenvoieDernier%2F7nrzn7rr1tab7WYI7J7OO1B6requiresn7Sy4lengthkm7IwHmBmm7zz07wBH4returnl72nA7sAz17YwN79CN}{\alert{Démo}}
 \end{frame}
 
 \begin{frame}[fragile]
@@ -209,7 +209,7 @@
   Donner les préconditions pour la fonction suivante
   \slideinputlisting[3]{code/exercice1.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN2voidyafficherTableau%2FA7n1intzn7rr1tabB7WYI7J7OuA0Pr%2FD%2Bpycondition%2FB70H1forjlzi7yz07wqAYAeqqA7KKI7L7OO15varianto7sonH4printfA7HBkAqB7BrY72q7YIwD79Nt}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A2voidyafficherTableau%2FA7n1intzn7rr1tab7WYI7J7Ou0Pr%2FD%2Bpyconditions%2F70H1forAjlzi7yz07wqA7xAeqqA7KKI7L7OO15variantoA7sAonH4printfA7HBkAqB7BrY72q7YIwD79Nt}{\alert{Démo}}
 
   \alert{\textbf{Attention}}: Même avec la bonne précondition, why3 ne saura pas
   nécessairement montrer l'absence de bugs!
@@ -223,7 +223,7 @@
   Donner le variant et les préconditions pour la fonction suivante
   \slideinputlisting[3]{code/exercice2.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1intyadditionBete%2F7nrzx7rrzy7I7J7OuAyPrecondition%2F70H3whileknB7Ayz0lLlA5VariantBlBHh7ys7qz17wHios7sppD79H4returnlqNq}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyadditionBete%2F7nrzx7rrzy7I7J7Ou0Pr%2FD%2Bpyconditions%2F70H3whilejmB7Ayz0kLk5VariantlHg7ysA7qAz17wHiosA7sAppD79H4returnlqNqN}{\alert{Démo}}
 
 \end{frame}
 
@@ -233,7 +233,7 @@
   Donner le variant et les préconditions pour la fonction suivante
   \slideinputlisting[3]{code/exercice3.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN2voidyafficherEnK%2F7n1intzn7rr1tab7WYrrzk7I7H7OuAyPrecondition%2F70H1forimzi7yz07wqXdqqos7qffLfA5VariantfH4printfA7HBkAlB7BrZ72q7YIwD79NtN}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A2voidyafficherEnK%2FA7n1intzn7rr1tab7WYrrzk7I7J7Ou0Pr%2FD%2Bpyconditions%2F70H1forAhlzi7yz07wq7xcqqos7qeeLe5VariantfH4printfA7HBkAlB7BrY72q7YIwD79Nt}{\alert{Démo}}
 
   \onslide<2->{\alert{\textbf{Remarque}}: Dans cet exemple, c'est la
     précondition qui rend le variant correct. Comment interpréter cela?}
@@ -246,7 +246,7 @@
   Donner les préconditions pour la fonction suivante
   \slideinputlisting[3]{code/exercice4.cpp}
 
-\href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1int2pgcd7nrza7rrzb7I7H7OuAyPreconditions%2FCBH3whileAllB7AymmJ7OO15varianto7qo7wH0ifkodo7o77p7ys7sok79H2elseAmpmsnmmmFtH4returnqqNqN}{\alert{Démo}}
+\href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1int2pgcd7nrza7rrzb7I7J7Ou0Pr%2FD%2Bpyconditions%2F70H3whilejjB7AykkL7OO1B5varianto7qo7wH0ifko7zokBLq7ys7splBHD792else77LpmsnmmDmCBDtNt}{\alert{Démo}}
 
 \end{frame}
 
@@ -269,7 +269,7 @@
 
   Combiner la précondition et le variant permet de prouver l'arrêt du programme.
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1intyfactorielle%2F7nrzn7I7J7OO16requiresqA7TyAz07wHo5variantoqH0ifjq7Sym7o774returnz1k79Hql7pbiqA7sAl7IwNl}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyfactorielle%2F7nrzn7I7J7OO16requiresq7Tyz07wHo5variantoqH0ifjq7SymjL4returnz1lD792elseA77Lok7pbAhqA7sAj7IwDjNt}{\alert{Démo}}
 \end{frame}
 
 \begin{frame}[fragile]
@@ -280,7 +280,7 @@
 
   \slideinputlisting{code/exercice7.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1int2fibo7nrzn7I7J7OuA5ContratH0ifno7Ryz1m4returnp7w79HqhAloA7sAl7o7qnnnAnAz27IwNj}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyfactorielle%2F7nrzn7I7J7OO16requiresq7Tyz07wHo5variantoqH0ifjq7SymjL4returnz1lD792elseA77Lok7pbAhqA7sAj7IwDjNt}{\alert{Démo}}
 
 \end{frame}
 
@@ -291,7 +291,7 @@
   l'algorithme du pgcd récursif.
 
   \slideinputlisting{code/exercice8.cpp}
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1int2pgcd7nrza7rrzb7I7J7OuA5ContratH0ifll7Symm4returnp7w79H2elsekkoekkkeAnpemA7sAq7IwhHh77jjjkjkAjAqjjNtN}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1int2pgcd7nrza7rrzb7I7J7Ou5Contrat70H0ifkk7SyllBL4returnp7wD792elsekko7zkkLkdAnpdmA7sAq7IwDhh77LjjAjkjkAjAqjDjNt}{\alert{Démo}}
 
 \end{frame}
 
@@ -314,7 +314,7 @@
 
     \slideinputlisting{code/exemple4.cpp}
 
-    \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7Ou4valeur5absolueN1int1abs7nrzx7I7H7OO15ensuresC4result7Tyz07wH0ifjkoo7o774returnol79H2elseoo7sAnnnNtN}{\alert{Démo}}
+    \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1int1abs7nrzx7I7J7OO15ensures4result7Tyz07wH0ifjkookL4returnpmD792else77Lo7sAnnDnNtNN2void6fonctionAhcznhHb6requiresqddiNiNNl2main7HI7HhhXA7HsAz57IIwHZhhNh}{\alert{Démo}}
   \end{itemize}
 \end{frame}
 
@@ -324,7 +324,7 @@
   Donner les post-conditions pour la fonction suivante
   \slideinputlisting[3]{code/exercice2.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1intyadditionBete%2F7nrzx7rrzy7I7J7OuAyPrecondition%2F70H3whilekniz0lLlA5VariantBlBHh7ys7qz17wHios7sppD79H4returnlqNq}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1intyadditionBete%2FA7nrzx7rrzy7I7J7Ou5Contrat70H3whileknB7Ayz0lLl5VariantlHh7ys7qz17wHios7sppD79H4returnlqNq}{\alert{Démo}}
 \end{frame}
 
 \begin{frame}[fragile]
@@ -332,7 +332,7 @@
 
   \slideinputlisting[3]{code/exercice5.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A7iA5includeA7xA3stdio7tAzhA7zNN1int2pgcd7nrza7rrzb7I7H7OuAyPreconditions%2FCBH3whileAllB7AymmJ7OO15varianto7qo7wH0ifkodo7o77p7ys7sok79H2elseAmpmsnmmmFtH4returnqqNqN}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A1int2pgcd7nrza7rrzb7I7J7Ou5Contrat70H3whileAkkB7AyllL7OO15varianto7qo7wH0ifAko7zokLq7ys7splD792else77LpmsnmmDmDtH4returnqqNq}{\alert{Démo}}
 
   \textbf{\alert{Indice}}: Commencer par donner les conditions disant que c'est
   un diviseur commun, puis la condition disant que c'est le plus grand.
@@ -402,7 +402,7 @@
   \textbf{\alert{Remarque}}: Le code de la fonction n'est pas nécessaire pour
   donner le contrat: modularité.
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A2voidyinsertion%2F7n1int1tab7WYrrzn7I7J7Ou5ContratHs2CODE0DE0LA6FONCTIONN79}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A2voidyinsertion%2F7n1int1tab7WYrrzn7I7J7Ou5ContratHs2CODE0DE0LA6FONCTIONN79}{\alert{Démo}}
 
 \end{frame}
 
@@ -413,7 +413,7 @@
 
   \slideinputlisting{code/exercice10.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A2voidytriInsertionRec%2F7n1int1tab7WYrrzn7I7J7OuA5ContratH0iflo7Syz07o7b9H2elseA77Lele7rjA7sAz17IwHyinsertion%2FAmmmmoD79Nt}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A2voidyinsertion%2F7n1int1tab7WYrrzn7I7J7Ou5ContratHs2CODE0DE0LA6FONCTIONN79NNfytriInsertionRec%2FfhffrffHgf70H0ifAkn7Syz07Ib9H2else77Leme7rkA7sAz17IwHTAmmmmoDXNt}{\alert{Démo}}
 
 \end{frame}
 
@@ -424,7 +424,7 @@
 
   \slideinputlisting{code/exercice11.cpp}
 
-  \href{https://www.why3.org/try/?name=isqrt.c&lang=micro-C&code=A2voidytriInsertion%2FA7n1int1tab7WYrrzn7I7J7OuA5ContratHytriInsertionRec%2FAll7rm7IwN79}{\alert{Démo}}
+  \href{https://why3.org/try/?name=sort.c&lang=micro-C&code=A2voidyinsertion%2F7n1int1tab7WYrrzn7I7J7Ou5ContratHs2CODE0DE0LA6FONCTIONN79NNfytriInsertionRec%2FfhffrffHgf70H0ifAkn7Syz07Ib9H2else77Leme7rkA7sAz17IwHTAmmmmoDXNtNNXytriInsertion%2FmXlWrlWHWWWHckkflfNf}{\alert{Démo}}
 
 \end{frame}
 
@@ -448,9 +448,6 @@
     \alert{Ne pas le faire avec Why3.}
   \end{itemize}
 \end{frame}
-
-
-
 
 \end{document}
 
