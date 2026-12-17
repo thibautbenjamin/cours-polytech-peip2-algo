@@ -1,7 +1,493 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/006U/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Spécification de l'indice du minimum"><meta
+property="og:description"
+content="On se concentre ensuite sur la fonction suivante, permettant de trouver l'indice du minimum dans un tableau, à partir d'un indice k donné.…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="On se concentre ensuite sur la fonction suivante, permettant de trouver l'indice du minimum dans un tableau, à partir d'un indice k donné.…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Spécification de l'indice du minimum</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Spécification de l'indice du minimum <a
+class="slug"
+href="/cours-polytech-peip2-algo/006U">[006U]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On se concentre ensuite sur la fonction suivante, permettant de trouver l'indice du minimum dans un tableau, à partir d'un indice <code>k</code> donné.
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+int indiceMin (int tab[], int k, int n){
+    int indiceMin = k;
+    for (int i = k; i &lt; n; i++){
+        if (tab[i] &lt; tab[indiceMin]){
+            indiceMin = i;
+        }
+    }
+    return indiceMin;
+}
+</code></pre>
+<ol><li>Donner les préconditions de cette fonction.</li>
+<li>Donner le variant de la boucle.</li>
+<li>Donner les invariants de la boucle permettant de garantir que tous les accès au tableau sont corrects.</li>
+<li>Donner la post-condition garantissant que le résultat de la fonction est une position valide du tableau supérieure ou égale à <code>k</code>.</li>
+<li>Donner la post-condition de cette fonction assurant que tous les éléments du tableau contenus à des position supérieures ou égales à <code>k</code>, sont supérieurs à l'élément contenu dans la position renvoyée par la fonction.</li>
+<li>Donner un invariant de la boucle permettant de prouver cette post-condition.</li>
+<li>Vérifier que Why3 réussit bien à vérifier tous les buts.</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="TP"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006Q-2f"><header><h1><span
+class="taxon">TP. </span>Preuves d'implémentations du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/006Q">[006Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de ce TP est spécifier différentes implémentations du tri par sélection, afin de montrer que ces fonctions renvoient toujours un tableau trié.</p><section
+class="block hide-metadata"
+data-taxon="Rappel"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006S-2f"><header><h1><span
+class="taxon">Rappel. </span>Utilisation de Why3 <a
+class="slug"
+href="/cours-polytech-peip2-algo/006S">[006S]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Nous utiliseront <span
+class="link external"><a
+href="https://www.why3.org/try">la version en ligne de Why3</a></span>. N'oubliez pas de vous mettre en langage <code>micro-c</code>, de vérifier régulièrement que Why3 accepte ce que vous écrivez, et de <strong>sauvegarder régulièrement</strong> votre travail. Voici un petit récapitulatif de ce que l'on peut faire avec Why3:
+<ul><li><code>//@variant</code>: Déclarer un variant pour une boucle ou une fonction récursive.</li>
+<li><code>//@requires</code>: Déclarer une pré-condition pour une boucle.</li>
+<li><code>//@ensures</code>: Déclarer une post-condition.</li>
+<li><code>//@predicate P (int tab[], int i) = ...</code>: Définir un prédicat <code>P</code> prenant en paramètre un tableau <code>tab</code> et un entier <code>i</code>.</li>
+<li><code>//@function int f(int tab[], int i) = ...</code>: Définir une fonction <code>f</code> prenant en paramètre un tableau <code>tab</code> et un entier <code>i</code></li>
+<li><code>result</code>: (Dans un contrat de fonction) accéder au résultat renvoyé par la fonction.</li>
+<li><code>length(tab)</code>: Retourner la longueur du tableau <code>tab</code>.</li>
+<li><code>forall i . Q (i)</code>: Quantification universelle</li>
+<li><code>exists i . Q (i)</code> : Quantification existentielle</li>
+<li><code>old(e)</code>: (Dans une post-condition) Accéder à la valeur de l'expression <code>e</code> au moment de l'appel de la fonction.</li>
+<li><code>//@label</code> : Déclarer un label.</li>
+<li><code>at(e,L)</code> : Accéder à la valeur de l'expression <code>e</code> au point du programme indiqué par le label <code>L</code>.</li></ul></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006L-2f"><header><h1><span
+class="taxon">Exercice. </span>Prédicats utiles <a
+class="slug"
+href="/cours-polytech-peip2-algo/006L">[006L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 2, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On commence l'exercice en définissant des prédicats utiles à montrer que le tableau est trié
+<ol><li>Donner en Why3 la définition d'un prédicat <code>trieJusque(int a[],int n)</code> qui indique que les <code>n</code> premiers éléments du tableau <code>a</code> sont correctement triés.</li>
+<li>Donner en Why3 la définition d'un prédicat <code>trie(int a[])</code> qui indique que le tableau <code>a</code> est entièrement trié, en utilisant le prédicat précédent.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006T-2f"><header><h1><span
+class="taxon">Exercice. </span>Spécification de la fonction d'échange <a
+class="slug"
+href="/cours-polytech-peip2-algo/006T">[006T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On commence par spécifier la fonction d'échange suivante:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void echange (int tab[], int i, int j){
+    int tmp = tab[i];
+    tab[i] = tab[j];
+    tab[j] = tmp;
+}
+</code></pre>
+<ol><li>Donner les préconditions permettant de s'assurer que les deux positions que l'on cherche à échanger sont valides dans le tableau.</li>
+<li>Donner les post-conditions assurant que les valeurs correspondant aux indices du tableau ont bien été changées</li>
+<li>Donner une post-condition supplémentaire, garantissant que les autres valeurs du tableau n'ont pas changé</li>
+<li>Vérifier que Why3 peut prouver ces post-conditions sans indications supplémentaires</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006U-2f"><header><h1><span
+class="taxon">Exercice. </span>Spécification de l'indice du minimum <a
+class="slug"
+href="/cours-polytech-peip2-algo/006U">[006U]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On se concentre ensuite sur la fonction suivante, permettant de trouver l'indice du minimum dans un tableau, à partir d'un indice <code>k</code> donné.
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+int indiceMin (int tab[], int k, int n){
+    int indiceMin = k;
+    for (int i = k; i &lt; n; i++){
+        if (tab[i] &lt; tab[indiceMin]){
+            indiceMin = i;
+        }
+    }
+    return indiceMin;
+}
+</code></pre>
+<ol><li>Donner les préconditions de cette fonction.</li>
+<li>Donner le variant de la boucle.</li>
+<li>Donner les invariants de la boucle permettant de garantir que tous les accès au tableau sont corrects.</li>
+<li>Donner la post-condition garantissant que le résultat de la fonction est une position valide du tableau supérieure ou égale à <code>k</code>.</li>
+<li>Donner la post-condition de cette fonction assurant que tous les éléments du tableau contenus à des position supérieures ou égales à <code>k</code>, sont supérieurs à l'élément contenu dans la position renvoyée par la fonction.</li>
+<li>Donner un invariant de la boucle permettant de prouver cette post-condition.</li>
+<li>Vérifier que Why3 réussit bien à vérifier tous les buts.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006V-2f"><header><h1><span
+class="taxon">Exercice. </span>Spécification du tri par sélection itératif <a
+class="slug"
+href="/cours-polytech-peip2-algo/006V">[006V]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On s'intéresse maintenant à la version itérative du tri par sélection.
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void triSelection(int tab[], int n){
+    for(int i = 0; i &lt; n; i++){
+        int m = indiceMin(tab, i, n);
+        echange(tab, i, m);
+    }
+}
+</code></pre>
+<ol><li>Donner les préconditions de cette fonction.</li>
+<li>Donner le variant de la boucle.</li>
+<li>Donner les invariants de la boucle permettant de garantir que toutes les préconditions des fonctions précédentes sont bien vérifiées.</li>
+<li>Donner la post-condition assurant qu'à la fin de cette fonction le tableau est trié.</li>
+<li>Donner les invariants permettant de vérifier cette post-condition
+
+<details>
+<summary><strong>[Indice]</strong></summary>
+Il vous faudra deux invariants pour prouver cette condition, qui traduisent ce qui se passe lors du tri par sélection. Pour vous aider, vous pouvez reprendre la <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=selection-sort">visualisation</a></span> et mettre en pause pendant le tri.
+</details></li>
+
+<li>Vérifier que Why3 réussit bien à vérifier tous les buts.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f006W-2f"><header><h1><span
+class="taxon">Exercice. </span>Spécification du tri par sélection récursif <a
+class="slug"
+href="/cours-polytech-peip2-algo/006W">[006W]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">January 5, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On termine avec la version récursive du tri par sélection.
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void triSelectionAux (int tab[], int i, int n){
+    if (i == n) {}
+    else {
+        int m = indiceMin (tab, i, n);
+        echange(tab, i, m);
+        triSelectionAux (tab, i+1, n);
+    }
+}
+
+void triSelectionRec (int tab[], int n){
+    triSelectionAux(tab,0,n);
+}
+</code></pre>
+<ol><li>Donner le contrat de la fonction <code>triSelectionRec</code>.</li>
+<li>Donner la post-condition de la fonction <code>triSelectionAux</code>.</li>
+<li>Donner le variant de la fonction <code>triSelectionAux</code>.</li>
+<li>Donner les pré-conditions correspondant aux indices de la fonction <code>triSelectionAux</code>.</li>
+<li>Donner des pré-conditions supplémentaires à la fonction <code>triSelectionAux</code>, en vous inspirant des invariants trouvés lors de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/006V">l'exercice précédent</a></span>.</li>
+<li>Vérifier que Why3 réussit bien à vérifier tous les buts.</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

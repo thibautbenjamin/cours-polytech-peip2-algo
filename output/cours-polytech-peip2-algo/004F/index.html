@@ -1,7 +1,474 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/004F/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Enumération des permutations d'un tableau"><meta
+property="og:description"
+content="L'objectif de cet exercice est d'énumérer toutes les permutations possibles d'un tableau. Pour cela on va procéder de manière récursives: On fixe le…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="L'objectif de cet exercice est d'énumérer toutes les permutations possibles d'un tableau. Pour cela on va procéder de manière récursives: On fixe le…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Enumération des permutations d'un tableau</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Enumération des permutations d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004F">[004F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'énumérer toutes les permutations possibles d'un tableau. Pour cela on va procéder de manière récursives: On fixe le premier élément du tableau, et on remaque qu'énumérer toutes les permutations qui commencent par ce premier élément revient à énumérer toutes les permutations du tableau initial, dans lequel on a enlevé l'élément que l'on a placé en première position. Pour obtenir une énumération du tableau original, on procède à cette énumération avec tous les choix possibles d'élements à placer en première position. Pour cet exercice, on souhaite juste afficher l'énumération, et on supposera que l'on dispose d'une fonction magique <code>afficherTableau</code> qui affiche le tableau en temps constant (une telle fonction n'existe pas en vrai, mais on veut se concentrer sur la logique associée à l'énumération uniquement).</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Traduire l'idée informelle précédente en une fonction <code>permutations(int n, int j, int tab[])</code> qui prend entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="j\le  n">j\le  n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui liste toutes les permutations du tableau tels que les <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> premiers éléments du tableau sont fixes.</li>
+<li>Evaluer la complexité de cette fonction.</li>
+<li>Comment pensez-vous que la complexité de cette fonction grandit, en comparaîson avec les complexités usuelles?</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TD3-2f"><header><h1><span
+class="taxon"></span>TD 3 <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TD3">[Seance-TD3]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Objectif</strong>: Ce TD a pour but d'appliquer les techniques d'analyse de complexité à des exemples plus riches, et de se familiariser avec la récursion.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0046-2f"><header><h1><span
+class="taxon">Exercice. </span>Carrés magiques <a
+class="slug"
+href="/cours-polytech-peip2-algo/0046">[0046]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Un carré magique est une matrice carrée, que l'on peut représenter en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> par un <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0028">tableau à double entrées</a></span>, dont toutes les colonnes, toutes les lignes et toutes les diagonales ont la même somme. L'objectif de cet exercice est d'écrire une fonction qui vérifie si un tableau donné est un carré magique.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>sommeColonne</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n &gt; j">n &gt; j</span> et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et qui renvoie la somme de la <span
+class="katex-math"
+data-display="inline"
+data-tex="j^e">j^e</span> colonne de la matrice. Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>sommeLigne</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, un entier {n &gt; j} et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et qui renvoie la somme de la <span
+class="katex-math"
+data-display="inline"
+data-tex="j^e">j^e</span> ligne de la matrice. Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>sommeDiagonale1</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et qui renvoie la somme de la première diagonale. Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>sommeDiagonale2</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et qui renvoie la somme de la deuxième diagonale. Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>carreMagique</code> qui prend en entrée une matrice carré renvoie vrai si et seulement si l'entrée est un carré magique. Quelle est la complexité de cette fonction?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0047-2f"><header><h1><span
+class="taxon">Exercice. </span>Boucles impriquées <a
+class="slug"
+href="/cours-polytech-peip2-algo/0047">[0047]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de consolider les bases d'analyses de complexité, en analysant des programmes présentant des boucles imbriquées.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0048-2f"><header><h1><span
+class="taxon">Exercice. </span>Impression d'une matrice <a
+class="slug"
+href="/cours-polytech-peip2-algo/0048">[0048]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire un programme <code>afficherMatriceCarre</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> représentée sous la forme d'un <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0028">tableau à double entrées</a></span>, et qui affiche la matrice sous la forme d'un tableau de nombres.</li>
+<li>Quelle est la complexité de la fonction <code>afficherMatriceCarre</code>?</li>
+<li>Ecrire un programme <code>afficherMatrice</code> qui prend en entrée deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> et une matrice de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n*m">n*m</span>, et qui affiche la matrice sous la forme d'un tableau de nombres.</li>
+<li>Quelle est la complexité de la fonction <code>afficherMatrice</code>?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0049-2f"><header><h1><span
+class="taxon">Exercice. </span>Lister appariements <a
+class="slug"
+href="/cours-polytech-peip2-algo/0049">[0049]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>paires</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant toutes les paires d'élements du tableau. Pour cette question, on autorise qu'un élément soit apparié avec lui-même, et on veut lister toutes les paires, même celles qui ont les même éléments mais dans un ordre différent.</li>
+<li>Quelle est la complexité de cette précédente?</li>
+<li>Ecrire une fonction <code>ensemblesADeuxElts</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant tous les ensembles de deux éléments du tableau. Pour cette question, on considère qu'un élément ne peut pas former un ensemble avec lui même, et qu'on ne veut pas lister plusieur fois des ensembles contenant les mêmes éléments.</li>
+<li>Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>triplets</code> similaire à <code>paires</code> mais affichant tous les triplets d'éléments du tableau. Quelle est sa complexité?</li>
+<li>Ecrire une fonction <code>ensembleATroisElts</code> similaire à <code>ensemblesADeuxElts</code> mais affichant tous les ensembles à trois éléments du tableau. Quelle est sa complexité?</li></ol></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004A-2f"><header><h1><span
+class="taxon">Exercice. </span>Exponentiation <a
+class="slug"
+href="/cours-polytech-peip2-algo/004A">[004A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de calculer la fonction puissance sur les nombres entiers de manière efficace. On n'utilisera bien sur pas la fonction puissance de <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>!</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction itérative <code>puissance(int x, int n)</code> qui renvoie le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="x^n">x^n</span>, en supposant que <span
+class="katex-math"
+data-display="inline"
+data-tex="n &gt; 0">n &gt; 0</span>.</li>
+<li>Quelle est la complexité de cette fonction?</li>
+<li>Traduire la fonction précédente en fonction récursive. <details>
+<summary><strong>[Indice]</strong></summary>
+Remarquer que l'on a la formule <span
+class="katex-math"
+data-display="inline"
+data-tex="x^{n+1} = x^n \times  x">x^{n+1} = x^n \times  x</span>.
+</details></li>
+<li>Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction récursive plus efficace, et calculer sa complexité. <details>
+<summary><strong>[Indice]</strong></summary>
+Chercher une autre relation mathématique satisfaite par la fonction puissance. On pourra distinguer selon si <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> est pair ou impair.
+</details></li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004E-2f"><header><h1><span
+class="taxon">Exercice. </span>Recherche dichotomique <a
+class="slug"
+href="/cours-polytech-peip2-algo/004E">[004E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif ce cet exercice est de rechercher un élément dans un tableau trié de manière efficace. Pour cela on utilise la recherche dichotomique, consistant à regarder si l'élément que l'on recherche est supérieur ou inférieur à l'élément se situant au milieu du tableau. Puis on ne garde que la moitié du tableau correspondant à l'endroit où se trouve l'élément, et on recommence la même procédure. Il s'agit donc d'une fonction récursive. C'est la meilleure fonction que l'on puisse faire, car elle élimine à chaque coup la moitié du tableau.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction récursive <code>rechercheDichotomique</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et un tableau d'entiers de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et contenant <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et qui renvoie la position du tableau à laquelle se trouve l'entier <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span>.</li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004F-2f"><header><h1><span
+class="taxon">Exercice. </span>Enumération des permutations d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004F">[004F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'énumérer toutes les permutations possibles d'un tableau. Pour cela on va procéder de manière récursives: On fixe le premier élément du tableau, et on remaque qu'énumérer toutes les permutations qui commencent par ce premier élément revient à énumérer toutes les permutations du tableau initial, dans lequel on a enlevé l'élément que l'on a placé en première position. Pour obtenir une énumération du tableau original, on procède à cette énumération avec tous les choix possibles d'élements à placer en première position. Pour cet exercice, on souhaite juste afficher l'énumération, et on supposera que l'on dispose d'une fonction magique <code>afficherTableau</code> qui affiche le tableau en temps constant (une telle fonction n'existe pas en vrai, mais on veut se concentrer sur la logique associée à l'énumération uniquement).</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Traduire l'idée informelle précédente en une fonction <code>permutations(int n, int j, int tab[])</code> qui prend entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="j\le  n">j\le  n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui liste toutes les permutations du tableau tels que les <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> premiers éléments du tableau sont fixes.</li>
+<li>Evaluer la complexité de cette fonction.</li>
+<li>Comment pensez-vous que la complexité de cette fonction grandit, en comparaîson avec les complexités usuelles?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004B-2f"><header><h1><span
+class="taxon">Exercice. </span>Multiplication de polynômes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004B">[004B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif ce cet exercice est d'écrire la multiplication des polynômes de la manière la plus rapide possible. Pour représenter un polynôme, on utilisera un tablea contenant les coefficients du polynôme. Par exemple, pour représenter le polynôme <span
+class="katex-math"
+data-display="inline"
+data-tex="5x^3 + 7 x^2 +2x +4">5x^3 + 7 x^2 +2x +4</span>, on utilisera le tableau de taille 4 suivant {[4,2,7,5]}.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004C-2f"><header><h1><span
+class="taxon">Exercice. </span>La multiplication lente des polynômes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004C">[004C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>multiplication</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> vu comme un polynôme, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> vu comme un polynôme et calcule le tableau correspondant au polynôme obtenu en multipliant les deux polynômes originaux.
+<details>
+<summary><strong>[Indice]</strong></summary>
+Commencer en déterminant le degré du polynôme résultant, et déterminer avec des exemples concrets les formules à utiliser.
+</details></li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004D-2f"><header><h1><span
+class="taxon">Exercice. </span>Multiplication des polynômes rapide avec l'algorithme de Karatsuba (Difficile) <a
+class="slug"
+href="/cours-polytech-peip2-algo/004D">[004D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour écrire une fonction de multiplication avec les polynômes qui soit plus rapide, on utilise l'algorithme de Karatsuba. Dans un premier temps, on va supposer que les polynômes sont représentés par un tableau de même longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, que l'on suppose également être de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>. La stratégie de l'algorithme de Karatsuba est de couper chacun polynômes en 2 "morceaux", qui sont eux même des polynômes, et de calculer le produit des polynômes à partir du produit de leur morceaux. Il s'agit donc d'un algorithme récursif. Pour maximiser l'efficacité de l'algorithme, on veut séparer en deux morceaux qui soient de taille aussi proche que possible.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Etant donné un polynôme <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> de degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>, on sépare le polynôme en deux morceaux <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> de manière à ce que l'on ait <span
+class="katex-math"
+data-display="inline"
+data-tex="P = P_0 + x^{\frac {n+1}{2}}P_1">P = P_0 + x^{\frac {n+1}{2}}P_1</span>. Ecrire les polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> correspondant au polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> suivants:
+<ul><li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x">P = 1 + x</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x + x^2 +x^3">P = 1 + x + x^2 +x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + 2x + 3x^2 + 4x^3">P = 1 + 2x + 3x^2 + 4x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + x + x^3">P = 2 + x + x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5">P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5</span></li></ul></li>
+<li>Etant donné deux polynômes de même degrés écrits sous la forme précédente, calculer (avec une formule mathématique) le produit des deux polynômes en fonction des produits des polynômes apparaîssant dans leur décomposition.</li>
+<li>En déduire (et écrire le code) un algorithme récursif pour calculer la multiplication de deux polynômes de même degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>. Pour couper les polynômes en deux morceaux, on évitera de créer de nouveaux tableaux, et à la place on fera seulement varier des bornes que l'on considère pour le tableau.</li>
+<li>Quelle est la complexité de l'algorithme précédent?</li>
+<li>Remarquer que l'on peut améliorer l'algorithme précédent en réduisant le nombre d'appels récursifs, grâce à la formule mathématique suivante sur les polynômes:
+<span
+class="katex-math"
+data-display="block"
+data-tex="(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1">(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1</span></li>
+<li><strong>(Difficile)</strong>: Quelle est la complexité de l'algorithme amélioré?</li>
+<li>Dans le cas où les polynômes ne sont pas de la même taille, que cette taille n'est pas de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>, quelle astuce peut-on utiliser pour se ramener aux cas précédent, et calculer la multiplication des polynômes de manière efficace?</li></ol></p></div></section></div></section></div></section></div></section></footer></article></main></div></body></html>

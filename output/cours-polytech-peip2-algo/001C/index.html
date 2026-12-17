@@ -1,7 +1,725 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/001C/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Propriétés de la notation grand O"><meta
+property="og:description"
+content="Prouver les propriétés de la notation grand O rappelées ci-dessous"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Prouver les propriétés de la notation grand O rappelées ci-dessous"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Propriétés de la notation grand O</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/001C">[001C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand O rappelées ci-dessous</p><section
+class="block hide-metadata numbered"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000Z-2f"><header><h1><span
+class="taxon">Propriétés <span
+class="section-number"></span></span>Grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/000Z">[000Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span> satisfait les propriétés suivantes
+<ul><li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(f(n))">f(n) = \mathcal {O}(f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \mathcal {O}(h(n))">g(n) = \mathcal {O}(h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(h(n))">f(n) = \mathcal {O}(h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(kg(n))">f(n) = \mathcal {O}(kg(n))</span></li></ul></p></div></section></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TD2-2f"><header><h1><span
+class="taxon"></span>TD 2 <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TD2">[Seance-TD2]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Objectif:</strong> Ce TD a pour but de manipuler les notions de mathématiques nécessaire à l'analyse de complexité, pour être à l'aise avec les arguments que nous utiliseront par la suite. C'est le TD le plus formel et mathématique de ce cours, accrochez-vous, ça vaut le coup d'être à l'aise avec ces notions.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001C-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/001C">[001C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand O rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000Z-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/000Z">[000Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span> satisfait les propriétés suivantes
+<ul><li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(f(n))">f(n) = \mathcal {O}(f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \mathcal {O}(h(n))">g(n) = \mathcal {O}(h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(h(n))">f(n) = \mathcal {O}(h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(kg(n))">f(n) = \mathcal {O}(kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001D-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand Omega <a
+class="slug"
+href="/cours-polytech-peip2-algo/001D">[001D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand Omega rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0012-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand Omega <a
+class="slug"
+href="/cours-polytech-peip2-algo/0012">[0012]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\Omega ">\Omega </span> satisfait les propriétés suivantes
+<ul><li><strong>Lien avec <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span>:</strong> On a <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> si et seulement si <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \mathcal {O}(f(n))">g(n) = \mathcal {O}(f(n))</span></li>
+<li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (f(n))">f(n) = \Omega (f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \Omega (h(n))">g(n) = \Omega (h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (h(n))">f(n) = \Omega (h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (kg(n))">f(n) = \Omega (kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001E-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand Theta <a
+class="slug"
+href="/cours-polytech-peip2-algo/001E">[001E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand Theta rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0015-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand Theta <a
+class="slug"
+href="/cours-polytech-peip2-algo/0015">[0015]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\Theta ">\Theta </span> satisfait les propriétés suivantes
+<ul><li><strong>Lien avec <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="\Omega ">\Omega </span>:</strong> On a <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> si et seulement si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span></li>
+<li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (f(n))">f(n) = \Theta (f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \Theta (h(n))">g(n) = \Theta (h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (h(n))">f(n) = \Theta (h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (kg(n))">f(n) = \Theta (kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001F-2f"><header><h1><span
+class="taxon">Exercice. </span>Seul le plus gros terme compte <a
+class="slug"
+href="/cours-polytech-peip2-algo/001F">[001F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On considère une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f : \mathbb {N}\to  \mathbb {R}">f : \mathbb {N}\to  \mathbb {R}</span>.
+<ol><li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(3n^2 + 650 n + 3000 \log  (n))">f = \mathcal {O}(3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(n^2)">f = \mathcal {O}(n^2)</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (3n^2 + 650 n + 3000 \log  (n))">f = \Omega (3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (n^2)">f = \Omega (n^2)</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (3n^2 + 650 n + 3000 \log  (n))">f = \Theta (3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (n^2)">f = \Theta (n^2)</span></li></ol>
+<strong>indication:</strong> On pourra utiliser le fait que <span
+class="katex-math"
+data-display="inline"
+data-tex="\lim \limits _{n\to  0}\frac {\log (n)}{n} = 0">\lim \limits _{n\to  0}\frac {\log (n)}{n} = 0</span></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On cherche maintenant à généraliser ce résultat:
+<ol><li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O} (g(n) + h(n))">f(n) = \mathcal {O} (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(g(n))">f = \mathcal {O}(g(n))</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega  (g(n) + h(n))">f(n) = \Omega  (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (g(n))">f = \Omega (g(n))</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta  (g(n) + h(n))">f(n) = \Theta  (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (g(n))">f = \Theta (g(n))</span></li></ol></p></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001B-2f"><header><h1><span
+class="taxon"></span>Exercices sur les ordres de grandeur <a
+class="slug"
+href="/cours-polytech-peip2-algo/001B">[001B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les exercices suivants permettront de se familiariser avec les notations que l'on utilise pour les ordres de grandeurs.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001C-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/001C">[001C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand O rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000Z-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand O <a
+class="slug"
+href="/cours-polytech-peip2-algo/000Z">[000Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span> satisfait les propriétés suivantes
+<ul><li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(f(n))">f(n) = \mathcal {O}(f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \mathcal {O}(h(n))">g(n) = \mathcal {O}(h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(h(n))">f(n) = \mathcal {O}(h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(kg(n))">f(n) = \mathcal {O}(kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001D-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand Omega <a
+class="slug"
+href="/cours-polytech-peip2-algo/001D">[001D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand Omega rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0012-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand Omega <a
+class="slug"
+href="/cours-polytech-peip2-algo/0012">[0012]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\Omega ">\Omega </span> satisfait les propriétés suivantes
+<ul><li><strong>Lien avec <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span>:</strong> On a <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> si et seulement si <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \mathcal {O}(f(n))">g(n) = \mathcal {O}(f(n))</span></li>
+<li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (f(n))">f(n) = \Omega (f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \Omega (h(n))">g(n) = \Omega (h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (h(n))">f(n) = \Omega (h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (kg(n))">f(n) = \Omega (kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001E-2f"><header><h1><span
+class="taxon">Exercice. </span>Propriétés de la notation grand Theta <a
+class="slug"
+href="/cours-polytech-peip2-algo/001E">[001E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Prouver les propriétés de la notation grand Theta rappelées ci-dessous</p><section
+class="block hide-metadata"
+data-taxon="Propriétés"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0015-2f"><header><h1><span
+class="taxon">Propriétés. </span>Grand Theta <a
+class="slug"
+href="/cours-polytech-peip2-algo/0015">[0015]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La notation <span
+class="katex-math"
+data-display="inline"
+data-tex="\Theta ">\Theta </span> satisfait les propriétés suivantes
+<ul><li><strong>Lien avec <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}">\mathcal {O}</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="\Omega ">\Omega </span>:</strong> On a <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> si et seulement si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(g(n))">f(n) = \mathcal {O}(g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega (g(n))">f(n) = \Omega (g(n))</span></li>
+<li><strong>Réflexivité:</strong> Toute fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> satisfait <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (f(n))">f(n) = \Theta (f(n))</span></li>
+<li><strong>Transitivité:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="g(n) = \Theta (h(n))">g(n) = \Theta (h(n))</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (h(n))">f(n) = \Theta (h(n))</span></li>
+<li><strong>Multiplication par une constante:</strong> Si <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (g(n))">f(n) = \Theta (g(n))</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k &gt; 0">k &gt; 0</span> alors <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta (kg(n))">f(n) = \Theta (kg(n))</span></li></ul></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001F-2f"><header><h1><span
+class="taxon">Exercice. </span>Seul le plus gros terme compte <a
+class="slug"
+href="/cours-polytech-peip2-algo/001F">[001F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On considère une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f : \mathbb {N}\to  \mathbb {R}">f : \mathbb {N}\to  \mathbb {R}</span>.
+<ol><li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(3n^2 + 650 n + 3000 \log  (n))">f = \mathcal {O}(3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(n^2)">f = \mathcal {O}(n^2)</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (3n^2 + 650 n + 3000 \log  (n))">f = \Omega (3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (n^2)">f = \Omega (n^2)</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (3n^2 + 650 n + 3000 \log  (n))">f = \Theta (3n^2 + 650 n + 3000 \log  (n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (n^2)">f = \Theta (n^2)</span></li></ol>
+<strong>indication:</strong> On pourra utiliser le fait que <span
+class="katex-math"
+data-display="inline"
+data-tex="\lim \limits _{n\to  0}\frac {\log (n)}{n} = 0">\lim \limits _{n\to  0}\frac {\log (n)}{n} = 0</span></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On cherche maintenant à généraliser ce résultat:
+<ol><li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O} (g(n) + h(n))">f(n) = \mathcal {O} (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \mathcal {O}(g(n))">f = \mathcal {O}(g(n))</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Omega  (g(n) + h(n))">f(n) = \Omega  (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Omega (g(n))">f = \Omega (g(n))</span></li>
+<li>Supposons que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \Theta  (g(n) + h(n))">f(n) = \Theta  (g(n) + h(n))</span> avec <span
+class="katex-math"
+data-display="inline"
+data-tex="h(n) = \mathcal {O}(g(n))">h(n) = \mathcal {O}(g(n))</span>. Montrer que <span
+class="katex-math"
+data-display="inline"
+data-tex="f = \Theta (g(n))">f = \Theta (g(n))</span></li></ol></p></div></section></div></section></div></section></footer></article><nav
+id="toc"><div
+class="block"><h1>Table of Contents</h1><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/000Z"
+title="Grand O[000Z]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000Z-2f"><span
+class="taxon">Propriétés <span
+class="section-number"></span></span>Grand O</span></li></ul></div></nav></main></div></body></html>

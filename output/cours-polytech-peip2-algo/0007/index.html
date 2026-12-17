@@ -1,7 +1,111 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0007/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Complexité d'un algorithme"><meta
+property="og:description"
+content="La complexité d'un algorithme est le nombre d'opérations élémentaire que cet algorithme doit réaliser en fonction de ses entrées."><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="La complexité d'un algorithme est le nombre d'opérations élémentaire que cet algorithme doit réaliser en fonction de ses entrées."><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Complexité d'un algorithme</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Définition. </span>Complexité d'un algorithme <a
+class="slug"
+href="/cours-polytech-peip2-algo/0007">[0007]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La <em>complexité</em> d'un algorithme est le nombre d'opérations élémentaire que cet algorithme doit réaliser en fonction de ses entrées.</p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000A-2f"><header><h1><span
+class="taxon"></span>Complexité en temps <a
+class="slug"
+href="/cours-polytech-peip2-algo/000A">[000A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Dans ce cours, on s'intéresse principalement à la complexité en temps, même s'il est utile de garder en tête la notion complexité mémoire, et la possibilité de jongler entre les deux. Par la suite, lorsque l'on parle de complexité sans plus de précision, il s'agira toujours de complexité en temps.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Il est très difficile de calculer exactement a priori combien de temps un algorithme va mettre pour s'exécuter suivant la taille de ses entrées. C'est pourquoi on utilise un proxy. C'est à dire que l'on va compter à la place  le nombre d'opérations élémentaires qu'un algorithme doit effectuer, et on va contenter de l'approximation que plus on doit effectuer d'opérations élémentaires, plus l'algorithme va prendre de temps à s'exécuter</p><section
+class="block hide-metadata"
+data-taxon="Définition"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0007-2f"><header><h1><span
+class="taxon">Définition. </span>Complexité d'un algorithme <a
+class="slug"
+href="/cours-polytech-peip2-algo/0007">[0007]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La <em>complexité</em> d'un algorithme est le nombre d'opérations élémentaire que cet algorithme doit réaliser en fonction de ses entrées.</p></div></section></div></section></div></section></footer></article></main></div></body></html>

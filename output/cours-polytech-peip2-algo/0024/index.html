@@ -1,7 +1,188 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0024/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="A partir de où commence-t-on à compter"><meta
+property="og:description"
+content="En informatique, il est courrant de commencer à partir de 0, et donc, étant donné un tableau \begin {array}{|c|c|c|} \hline 42 &amp; 6 &amp; 7 \\ \hline \end {array}…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="En informatique, il est courrant de commencer à partir de 0, et donc, étant donné un tableau \begin {array}{|c|c|c|} \hline 42 &amp; 6 &amp; 7 \\ \hline \end {array}…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>A partir de où commence-t-on à compter</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Remarque. </span>A partir de où commence-t-on à compter <a
+class="slug"
+href="/cours-polytech-peip2-algo/0024">[0024]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">En informatique, il est courrant de commencer à partir de <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, et donc, étant donné un tableau <span
+class="katex-math"
+data-display="inline"
+data-tex="
+\begin {array}{|c|c|c|}
+\hline 
+42 &amp; 6 &amp; 7 \\
+\hline 
+\end {array}
+">
+\begin {array}{|c|c|c|}
+\hline 
+42 &amp; 6 &amp; 7 \\
+\hline 
+\end {array}
+</span>, on dira que le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="42">42</span> est en position <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="6">6</span> en position <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>, et le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="7">7</span> en position <span
+class="katex-math"
+data-display="inline"
+data-tex="2">2</span>.</p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0023-2f"><header><h1><span
+class="taxon"></span>Les opérations de base sur les tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/0023">[0023]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les tableaux sont des structures de données avec une taille statique, c'est-à-dire que lorsque l'on initialise un tableau, on doit à l'avance déclarer la taille que ce tableau aura, et celle ci ne changera jamais. Les tableaux permettent, en une seule opération d'accéder et de modifier une valeur placée en <span
+class="katex-math"
+data-display="inline"
+data-tex="i^\textnormal {ème}">i^\textnormal {ème}</span> position pour tout entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> inférieur à la taille du tableau.</p><section
+class="block hide-metadata"
+data-taxon="Remarque"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0024-2f"><header><h1><span
+class="taxon">Remarque. </span>A partir de où commence-t-on à compter <a
+class="slug"
+href="/cours-polytech-peip2-algo/0024">[0024]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">En informatique, il est courrant de commencer à partir de <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, et donc, étant donné un tableau <span
+class="katex-math"
+data-display="inline"
+data-tex="
+\begin {array}{|c|c|c|}
+\hline 
+42 &amp; 6 &amp; 7 \\
+\hline 
+\end {array}
+">
+\begin {array}{|c|c|c|}
+\hline 
+42 &amp; 6 &amp; 7 \\
+\hline 
+\end {array}
+</span>, on dira que le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="42">42</span> est en position <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="6">6</span> en position <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>, et le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="7">7</span> en position <span
+class="katex-math"
+data-display="inline"
+data-tex="2">2</span>.</p></div></section></div></section></div></section></footer></article></main></div></body></html>

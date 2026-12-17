@@ -1,7 +1,352 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0077/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Incrémentation d'un entier"><meta
+property="og:description"
+content="Incrémentation d'un entier"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Incrémentation d'un entier"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Incrémentation d'un entier</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Explication d'algorithme. </span>Incrémentation d'un entier <a
+class="slug"
+href="/cours-polytech-peip2-algo/0077">[0077]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><section
+class="block hide-metadata numbered"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0073-2f"><header><h1><span
+class="taxon">Algorithme <span
+class="section-number"></span></span>Incrémentation d'un nombre entier positif par récursivité <a
+class="slug"
+href="/cours-polytech-peip2-algo/0073">[0073]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrées: Un entier x positif ou nul
+// Sortie: L'entier x incrémenté de 1
+#include &lt;iostream&gt;
+using namespace std;
+
+int incrementer (int x){
+    if (x == 0){
+        return 1;
+    }
+    else{
+        return incrementer (x-1) + 1;
+    }
+    return 0;
+}
+</code></pre></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Imaginons que l'on appelle la fonction <code>incrementer</code> ci-dessus avec plusieurs valeurs:
+<ul><li>Si l'on appelle <code>incrementer(0)</code> la fonction renvoie <code>1</code> directement, sans faire d'appel récursif</li>
+<li>Si l'on appelle <code>incrementer(1)</code>, la fonction va appeler <code>incrementer(0)</code> qui renvoie <code>1</code>, puis utiliser ce résultat pour renvoyer <code>2</code></li>
+<li>Si l'on appelle <code>incrementer(2)</code>, la fonction va appeler <code>incrementer(1)</code> (qui elle même va appeler <code>incrementer(0)</code> pour faire son calcul). Cette dernière renvoie <code>2</code>, qui est utilisé pour renvoyer <code>3</code></li>
+<li>Et ainsi de suite, chaque nombre appelle le précédent jusqu'à tomber à <code>0</code>, où la fonction renvoie une valeur fixe.</li>
+<li>Notons que si l'on appelle la fonction avec un nombre négatif, elle va s'appeler elle-même avec des nombres négatifs de plus en plus petits sans jamais tomber à <code>0</code>, et donc va boucler à l'infini.</li></ul></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0074-2f"><header><h1><span
+class="taxon"></span>Premiers exemples d'algorithmes récursifs <a
+class="slug"
+href="/cours-polytech-peip2-algo/0074">[0074]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><section
+class="block hide-metadata"
+data-taxon="Explication d'algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0077-2f"><header><h1><span
+class="taxon">Explication d'algorithme. </span>Incrémentation d'un entier <a
+class="slug"
+href="/cours-polytech-peip2-algo/0077">[0077]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0073-2f"><header><h1><span
+class="taxon">Algorithme. </span>Incrémentation d'un nombre entier positif par récursivité <a
+class="slug"
+href="/cours-polytech-peip2-algo/0073">[0073]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrées: Un entier x positif ou nul
+// Sortie: L'entier x incrémenté de 1
+#include &lt;iostream&gt;
+using namespace std;
+
+int incrementer (int x){
+    if (x == 0){
+        return 1;
+    }
+    else{
+        return incrementer (x-1) + 1;
+    }
+    return 0;
+}
+</code></pre></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Imaginons que l'on appelle la fonction <code>incrementer</code> ci-dessus avec plusieurs valeurs:
+<ul><li>Si l'on appelle <code>incrementer(0)</code> la fonction renvoie <code>1</code> directement, sans faire d'appel récursif</li>
+<li>Si l'on appelle <code>incrementer(1)</code>, la fonction va appeler <code>incrementer(0)</code> qui renvoie <code>1</code>, puis utiliser ce résultat pour renvoyer <code>2</code></li>
+<li>Si l'on appelle <code>incrementer(2)</code>, la fonction va appeler <code>incrementer(1)</code> (qui elle même va appeler <code>incrementer(0)</code> pour faire son calcul). Cette dernière renvoie <code>2</code>, qui est utilisé pour renvoyer <code>3</code></li>
+<li>Et ainsi de suite, chaque nombre appelle le précédent jusqu'à tomber à <code>0</code>, où la fonction renvoie une valeur fixe.</li>
+<li>Notons que si l'on appelle la fonction avec un nombre négatif, elle va s'appeler elle-même avec des nombres négatifs de plus en plus petits sans jamais tomber à <code>0</code>, et donc va boucler à l'infini.</li></ul></p></div></section><section
+class="block hide-metadata"
+data-taxon="Explication d'algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0075-2f"><header><h1><span
+class="taxon">Explication d'algorithme. </span>Addition naïve version récursive <a
+class="slug"
+href="/cours-polytech-peip2-algo/0075">[0075]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une version récursive de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001I">l'algorithme d'addition de deux entiers positifs avec une boulce</a></span></p><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0078-2f"><header><h1><span
+class="taxon">Algorithme. </span>Calcul de la somme de deux entiers positifs (récursivement) <a
+class="slug"
+href="/cours-polytech-peip2-algo/0078">[0078]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrées: Deux entiers x et y positifs
+// Sortie: La somme des deux entrées
+int somme (int x , int y){
+  if (y &lt;= 0){
+    return x;
+  }
+  else {
+    return somme(x,y-1)+1;
+  }   
+}
+</code></pre></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Imaginons que l'on appelle l'algorithme <code>somme</code> ci-dessus avec plusieurs valeurs:
+<ul><li>Si l'on appelle <code>somme(4,0)</code> la fonction renvoie <code>4</code> directement, sans faire d'appel récursif</li>
+<li>Si l'on appelle <code>somme(4,1)</code>, la fonction va appeler <code>somme(4,0)</code> qui renvoie <code>4</code>, puis utiliser ce résultat pour renvoyer <code>5</code></li>
+<li>Si l'on appelle <code>somme(4,2)</code>, la fonction va appeler <code>somme(4,1)</code> (qui elle même va appeler <code>somme(4,0)</code> pour faire son calcul). Cette dernière renvoie <code>5</code>, qui est utilisé pour renvoyer <code>6</code></li>
+<li>Et ainsi de suite, à chaque nouvel appel le second argument décroit jusqu'à tomber à <code>0</code>, où la fonction renvoie une valeur fixe.</li></ul></p></div></section></div></section></div></section></footer></article><nav
+id="toc"><div
+class="block"><h1>Table of Contents</h1><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/0073"
+title="Incrémentation d'un nombre entier positif par récursivité[0073]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0073-2f"><span
+class="taxon">Algorithme <span
+class="section-number"></span></span>Incrémentation d'un nombre entier positif par récursivité</span></li></ul></div></nav></main></div></body></html>

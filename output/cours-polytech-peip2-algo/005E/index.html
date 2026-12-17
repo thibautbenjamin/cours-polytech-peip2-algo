@@ -1,7 +1,210 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/005E/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Implémentation des fonctions mutuellement récursives"><meta
+property="og:description"
+content="En , on ne peut pas appeler une fonction avant de l'avoir déclarée. Pour implémenter des fonctions mutuellement récursives, il faudra donc d'abord déclarer…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="En , on ne peut pas appeler une fonction avant de l'avoir déclarée. Pour implémenter des fonctions mutuellement récursives, il faudra donc d'abord déclarer…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Implémentation des fonctions mutuellement récursives</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Implémentation des fonctions mutuellement récursives <a
+class="slug"
+href="/cours-polytech-peip2-algo/005E">[005E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">En <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on ne peut pas appeler une fonction avant de l'avoir déclarée. Pour implémenter des fonctions mutuellement récursives, il faudra donc d'abord déclarer toutes les fonctions, puis ensuite les définir. Cela force à séparer la déclaration de la définition, ce que l'on ne fait pas habituellement pour les autres fonctions.</p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0059-2f"><header><h1><span
+class="taxon"></span>Les fonctions mutuellement récursives <a
+class="slug"
+href="/cours-polytech-peip2-algo/0059">[0059]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les fonctions mutuellement récursives sont une généralisation des fonctions récursives, dans lesquelles on définit plusieurs fonctions en même temps. Une fonction récursive est une fonction qui fait appel à elle-même dans le corps de sa fonction. Des fonctions mutuellement récursives peuvent s'appeler mutuellement, créant un cycle d'appel récursifs.</p><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005F-2f"><header><h1><span
+class="taxon">Exemple. </span>Les fonctions <code
+xmlns:html="http://www.w3.org/1999/xhtml">estPair</code> et <code
+xmlns:html="http://www.w3.org/1999/xhtml">estImpair</code> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005F">[005F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut définir les fonctions <code>estPair</code> prenant un entier un entier positif et renvoyant <code>true</code> si ce nombre est pair et <code>false</code> sinon, mutuellement récursivement avec la fonction <code>estImpair</code>, prenant un entier un entier positif et renvoyant <code>false</code> si ce nombre est pair et <code>true</code> sinon. Le cas de base pour les fonction est le nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, pour lequel la fonction <code>estPair</code> renvoie <code>true</code> et la fonction <code>estImpair</code> renvoie <code>false</code>. Pour des nombres positifs, on dira ensuite qu'appeler <code>estPair(n)</code> renvoie <code>estImpair(n-1)</code> et qu'appeler <code>estImpair(n)</code> renvoie <code>estPair(n-1)</code>, car un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> est pair si et seulement si <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> est impair.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005E-2f"><header><h1><span
+class="taxon"></span>Implémentation des fonctions mutuellement récursives <a
+class="slug"
+href="/cours-polytech-peip2-algo/005E">[005E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">En <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on ne peut pas appeler une fonction avant de l'avoir déclarée. Pour implémenter des fonctions mutuellement récursives, il faudra donc d'abord déclarer toutes les fonctions, puis ensuite les définir. Cela force à séparer la déclaration de la définition, ce que l'on ne fait pas habituellement pour les autres fonctions.</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005G-2f"><header><h1><span
+class="taxon">Exemple. </span>Implémentation des fonctions <code
+xmlns:html="http://www.w3.org/1999/xhtml">estPair</code> et <code
+xmlns:html="http://www.w3.org/1999/xhtml">estImpair</code> par récursion mutuelle <a
+class="slug"
+href="/cours-polytech-peip2-algo/005G">[005G]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+bool estPair(int);
+bool estImpair(int);
+
+bool estPair (int n){
+    if (n==0){
+        return true;
+    }
+    return estImpair (n-1);
+}
+
+bool estImpair (int n){
+    if (n==0){
+        return false;
+    }
+    return estPair (n-1);
+}
+</code></pre></p></div></section></div></section></div></section></footer></article></main></div></body></html>

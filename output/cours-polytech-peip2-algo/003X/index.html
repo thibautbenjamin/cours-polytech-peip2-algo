@@ -1,7 +1,538 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/003X/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Passage par valeur des tableaux"><meta
+property="og:description"
+content="Lorsque l'on passe un tableau en argument d'une fonction, le tableau est passé par valeur. Cela signifie que la fonction crée une variable locale dans le…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Lorsque l'on passe un tableau en argument d'une fonction, le tableau est passé par valeur. Cela signifie que la fonction crée une variable locale dans le…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Passage par valeur des tableaux</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Passage par valeur des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003X">[003X]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Lorsque l'on passe un tableau en argument d'une fonction, le tableau est <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003O">passé par valeur</a></span>. Cela signifie que la fonction crée une variable locale dans le tableau et copie la valeur du tableau dans sa variable locale. Afin d'éviter de recopier toutes les cases du tableau pour appeler la fonction (ce qui induirait un coût <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">linéaire</a></span>), <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> part du principe que la "valeur" d'un tableau est la case mémoire contenant l'adresse de la position à laquelle le tableau est stocké.</p><section
+class="block hide-metadata numbered"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003V-2f"><header><h1><span
+class="taxon">Exemple <span
+class="section-number"></span></span>Modification en place des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003V">[003V]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une conséquence de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003F">représentation en mémoire des tableaux</a></span> est que si une fonction effectue une modification sur un tableau via un accès à la zone mémoire contenant les données, cette modification sera visible à l'extérieure de la fonction également.</p><section
+class="block hide-metadata numbered"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004P-2f"><header><h1><span
+class="taxon">Algorithme <span
+class="section-number"></span></span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004P">[004P]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 4, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void echangerPremiers (int x[]){
+  int y = x[0];
+  x[0] = x[1];
+  x[1] = y;
+}
+
+int main (){
+  int a[2] = {0,1};
+  echangerPremiers (a);
+  // a ce point du programme,
+  // a = {1,0}
+  return 0;
+}
+</code></pre></p></div></section><section
+class="block hide-metadata numbered"
+data-taxon="Illustration"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Q-2f"><header><h1><span
+class="taxon">Illustration <span
+class="section-number"></span></span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Q">[004Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut illustrer graphiquement l'algorithme précédent grâce à une série de schémas représentant la mémoire à différents moments de l'exécution du programme.
+<ol><li>Dans la fonction <code>main</code>, avant appel à la fonction <code>echangerPremiers</code>, on a créé le tableau suivant en mémoire:
+<img
+src="/cours-polytech-peip2-algo/a2aac317ee0c8db601bd7ee1f2c12ff0.svg"
+loading="lazy"></img></li>
+<li>Au moment de l'appel à la fonction <code>echangerPremiers</code>, une copie de la variable <code>a</code> est crée, que l'on note ici <code>x</code>, c'est la variable locale à la fonction <code>echangerPremiers</code> qui représente la valeur de son argument
+<img
+src="/cours-polytech-peip2-algo/6e61c42bd526a4418ec544d74ad58f90.svg"
+loading="lazy"></img></li>
+<li>La fonction <code>echangerPremiers</code> performe l'échange des deux premiers éléments dans la zone mémoire pointée par <code>x</code>
+<img
+src="/cours-polytech-peip2-algo/d5a1615c111999eb452dd1de3071dadf.svg"
+loading="lazy"></img></li>
+<li>Après appel à la fonction <code>echangerPremiers</code>, la variable <code>x</code> est effacée. Remarquez que la variable <code>a</code> pointe toujours vers la même zone mémoire, dans laquelle les valeurs <code>0</code> et <code>1</code> ont été échangées:
+<img
+src="/cours-polytech-peip2-algo/2f7ab7f02652dffdde14562766e2c7ee.svg"
+loading="lazy"></img></li></ol></p></div></section></div></section></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003F-2f"><header><h1><span
+class="taxon"></span>Représentation en mémoire des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003F">[003F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les tableaux que l'on utilise en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> sont statiques. C'est à dire que lors de l'initialisation, on déclare la taille du tableau, et le tableau ne changera jamais de taille. Cela permet au système d'exploitation, lors de la création d'un tableau, de réserver à l'avance une zone de la bonne taille dans la mémoire, qui servira à représenter notre tableau.
+</p><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004N-2f"><header><h1><span
+class="taxon">Exemple. </span>Représentation mémoire d'un tableau de taille 5 <a
+class="slug"
+href="/cours-polytech-peip2-algo/004N">[004N]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut représenter graphiquement la représentation en mémoire d'un tableau <code>a</code> de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="5">5</span> comme ceci:
+<img
+src="/cours-polytech-peip2-algo/ab8a7b290b1347031c4963fee784857b.svg"
+loading="lazy"></img></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour savoir comment accéder au tableau, le programme crée une variable séparée qui sert à stocker l'addresse de la mémoire où le tableau a été créé.</p><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004O-2f"><header><h1><span
+class="taxon">Exemple. </span>Représentation mémoire d'un tableau de taille 5 <a
+class="slug"
+href="/cours-polytech-peip2-algo/004O">[004O]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut améliorer la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004N">représentation graphique</a></span> du tableau <code>a</code> de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="5">5</span> en ajoutant le pointeur, comme ceci:
+<img
+src="/cours-polytech-peip2-algo/1281ab85f7c4a33121288d2caf7988d9.svg"
+loading="lazy"></img></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Au moment de la déclaration, le système réserve une zone de la bonne taille, constitué de cases contigues en mémoire. Cela permet de rapidement accéder à n'importe laquelle des cases du tableau. En effet, connaissant la valeur de <code>a</code>, pointant vers l'adresse mémoire correspondant au début du tableau, accéder à une autre position dans le tableau se fait grâce à un simple décalage, une opération arithmétique. Cela justifie que les tableaux ont un accès en <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001J">temps constant</a></span>.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003X-2f"><header><h1><span
+class="taxon"></span>Passage par valeur des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003X">[003X]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Lorsque l'on passe un tableau en argument d'une fonction, le tableau est <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003O">passé par valeur</a></span>. Cela signifie que la fonction crée une variable locale dans le tableau et copie la valeur du tableau dans sa variable locale. Afin d'éviter de recopier toutes les cases du tableau pour appeler la fonction (ce qui induirait un coût <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">linéaire</a></span>), <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> part du principe que la "valeur" d'un tableau est la case mémoire contenant l'adresse de la position à laquelle le tableau est stocké.</p><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003V-2f"><header><h1><span
+class="taxon">Exemple. </span>Modification en place des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003V">[003V]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une conséquence de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003F">représentation en mémoire des tableaux</a></span> est que si une fonction effectue une modification sur un tableau via un accès à la zone mémoire contenant les données, cette modification sera visible à l'extérieure de la fonction également.</p><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004P-2f"><header><h1><span
+class="taxon">Algorithme. </span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004P">[004P]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 4, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void echangerPremiers (int x[]){
+  int y = x[0];
+  x[0] = x[1];
+  x[1] = y;
+}
+
+int main (){
+  int a[2] = {0,1};
+  echangerPremiers (a);
+  // a ce point du programme,
+  // a = {1,0}
+  return 0;
+}
+</code></pre></p></div></section><section
+class="block hide-metadata"
+data-taxon="Illustration"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Q-2f"><header><h1><span
+class="taxon">Illustration. </span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Q">[004Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut illustrer graphiquement l'algorithme précédent grâce à une série de schémas représentant la mémoire à différents moments de l'exécution du programme.
+<ol><li>Dans la fonction <code>main</code>, avant appel à la fonction <code>echangerPremiers</code>, on a créé le tableau suivant en mémoire:
+<img
+src="/cours-polytech-peip2-algo/a2aac317ee0c8db601bd7ee1f2c12ff0.svg"
+loading="lazy"></img></li>
+<li>Au moment de l'appel à la fonction <code>echangerPremiers</code>, une copie de la variable <code>a</code> est crée, que l'on note ici <code>x</code>, c'est la variable locale à la fonction <code>echangerPremiers</code> qui représente la valeur de son argument
+<img
+src="/cours-polytech-peip2-algo/6e61c42bd526a4418ec544d74ad58f90.svg"
+loading="lazy"></img></li>
+<li>La fonction <code>echangerPremiers</code> performe l'échange des deux premiers éléments dans la zone mémoire pointée par <code>x</code>
+<img
+src="/cours-polytech-peip2-algo/d5a1615c111999eb452dd1de3071dadf.svg"
+loading="lazy"></img></li>
+<li>Après appel à la fonction <code>echangerPremiers</code>, la variable <code>x</code> est effacée. Remarquez que la variable <code>a</code> pointe toujours vers la même zone mémoire, dans laquelle les valeurs <code>0</code> et <code>1</code> ont été échangées:
+<img
+src="/cours-polytech-peip2-algo/2f7ab7f02652dffdde14562766e2c7ee.svg"
+loading="lazy"></img></li></ol></p></div></section></div></section></div></section></div></section></div></section><section
+class="block"><header><h1><span
+class="taxon"></span>Related </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003O-2f"><header><h1><span
+class="taxon"></span>Passage par valeur <a
+class="slug"
+href="/cours-polytech-peip2-algo/003O">[003O]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 4, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le passage par valeur est le comportement par défaut de <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>. Au point d'appel d'une fonction, le programme crée une copie locale des valeurs qu'on lui a donnée, et travaille dans la fonction à l'aide de ces copies.</p><section
+class="block hide-metadata"
+data-taxon="Example"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003R-2f"><header><h1><span
+class="taxon">Example. </span>Passage par valeur <a
+class="slug"
+href="/cours-polytech-peip2-algo/003R">[003R]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 4, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void echanger (int x, int y){
+  int z = x;
+  x = y;
+  y = z;
+}
+
+int main (){
+  int a = 0;
+  int b = 1;
+  echanger (a,b);
+  // a ce point du programme,
+  // a = 0, b = 1
+  return 0;
+}
+</code></pre></p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Illustration</strong>: <mark>TODO</mark></p></div></section></div></section><section
+class="block"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0017-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Linéaire <a
+class="slug"
+href="/cours-polytech-peip2-algo/0017">[0017]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(n)">f(n) = \mathcal {O}(n)</span> est appelée une fonction linéaire. Sa courbe est une droite</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/2db1b6775c4e732cd5f1bd2c97d7b5ca.svg"
+loading="lazy"></img></p></div></section></div></section></footer></article><nav
+id="toc"><div
+class="block"><h1>Table of Contents</h1><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/003V"
+title="Modification en place des tableaux[003V]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003V-2f"><span
+class="taxon">Exemple <span
+class="section-number"></span></span>Modification en place des tableaux</span><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/004P"
+title="Modification en place d'un tableau[004P]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004P-2f"><span
+class="taxon">Algorithme <span
+class="section-number"></span></span>Modification en place d'un tableau</span></li><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/004Q"
+title="Modification en place d'un tableau[004Q]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Q-2f"><span
+class="taxon">Illustration <span
+class="section-number"></span></span>Modification en place d'un tableau</span></li></ul></li></ul></div></nav></main></div></body></html>

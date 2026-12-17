@@ -1,7 +1,157 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/001Q/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Enumération des entiers pairs"><meta
+property="og:description"
+content="Ecrire un algorithme prenant en entrée un entier n positif et qui affiche tous les entiers pairs de taille inférieur ou égale à n Analyser la complexité de…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Ecrire un algorithme prenant en entrée un entier n positif et qui affiche tous les entiers pairs de taille inférieur ou égale à n Analyser la complexité de…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Enumération des entiers pairs</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Enumération des entiers pairs <a
+class="slug"
+href="/cours-polytech-peip2-algo/001Q">[001Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire un algorithme prenant en entrée un entier <code>n</code> positif et qui affiche tous les entiers pairs de taille inférieur ou égale à <code>n</code></li>
+<li>Analyser la complexité de cet algorithme</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Recueil d'exercices"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001P-2f"><header><h1><span
+class="taxon">Recueil d'exercices. </span>Enumérations <a
+class="slug"
+href="/cours-polytech-peip2-algo/001P">[001P]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici maintenant une collection d'exercices visant à énumérer tous les nombres satisfaisant certaines propriétés.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001Q-2f"><header><h1><span
+class="taxon">Exercice. </span>Enumération des entiers pairs <a
+class="slug"
+href="/cours-polytech-peip2-algo/001Q">[001Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire un algorithme prenant en entrée un entier <code>n</code> positif et qui affiche tous les entiers pairs de taille inférieur ou égale à <code>n</code></li>
+<li>Analyser la complexité de cet algorithme</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001R-2f"><header><h1><span
+class="taxon">Exercice. </span>Enumération des carrés parfaits <a
+class="slug"
+href="/cours-polytech-peip2-algo/001R">[001R]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire un algorithme prenant en entrée un entier <code>n</code> positif et qui affiche tous les entiers carrés parfaits taille inférieur ou égale à <code>n</code></li>
+<li>Analyser la complexité de cet algorithme</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001S-2f"><header><h1><span
+class="taxon">Exercice. </span>Enumération des nombres triangulaires <a
+class="slug"
+href="/cours-polytech-peip2-algo/001S">[001S]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Rappel:</strong> Un nombre triangulaire est un nombre de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="1+2+\ldots +n">1+2+\ldots +n</span>
+<ol><li>Ecrire un algorithme prenant en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> positif et qui affiche tous les nombres triangulaires de taille inférieur ou égale à <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span></li>
+<li>Analyser la complexité de cet algorithme</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

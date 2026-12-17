@@ -1,7 +1,207 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0041/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Le principe du tri à bulles"><meta
+property="og:description"
+content="Le tri à bulles consiste à parcourir le tableau en faisant &quot;remonter&quot; les valeur les plus grandes du tableau au fur et à mesure. A chaque étape du parcours,…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Le tri à bulles consiste à parcourir le tableau en faisant &quot;remonter&quot; les valeur les plus grandes du tableau au fur et à mesure. A chaque étape du parcours,…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Le principe du tri à bulles</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Le principe du tri à bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0041">[0041]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles">tri à bulles</a></span> consiste à parcourir le tableau en faisant "remonter" les valeur les plus grandes du tableau au fur et à mesure. A chaque étape du parcours, on compare la case courante à la case suivante, et si la case courante est plus grande que la case suivante, on échange les deux, puis on passe à la case suivante et on recommence l'opération. On peut se convaincre qu'après un parcours complet du tableau, la plus grande valeur se trouvera toujours en dernière position. On effectue ensuite autant de parcours que nécessaire pour que le tableau soit trié.</p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0040-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri a bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0040">[0040]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri à bulles</p><section
+class="block hide-metadata"
+data-taxon="Meme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0071-2f"><header><h1><span
+class="taxon">Meme. </span>Le tri à bulles n'est pas une bonne méthode <a
+class="slug"
+href="/cours-polytech-peip2-algo/0071">[0071]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><span
+class="link external"><a
+href="https://www.youtube.com/shorts/eNNQU0Ys404">D'après Obama</a></span></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0041-2f"><header><h1><span
+class="taxon"></span>Le principe du tri à bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0041">[0041]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles">tri à bulles</a></span> consiste à parcourir le tableau en faisant "remonter" les valeur les plus grandes du tableau au fur et à mesure. A chaque étape du parcours, on compare la case courante à la case suivante, et si la case courante est plus grande que la case suivante, on échange les deux, puis on passe à la case suivante et on recommence l'opération. On peut se convaincre qu'après un parcours complet du tableau, la plus grande valeur se trouvera toujours en dernière position. On effectue ensuite autant de parcours que nécessaire pour que le tableau soit trié.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0042-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0042">[0042]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une animation pour aider à comprendre le tri à bulles, sur un
+exemple concret:
+<figure>
+<img
+src="/cours-polytech-peip2-algo/bafkyrzaciageh2pvluseiy3a2npinm4wuxequsbubvdjif4vfffl3tdbddjizxmj3wjrmqw3n3st6yn4zw4qchno7fnpyhl7n4zvwog6z3nfli2f.gif"
+loading="lazy"></img>
+<figcaption>Tri à bulles d'un tableau contenant les nombres de 0 à 9 (source: Wikipedia)</figcaption>
+</figure>
+Vous pouvez aussi <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=bubble-sort">cliquer ici</a></span> pour faire vos propres essais et générer vos propres animations à l'aide du site internet <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0043-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri à bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0043">[0043]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>triBulles1</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui effectue le tri à bulles, en parcourant le tableau entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> fois.</li>
+<li>Améliorer l'algorithme précédent, et écrire une fonction <code>triBulles2</code>: Après la <span
+class="katex-math"
+data-display="inline"
+data-tex="k^e">k^e</span> itération, les <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> plus grands éléments de ce tableau sont à la bonne position, on peut donc arrêter le parcours à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span></li>
+<li>Ecrire une dernière amélioration <code>triBulles3</code> qui s'arrête dès que l'on fait un parcours qui ne fait aucun échange, même si l'on n'a pas fait <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> itérations.</li>
+<li>Evaluer la complexité de ces 3 algorithmes en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier avec chacunes des 3 fonctions et et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par les fonctions <code>triBulles1</code>, <code>triBulles2</code> et <code>triBulles3</code> en fonction de la taille des tableaux en entrée sur une courbe.</li>
+<li>Tracer les courbe et les comparer avec la complexité théorique attendue. Pour tracer les courbes, vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>.</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

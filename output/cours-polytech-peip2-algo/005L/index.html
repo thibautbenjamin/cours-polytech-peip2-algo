@@ -1,7 +1,247 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/005L/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Tri par comptage"><meta
+property="og:description"
+content="Le tri par comptage est un algorithme de tri adapté si l'on sait à l'avance que tous les tableaux que l'on souhaite trié contiennent des entiers positifs…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Le tri par comptage est un algorithme de tri adapté si l'on sait à l'avance que tous les tableaux que l'on souhaite trié contiennent des entiers positifs…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Tri par comptage</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Tri par comptage <a
+class="slug"
+href="/cours-polytech-peip2-algo/005L">[005L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri par comptage est un algorithme de tri adapté si l'on sait à l'avance que tous les tableaux que l'on souhaite trié contiennent des entiers positifs plus petits qu'une certaine valeur <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span>. On appellera <code>max</code> la variable représentant l'entier <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span>. L'idée du tri par comptage est de faire un parcourt du tableau que l'on souhaite trier, en comptant le nombre d'occurrence de chacunes des valeurs entre <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> dans un tableau auxilliaire. A partir du tableau de comptage, il est possible de déduire le tableau trié rapidement.
+
+<ol><li>Ecrire une fonction <code>compter</code> qui prend en entrée un entier <code>n</code>, un entier <code>max</code>, un tableau <code>tab</code> de taille <code>n</code> contenant que des nombres compris entre <code>0</code> et <code>max</code> et un tableau <code>compte</code> de longueur <code>max+1</code> initialisé à <code>0</code>, et qui rempli de tableau <code>compte</code> de manière à ce que pour tout <code>i</code>, l'élément <code>compte[i]</code> représente le nombre de fois où l'entier <code>i</code> apparaît dans le tableau <code>tab</code>.</li>
+<li>Ecrire un algorithme <code>remplirTableau</code>, qui prend en entrée un entier <code>n</code>, un tableau <code>tab</code> de longueur <code>n</code>, un entier <code>l</code> et un tableau <code>compte</code> de longueur <code>l</code> contenant des nombres tous positifs dont la somme est <code>n</code>, et qui remplit le tableau <code>tab</code> tel qu'à la fin le tableau soit trié, et que tout entier <code>i</code> apparaît dans <code>tab</code> exactement <code>compte[i]</code> fois.</li>
+<li>Ecrire une fonction <code>triComptage</code> qui prend un entier <code>n</code>, une borne <code>max</code> et un tableau <code>tab</code> de taille <code>n</code> contenant que des nombres compris entre <code>0</code> et  <code>max</code>, et qui effectue le tri pas comptage sur ces nombres.</li>
+<li>Quelle est la complexité de cet algorithme?</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Receuil d'exercices"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005K-2f"><header><h1><span
+class="taxon">Receuil d'exercices. </span>Des algorithmes de tris meilleurs que l'optimal? <a
+class="slug"
+href="/cours-polytech-peip2-algo/005K">[005K]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de ces exercices est d'aborder des algorithmes de tri meilleurs que l'optimal théorique vu en cours, mais qui ne s'appliquent que dans ces cas spécifiques.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005L-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par comptage <a
+class="slug"
+href="/cours-polytech-peip2-algo/005L">[005L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri par comptage est un algorithme de tri adapté si l'on sait à l'avance que tous les tableaux que l'on souhaite trié contiennent des entiers positifs plus petits qu'une certaine valeur <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span>. On appellera <code>max</code> la variable représentant l'entier <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span>. L'idée du tri par comptage est de faire un parcourt du tableau que l'on souhaite trier, en comptant le nombre d'occurrence de chacunes des valeurs entre <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> dans un tableau auxilliaire. A partir du tableau de comptage, il est possible de déduire le tableau trié rapidement.
+
+<ol><li>Ecrire une fonction <code>compter</code> qui prend en entrée un entier <code>n</code>, un entier <code>max</code>, un tableau <code>tab</code> de taille <code>n</code> contenant que des nombres compris entre <code>0</code> et <code>max</code> et un tableau <code>compte</code> de longueur <code>max+1</code> initialisé à <code>0</code>, et qui rempli de tableau <code>compte</code> de manière à ce que pour tout <code>i</code>, l'élément <code>compte[i]</code> représente le nombre de fois où l'entier <code>i</code> apparaît dans le tableau <code>tab</code>.</li>
+<li>Ecrire un algorithme <code>remplirTableau</code>, qui prend en entrée un entier <code>n</code>, un tableau <code>tab</code> de longueur <code>n</code>, un entier <code>l</code> et un tableau <code>compte</code> de longueur <code>l</code> contenant des nombres tous positifs dont la somme est <code>n</code>, et qui remplit le tableau <code>tab</code> tel qu'à la fin le tableau soit trié, et que tout entier <code>i</code> apparaît dans <code>tab</code> exactement <code>compte[i]</code> fois.</li>
+<li>Ecrire une fonction <code>triComptage</code> qui prend un entier <code>n</code>, une borne <code>max</code> et un tableau <code>tab</code> de taille <code>n</code> contenant que des nombres compris entre <code>0</code> et  <code>max</code>, et qui effectue le tri pas comptage sur ces nombres.</li>
+<li>Quelle est la complexité de cet algorithme?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005M-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par comptage, stable <a
+class="slug"
+href="/cours-polytech-peip2-algo/005M">[005M]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'algorithme de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span> présenté précédement n'est pas un algorithme de tri <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005N">stable</a></span>. L'objectif de cet exercice est de remédier à cela en créant un algorithme de tri par comptage stable. Pour cela on supposera qu'on a déjà la fonction <code>compter</code> du <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span>.
+<ol><li>Ecrire une fonction <code>calculPrefixes</code> qui prend en entrée un entier <code>l</code> et un tableau <code>compte</code> de taille <code>l</code>, et un tableau <code>debuts</code> de taille <code>l</code>, et qui remplit le tableau de la manière suivante: A supposer que  <code>compte[i]</code> contienne le compte des occurrences de <code>i</code> dans un tableau, <code>debuts[i]</code> contient l'indice où la première occurrence de <code>i</code> dans le tableau trié se situera. <details>
+<summary><strong>[Indice]</strong></summary>
+Pour calculer <code>debut[i]</code>, il faut faire la somme de tous les  <code>compte[j]</code>, pour <code>j&lt;i</code>.
+</details></li>
+<li>Quelle est la complexité de la fonction <code>calculPrefixes</code>?</li>
+<li>Ecrire une fonction <code>triComptage</code> qui effectue le tri par comptage stable sur le tableau.</li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005P-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par base ou tri radix <a
+class="slug"
+href="/cours-polytech-peip2-algo/005P">[005P]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri par base est un algorithme de tri permettant spécifiquement de trier des tableaux d'entiers. Il consiste à effectuer successivement plusieurs passes de tri par comptage stable, sur chacun des chiffres. des entiers que l'on considère. Il repose sur le fait que si l'on a deux nombres à trois chiffres <span
+class="katex-math"
+data-display="inline"
+data-tex="abc">abc</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="def">def</span> alors on a <span
+class="katex-math"
+data-display="inline"
+data-tex="cde &gt; def">cde &gt; def</span> exactement lorsque <span
+class="katex-math"
+data-display="inline"
+data-tex="d &gt; a">d &gt; a</span> ou lorsque <span
+class="katex-math"
+data-display="inline"
+data-tex="a=d">a=d</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="e &gt; b">e &gt; b</span> ou lorsque <span
+class="katex-math"
+data-display="inline"
+data-tex="a = d">a = d</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="e=b">e=b</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="f &gt; c">f &gt; c</span>. Pour effectuer le tri par base, on va commencer par trier les nombres par ordre croissant suivant le chiffre des unités en utilisant le tri par comptage stable, puis on trie le tableau par ordre croissant suivant le chiffre des dizaines, en utilisant à nouveau le comptage stable, etcetera jusqu'à avoir trié selon tous les chiffres.
+<li>Ecrire l'algorithme de tri par base.</li>
+<li>Justifier l'algorihtme, pourquoi est-ce bien un algorithme de tri?</li>
+<li>Quelle est la complexité de cet algorithme?</li></p></div></section></div></section></div></section><section
+class="block"><header><h1><span
+class="taxon"></span>Backlinks </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005M-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par comptage, stable <a
+class="slug"
+href="/cours-polytech-peip2-algo/005M">[005M]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'algorithme de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span> présenté précédement n'est pas un algorithme de tri <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005N">stable</a></span>. L'objectif de cet exercice est de remédier à cela en créant un algorithme de tri par comptage stable. Pour cela on supposera qu'on a déjà la fonction <code>compter</code> du <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span>.
+<ol><li>Ecrire une fonction <code>calculPrefixes</code> qui prend en entrée un entier <code>l</code> et un tableau <code>compte</code> de taille <code>l</code>, et un tableau <code>debuts</code> de taille <code>l</code>, et qui remplit le tableau de la manière suivante: A supposer que  <code>compte[i]</code> contienne le compte des occurrences de <code>i</code> dans un tableau, <code>debuts[i]</code> contient l'indice où la première occurrence de <code>i</code> dans le tableau trié se situera. <details>
+<summary><strong>[Indice]</strong></summary>
+Pour calculer <code>debut[i]</code>, il faut faire la somme de tous les  <code>compte[j]</code>, pour <code>j&lt;i</code>.
+</details></li>
+<li>Quelle est la complexité de la fonction <code>calculPrefixes</code>?</li>
+<li>Ecrire une fonction <code>triComptage</code> qui effectue le tri par comptage stable sur le tableau.</li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section></div></section></footer></article></main></div></body></html>

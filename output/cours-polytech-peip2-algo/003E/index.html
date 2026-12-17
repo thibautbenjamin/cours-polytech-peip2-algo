@@ -1,7 +1,261 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/003E/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Vérifier si un tableau est trié"><meta
+property="og:description"
+content="TODO"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="TODO"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Vérifier si un tableau est trié</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Vérifier si un tableau est trié <a
+class="slug"
+href="/cours-polytech-peip2-algo/003E">[003E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><mark>TODO</mark></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0029-2f"><header><h1><span
+class="taxon"></span>Algorithmes classiques sur les tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/0029">[0029]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cette section est de se familiariser avec les tableaux, grâce à plusieurs algorithmes classiques sur ces derniers. Beaucoup de ces algorithmes sont donnés en exercices.</p><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0030-2f"><header><h1><span
+class="taxon">Algorithme. </span>Trouver le maximum dans un tableau d'entiers <a
+class="slug"
+href="/cours-polytech-peip2-algo/0030">[0030]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrée : Un entier n &gt; 0 et un tableau d'entier tableau de taille n
+// Sortie : Un entier représentant le maximum contenu dans tableau
+int maximum (int n, int tableau[]){
+  int max = tableau [0];
+  // A la fin de la boucle i, max contient le maximum
+  // de tableau situé entre les indices 0 et i
+  for (int i = 1; i &lt; n; i++ ){
+    if (max &lt; tableau[i]){
+      max = tableau[i];
+    }
+  }
+  return max;
+}
+</code></pre>
+<strong>Complexité</strong>: Pour analyser la complexité de cet algorithme, on compte le nombre de comparaison. A chaque passage dans la boucle, on effectue exactement une comparaison (<code>max &lt; tableau[i]</code>), et on fait <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> passages dans la boucle. Cette fonction fera donc toujours exactement <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> comparaisons, ce qui donne une complexité en <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}(n)">\mathcal {O}(n)</span> (<span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">complexité linéaire</a></span>).
+</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0031-2f"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0032-2f"><header><h1><span
+class="taxon"></span>Crible d'Erathostene <a
+class="slug"
+href="/cours-polytech-peip2-algo/0032">[0032]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><mark>TODO</mark></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003E-2f"><header><h1><span
+class="taxon"></span>Vérifier si un tableau est trié <a
+class="slug"
+href="/cours-polytech-peip2-algo/003E">[003E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><mark>TODO</mark></p></div></section></div></section></div></section></footer></article></main></div></body></html>

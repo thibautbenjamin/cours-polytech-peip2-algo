@@ -1,7 +1,290 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0054/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Le tri rapide avec le partitionnement de Lomuto"><meta
+property="og:description"
+content="L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Lomuto. Pour cet exercice, on va choisir le pivot…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Lomuto. Pour cet exercice, on va choisir le pivot…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Le tri rapide avec le partitionnement de Lomuto</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Le tri rapide avec le partitionnement de Lomuto <a
+class="slug"
+href="/cours-polytech-peip2-algo/0054">[0054]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Lomuto. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son dernier élément, et on réalise l'algorithme de partition en place. Pour cela, on maintient deux indices <code>petits</code> et <code>i</code>. L'indice <code>petits</code> représente la limite de tous les éléments connus comme étant plus petits que le pivot. C'est à dire qu'à tout moment, tous les éléments d'indice plus petit que <code>petits</code><span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sont effectivement plus petits que le pivot. L'indice <code>i</code> représente l'endroit du tableau que l'on a exploré, il est toujours au moins aussi grand que <code>petits</code>. A chaque étape, on procède ainsi:
+<ul><li>Si l'indice positionné à <code>i</code> est plus petit que le pivot, on l'échange avec celui positionné à <code>petits</code> et on incrémente <code>petits</code> et <code>i</code></li>
+<li>Sinon, on incrémente seulement <code>i</code></li></ul>
+Après avoir parcouru tout le tableau sauf la dernière case, on échange la dernière case (le pivot) avec <code>petits</code>, pour placer le pivot à sa bonne position.
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à la nouvelle position de l'élément initialement situé à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span>.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Z-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Z">[004Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri rapide, un autre algorithme autre de tri récursif, qui atteint la meilleure complexité théorique pour un algorithme de tri.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0050-2f"><header><h1><span
+class="taxon"></span>Principe du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0050">[0050]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri rapide est un algorithme de tri récursif, qui fonctionne de manière duale au <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004T">tri fusion</a></span>. En effet, dans le tri fusion, on commence par appeler récursivement la fonction sur deux sous-tableaux, puis on assemble les résultats à l'aide de l'algorithme de fusion. Dans le tri rapide au contraire, on commence par faire un pré-traitement des données, puis on appelle l'algorithme récursivement sur deux sous tableaux. Grâce à notre pré-traitement, on n'aura pas besoin d'assembler les résultats des appels récursifs, car on assurera que si chacun des deux sous-tableaux est trié, alors le tableau complet est trié. Pour que cela soit possible, il faut que tous les éléments du sous-tableau de gauche soient plus petits que tous les éléments du sous-tableau de droite. Le pré-traitement, que l'on appèlera <em>partitionnement</em> s'assure que c'est bien le cas. Pour ce faire, on choisit un élément du tableau, que l'on appelle le <em>pivot</em>, et on créé deux sous-tableaux, l'un contenant tous les éléments plus petits que le pivot, et l'autre contenant tous les éléments plus grands que le pivot. Cela signifie qu'on ne connaît pas à l'avance les tailles des sous-tableaux.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0053-2f"><header><h1><span
+class="taxon"></span>Choix du pivot <a
+class="slug"
+href="/cours-polytech-peip2-algo/0053">[0053]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour un maximum d'efficacité, on voudrait que les deux sous-tableaux aient toujours une taille proche d'être la même, c'est à dire que le pivot soit la médiane du tableau. Si les tableaux que l'on cherche à trier sont aléatoires, ce sera en moyenne le cas, quelque soit le choix du pivot. Il peut arriver que l'on cherche à traiter des tableaux qui ne sont pas complètement aléatoires, auquel cas, on pourra adapter le choix du pivot pour un maximum d'efficacité. Des choix courants consistent à choisir le pivot comme étant soit le premier élément, le dernier élément, un élément aléatoire, ou même la médiane de trois éléments aléatoires. En générale, calculer la médiane du tableau entier pour l'utiliser comme pivot donne la meilleure complexité, mais est associé à une constante élevée qui fait que cela ne vaut pas le coup.</p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour un maximum d'efficacité, on voudrait que les deux sous-tableaux aient toujours une taille proche d'être la même, c'est à dire que le pivot soit la médiane du tableau. Si les tableaux que l'on cherche à trier sont aléatoires, ce sera en moyenne le cas, quelque soit le choix du pivot. Il peut arriver que l'on cherche à traiter des tableaux qui ne sont pas complètement aléatoires, auquel cas, on pourra adapter le choix du pivot pour un maximum d'efficacité. Des choix courants consistent à choisir le pivot comme étant soit le premier élément, le dernier élément, un élément aléatoire, ou même la médiane de trois éléments aléatoires. En générale, calculer la médiane du tableau entier pour l'utiliser comme pivot donne la meilleure complexité, mais est associé à une constante élevée qui fait que cela ne vaut pas le coup.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0051-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0051">[0051]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les animations suivantes peuvent aider à comprendre le tri rapide. La première est tirée de la page wikipedia, la seconde a été réalisée à l'aide du logiciel <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span> <mark>TODO</mark></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0052-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri rapide avec le partitionnement naïf <a
+class="slug"
+href="/cours-polytech-peip2-algo/0052">[0052]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement simple. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son dernier élément, et pour réaliser l'algorithme de partition, on crée un tableau annexe de même taille que notre tableau original, que l'on rempli en parcourant le tableau original de la manière suivante:
+<ul><li>Si l'élément que l'on considère est plus petit que le pivot, on le positionne à la première case non-initialisée du tableau annexe</li>
+<li>Si l'élément que l'on considère est plus grand que le pivot, on le positionne à la dernière case non-initialisée du tableau annexe</li></ul>
+Une fois cela fait, on recopie le tableau annexe dans le tableau courant.
+
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à la nouvelle position de l'élément initialement situé à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span>.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0054-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Le tri rapide avec le partitionnement de Lomuto <a
+class="slug"
+href="/cours-polytech-peip2-algo/0054">[0054]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Lomuto. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son dernier élément, et on réalise l'algorithme de partition en place. Pour cela, on maintient deux indices <code>petits</code> et <code>i</code>. L'indice <code>petits</code> représente la limite de tous les éléments connus comme étant plus petits que le pivot. C'est à dire qu'à tout moment, tous les éléments d'indice plus petit que <code>petits</code><span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sont effectivement plus petits que le pivot. L'indice <code>i</code> représente l'endroit du tableau que l'on a exploré, il est toujours au moins aussi grand que <code>petits</code>. A chaque étape, on procède ainsi:
+<ul><li>Si l'indice positionné à <code>i</code> est plus petit que le pivot, on l'échange avec celui positionné à <code>petits</code> et on incrémente <code>petits</code> et <code>i</code></li>
+<li>Sinon, on incrémente seulement <code>i</code></li></ul>
+Après avoir parcouru tout le tableau sauf la dernière case, on échange la dernière case (le pivot) avec <code>petits</code>, pour placer le pivot à sa bonne position.
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à la nouvelle position de l'élément initialement situé à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span>.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0055-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Tri rapide avec partitionnement de Hoare <a
+class="slug"
+href="/cours-polytech-peip2-algo/0055">[0055]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Hoare. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son premier élément, et on réalise l'algorithme de partition en place. Pour cela, on maintient deux indices <code>petits</code> et <code>grands</code>. L'indice <code>petits</code> parcourt le tableau à l'endroit et représente la limite de tous les les éléments connus comme étant plus petits que le pivot, c'est à dire qu'à tout moment, tous les éléments d'indice plus petit que <code>petits</code><span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sont effectivement plus petits que le pivot. L'indice <code>grands</code> est symmétrique: il parcourt le tableau à l'envers et représente la limite des éléments connus comme étant plus grands que le pivot, c'est à dire qu'à tout moment, les éléments d'indice plus grand que <code>grands</code><span
+class="katex-math"
+data-display="inline"
+data-tex="+1">+1</span> sont tous plus grands que le pivot. Pour cette version, il est important de préciser que les éléments égaux au pivot peuvent être positionnés dans n'importe lequel des deux sous-tableaux. A chaque étape, on procède ainsi:
+<ul><li>On incrémente <code>petits</code> jusqu'à tomber sur un élément supérieur ou égal au pivot, et on décrémente <code>j</code> jusqu'à tomber sur un élément inférieur ou égal au pivot</li>
+<li>On échange les éléments situés en position <code>petits</code> et <code>grands</code></li></ul>
+Puis on répète jusqu'à ce que les indices <code>petits</code> et <code>grands</code> se rencontrent ou se croisent.
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à l'indice du premier élément du sous-tableaux de droite.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0056-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Comparaison expérimentale des implémentations du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0056">[0056]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>
+Mesurer expérimentalement le temps pris par chacune des versions du tri fusion, sur des tableaux de différentes tailles avec les propriétés suivantes:
+<ol><li>Des tableaux générés aléatoirement</li>
+<li>Des tableaux déjà triés par ordre croissant</li>
+<li>Des tableaux presque triés (pour les obtenir, partir d'un tableau trié, et effectuer <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> transpositions aléatoires, <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> étant la taille du tableau divisée par <span
+class="katex-math"
+data-display="inline"
+data-tex="10">10</span>).</li>
+<li>Des tableaux triés dans l'ordre décroissant.</li></ol></li>
+<li>Quelle amélioration pouvez-vous proposer pour améliorer la complexité des algorithmes dans les 3 derniers cas. Implémentez et testez expérimentalement vos idées.</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>
