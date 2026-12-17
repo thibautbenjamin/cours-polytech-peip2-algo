@@ -1,7 +1,148 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/005N/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Stabilité des algorithmes de tri"><meta
+property="og:description"
+content="On dit qu'un algorithme de tri est stable si, lorsque l'on a deux éléments dans notre tableau qui sont égaux pour l'ordre par rapport auquel on les compare,…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="On dit qu'un algorithme de tri est stable si, lorsque l'on a deux éléments dans notre tableau qui sont égaux pour l'ordre par rapport auquel on les compare,…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Stabilité des algorithmes de tri</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Stabilité des algorithmes de tri <a
+class="slug"
+href="/cours-polytech-peip2-algo/005N">[005N]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On dit qu'un algorithme de tri est stable si, lorsque l'on a deux éléments dans notre tableau qui sont égaux pour l'ordre par rapport auquel on les compare, l'ordre dans lequel ces deux éléments apparaîssent est le même dans le tableau trié que dans le tableau initial. Les algorithmes de tri stables sont pertinent lorsque l'on cherche à trier des données complexes par rapport à une métrique simple.</p><section
+class="block hide-metadata numbered"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005O-2f"><header><h1><span
+class="taxon">Exemple <span
+class="section-number"></span></span>Stabilité des tris <a
+class="slug"
+href="/cours-polytech-peip2-algo/005O">[005O]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Imaginons que l'on ait des structures représentant des personnes, contenant des champs <code>nom</code> et <code>age</code>, et que l'on souhaite trier des personnes selon leur age. On donne le tableau suivant:</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/04064c25886cf3b20cf986c281996833.svg"
+loading="lazy"></img></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Avec un algorithme de tri stable, on garantit que le résultat sera:</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/fbaeda04cc16671485d5837168eb192e.svg"
+loading="lazy"></img></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Si l'algorithme de tri n'est pas stable, on ne donne pas de garantie, et le résultat peut être n'importe lequel des deux tableaux suivants:</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/0dcc8c4e554f157ec7982df51ca7441a.svg"
+loading="lazy"></img></p></div></section></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Backlinks </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005M-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par comptage, stable <a
+class="slug"
+href="/cours-polytech-peip2-algo/005M">[005M]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 23, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'algorithme de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span> présenté précédement n'est pas un algorithme de tri <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005N">stable</a></span>. L'objectif de cet exercice est de remédier à cela en créant un algorithme de tri par comptage stable. Pour cela on supposera qu'on a déjà la fonction <code>compter</code> du <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/005L">tri par comptage</a></span>.
+<ol><li>Ecrire une fonction <code>calculPrefixes</code> qui prend en entrée un entier <code>l</code> et un tableau <code>compte</code> de taille <code>l</code>, et un tableau <code>debuts</code> de taille <code>l</code>, et qui remplit le tableau de la manière suivante: A supposer que  <code>compte[i]</code> contienne le compte des occurrences de <code>i</code> dans un tableau, <code>debuts[i]</code> contient l'indice où la première occurrence de <code>i</code> dans le tableau trié se situera. <details>
+<summary><strong>[Indice]</strong></summary>
+Pour calculer <code>debut[i]</code>, il faut faire la somme de tous les  <code>compte[j]</code>, pour <code>j&lt;i</code>.
+</details></li>
+<li>Quelle est la complexité de la fonction <code>calculPrefixes</code>?</li>
+<li>Ecrire une fonction <code>triComptage</code> qui effectue le tri par comptage stable sur le tableau.</li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section></div></section></footer></article><nav
+id="toc"><div
+class="block"><h1>Table of Contents</h1><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/005O"
+title="Stabilité des tris[005O]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005O-2f"><span
+class="taxon">Exemple <span
+class="section-number"></span></span>Stabilité des tris</span></li></ul></div></nav></main></div></body></html>

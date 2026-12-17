@@ -1,7 +1,426 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/004K/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Lire un fichier dans une chaîne de caractère"><meta
+property="og:description"
+content="Pour lire un fichier s'appelant nomFichier que l'on place dans le même dossier que l'exécutable, on utilisera la fonction suivante:…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Pour lire un fichier s'appelant nomFichier que l'on place dans le même dossier que l'exécutable, on utilisera la fonction suivante:…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Lire un fichier dans une chaîne de caractère</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Lire un fichier dans une chaîne de caractère <a
+class="slug"
+href="/cours-polytech-peip2-algo/004K">[004K]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour lire un fichier s'appelant <code>nomFichier</code> que l'on place dans le même dossier que l'exécutable, on utilisera la fonction suivante:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;string&gt;
+#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;iterator&gt;
+using namespace std;
+
+string lireFichier (string nomFichier){
+  ifstream f(nomFichier);
+  if (!f.is_open()){
+    cerr &lt;&lt; "Erreur dans l'ouverture du fichier " &lt;&lt; nomFichier &lt;&lt; endl;
+  }
+  string file = string(istreambuf_iterator&lt;char&gt;(f), istreambuf_iterator&lt;char&gt;());
+  f.close();
+  return file;
+}
+</code></pre></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Backlinks </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004M-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme de Knuth-Morris-Pratt <a
+class="slug"
+href="/cours-polytech-peip2-algo/004M">[004M]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Principe</strong>: L'algorithme de Knuth-Morris-Pratt améliore l'algorithme naïf de la recherche de sous-chaînes en utilisant une idée simple. Si l'on a trouvé une correspondance entre les deux premières lettres du motif et une position, mais que la troisième lettre du motif ne correspond pas, et que par ailleurs les deux premières lettres sont différentes, alors plutôt que de décaler de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>, l'on décale directement de <span
+class="katex-math"
+data-display="inline"
+data-tex="2">2</span>. En effet, on sait déjà que la position suivante ne va pas contenir le motif, puisque sa première lettre est la deuxième lettre du motif, qui est différente de la première lettre. L'idée de cet algorithme est de généraliser cette observation, et de toujours décaler le motif au maximum lorsqu'on trouve des morceaux de correspondance. Pour cela, on commence par faire une analyse sur le motif, avant de rechercher les sous-chaînes, pour savoir de combien décaler en fonction de la taille du match. Pour cela on utilise une notion de plus grand préfixe-suffixe. On dit qu'un mot <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span> est un préfixe-suffixe d'un autre mot <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span>, s'il est à la fois un préfixe et un suffixe, c'est à dire que <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> commence et termine par <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span>.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Construire une fonction <code>prefixeSuffixe</code> qui prend en entrée une chaîne de caractères <code>motif</code>, et un tableau d'entiers <code>prefixe</code> de même longueur que la chaîne de caractères, et qui remplit le tableau avec, en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> la longueur du plus long préfixe-suffixe du préfixe de <code>motif</code> de longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.</li>
+<li>Ecrire une fonction <code>matchPositionPrefixe</code> qui prend en entrée deux chaînes de caractères <code>motif</code> et <code>texte</code> et un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et qui renvoie la longueur du plus grand préfixe de <code>motif</code> qui matche avec <code>texte</code> à partir de la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>.</li>
+<li>Ecrire une fonction <code>kmp</code> qui prend en entrée deux chaînes de caractères <code>motif</code> et <code>texte</code> et effectue l'algorithme de Knuth-Morris-Pratt. Pour cela, on commencera par remplir un tableau <code>prefixe</code> grâce à la fonction <code>prefixeSuffixe</code>, pour connaître la longueur du plus grand préfixe-suffixe associé à tous les matchs potentiels du motif. On appellera la fonction <code>matchPositionPrefixe</code>, et on fera les choses suivantes en fonction du résultat.
+<ul><li>Si le résultat est <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, cela signifie que les deux premières lettres ne coincident pas, on décalera donc le motif de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>.</li>
+<li>Si le résultat est la longueur du motif, cela signifie que l'on a eu un match complet, et on affichera ce match, puis on décalera le motif, comme indiqué au point suivant.</li>
+<li>Si le résultat <span
+class="katex-math"
+data-display="inline"
+data-tex="\ell ">\ell </span> est de longueur non-nul, on a eu un match partiel, et on souhaite donc décaler le motif. Idéalement on vooudrait décaler le motif de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell ">1+\ell </span>, pour directement continuer de chercher des matchs dans la fin du texte. Cependent, on risque de sauter des matchs si l'on fait cela, car il est possible qu'un match débute entre la position courante et la position décalée de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell ">1+\ell </span>. Pour y remédier, on décale seulement de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell -p">1+\ell -p</span> où <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span> est la longueur du plus grand préfixe-suffixe du préfixe du motif qui a eu un match. Cette valeur se trouve en position <span
+class="katex-math"
+data-display="inline"
+data-tex="\ell ">\ell </span> dans le tableau <code>prefixe</code>.</li></ul></li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li>
+<li>La fonction précédente peut encore être améliorée: Dans le cas d'un match partiel avec la version actuelle, on revient au début du plus grand préfixe-suffixe, car on sait que l'on a eu un début de match à cet endroit, mais on teste à nouveau les premiers caractères, dont on sait qu'ils matchent. Pour éviter cela, écrire une amélioration où l'on maintient deux curseurs indépendants, l'un pour le texte et l'autre pour le motif.</li></ol></p></div></section><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004J-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme de Rabin-Karp <a
+class="slug"
+href="/cours-polytech-peip2-algo/004J">[004J]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'algorithme de Rabin-Karp est un algorithme pour résoudre le problème de la recherche de sous-chaîne qui améliore <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004I">l'algorithme naïf</a></span> en introduisant une heuristique pour éviter de faire certaines comparaisons. Pour que cette algorithme soit efficace, il faut que le calcule de cette heuristique soit plus rapide que la comparaison des chaînes de caractères. Pour cela, on va introduire une notion de signature (appelée <em>hach</em>) associée à une chaîne de caractère, et avant de comparer deux chaînes de caractères, on va calculer leur hach et les comparer entre eux. Si les haches sont différents, on sait que les chaînes de caractères seront différentes sans même avoir besoin de les comparer. Si les haches sont les mêmes, alors il faudra comparer les chaînes de caractères pour savoir si elles sont les mêmes. Toute l'astuce de cet algorithme est de choisir une <em>fonction de hachage</em> (c'est à dire une manière de calculer le hach) qui soit efficace à calculer à partir du hach associé à l'étape précédente.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On commence par écrire la logique de l'algorithme sans se préoccuper du choix de la fonction de hachage. Pour cela on écrit les fonctions de hachage suivantes:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+int hachage (string s){
+  return 0;
+}
+
+int nouveauHach (int ancientHach, string s, int ancientDebut, int nouvelleFin){
+  return 0;
+}
+</code></pre>
+<ol><li>Ecrire une fonction <code>matchPosition</code> qui prend en entrée une chaîne de caractère <code>motif</code>, un entier <code>hachMotif</code> qui est le hach de <code>motif</code>, une chaîne de caractère <code>s</code>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et un entier <code>hachCandidat</code> qui est le hach de la sous-chaîne de <code>s</code> de la même longueur que <code>motif</code> démarrant à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.
+</li>
+<li>Ecrire une fonction <code>rabinKarp</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et qui affiche à l'écran toutes les positions de la chaîne <code>s</code> à laquelle le motif apparaît, à l'aide de l'algorithme de Rabin-Karp. Attention à bien penser à recalculer le hache lorsque cela est nécessaire, même si avec la fonction courante le calcul est inutile.</li></ol>
+On souhaite travailler sur la fonction de hachage: Avec la fonction renvoyant toujours <code>0</code>, l'algorithme fonctionne, mais à aucun moment il ne détecte des haches différents. Pour coder la fonction de hachage, on va s'appuyer sur le fait que les caractères en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> sont aussi des entiers, et on va donc faire des opérations avec.
+<ol><li>La première fonction de hachage que l'on va considérer est la fonction consistant à faire la somme de tous les caractères d'une chaîne de caractères.
+<ol><li>Remplir la fonction <code>hachage</code> de manière à calculer le hach d'une chaîne de caractères.</li>
+<li>Remplir la fonction <code>nouveahHach</code> de manière à recalculer le hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i+1,\ldots ,j]">s[i+1,\ldots ,j]</span> à partir du hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i,\ldots ,j-1]">s[i,\ldots ,j-1]</span>, de <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>. Attention à le recalculer de manière efficace, et donc à ne pas simplement utiliser la fonction <code>hachage</code>.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li></ol></li>
+<li>La seconde fonction de hachage consiste à représenter chacun des caractères comme un chiffre en base <span
+class="katex-math"
+data-display="inline"
+data-tex="256">256</span> ( le nombre de symboles que l'on peut encoder dans un <code>char</code>), et à prendre l'ensemble modulo une constante, que l'on fixera à <span
+class="katex-math"
+data-display="inline"
+data-tex="17">17</span>.
+<ol><li>Remplir la fonction <code>hachage</code> de manière à calculer le hach d'une chaîne de caractères.</li>
+<li>Remplir la fonction <code>nouveauHach</code> de manière à recalculer le hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i+1,\ldots ,j]">s[i+1,\ldots ,j]</span> à partir du hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i,\ldots ,j-1]">s[i,\ldots ,j-1]</span>, de <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>. Attention à le recalculer de manière efficace, et donc à ne pas simplement utiliser la fonction <code>hachage</code>.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li></ol></li></ol>
+On termine cette exercice par quelques questions concernant la complexité pratique de cet algorithme
+<ol><li>Quelle est la complexité de cet algorithme?</li>
+<li>Cet algorithme est-il plus ou moins rapide que l'algorithme naïf en pratique?</li>
+<li>On a considéré l'algorithme avec deux fonctions de hach différentes, qu'est-ce qui fait qu'une fonction de hach est meilleure qu'une autre en pratique?</li></ol></p></div></section><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004I-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme naïf de recherche de sous-chaînes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004I">[004I]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Objectif</strong>: Le but de cet exercice est d'implémenter un algorithme naïf de recherche de sous-chaînes, consistant à tester toutes les positions possibles, jusqu'à en trouver une qui fonctionne.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>matchPosition</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, et qui renvoie <code>true</code> si le motif apparaît en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> dans la chaîne <code>s</code> et <code>false</code> sinon. On pourra supposer que <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> est plus petit que la différence entre la longueur de <code>s</code> et celle de <code>motif</code>.</li>
+<li>Ecrire une fonction <code>rechercheSousChaines</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et qui affiche à l'écran toutes les positions de la chaîne <code>s</code> à laquelle le motif apparaît.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li>
+<li>Quelle est la complexité de cette fonction?
+<details>
+<summary><strong>[Indice]</strong></summary>
+Pensez à trouver le pire des cas, pour chacune des deux fonctions ci-dessus, et à comment les combiner.
+</details></li></ol></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Cet algorithme est en pratique peu optimal: en effet, dans l'éventualité où la première lettre du motif correspond à la première lettre de la position courante, on va comparer la seconde lettre du motif et la seconde lettre de la position courante. Puis, à l'itération suivante, à l'étape suivante, cette même lettre sera à nouveau comparée, mais cette fois avec la première lettre du motif. Cela fait plus de comparaisons que nécessaire. Autrement dit: il n'y a pas de propagation d'information d'une itération à l'autre.</p></div></section></div></section></footer></article></main></div></body></html>

@@ -1,7 +1,508 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0017/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Linéaire"><meta
+property="og:description"
+content="Une fonction f telle que f(n) = \mathcal {O}(n) est appelée une fonction linéaire. Sa courbe est une droite"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Une fonction f telle que f(n) = \mathcal {O}(n) est appelée une fonction linéaire. Sa courbe est une droite"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Linéaire</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Linéaire <a
+class="slug"
+href="/cours-polytech-peip2-algo/0017">[0017]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(n)">f(n) = \mathcal {O}(n)</span> est appelée une fonction linéaire. Sa courbe est une droite</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/2db1b6775c4e732cd5f1bd2c97d7b5ca.svg"
+loading="lazy"></img></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0016-2f"><header><h1><span
+class="taxon"></span>Les ordres de grandeurs usuels <a
+class="slug"
+href="/cours-polytech-peip2-algo/0016">[0016]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Certains ordres de grandeurs ont des noms qu'il est habituels d'utiliser. On présente ici les principaux, avec leur noms, leur définition et la courbe qui leur correspond.</p><section
+class="block hide-metadata"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001J-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Constant <a
+class="slug"
+href="/cours-polytech-peip2-algo/001J">[001J]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(n)">f(n) = \mathcal {O}(n)</span> est une dite (asymptotiquement) constante. Sa courbe est contenue entre deux droites horizontales</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/c9960eccd746d8718c3a35f1c7fc74fe.svg"
+loading="lazy"></img></p></div></section><section
+class="block hide-metadata"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0017-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Linéaire <a
+class="slug"
+href="/cours-polytech-peip2-algo/0017">[0017]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(n)">f(n) = \mathcal {O}(n)</span> est appelée une fonction linéaire. Sa courbe est une droite</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/2db1b6775c4e732cd5f1bd2c97d7b5ca.svg"
+loading="lazy"></img></p></div></section><section
+class="block hide-metadata"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0018-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Quadratique <a
+class="slug"
+href="/cours-polytech-peip2-algo/0018">[0018]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(n^2)">f(n) = \mathcal {O}(n^2)</span> est appelée une fonction quadratique. Sa courbe est une parabole</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/7ce50aa3b596747a159175ab676ac62f.svg"
+loading="lazy"></img></p></div></section><section
+class="block hide-metadata"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0019-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Logarithmique <a
+class="slug"
+href="/cours-polytech-peip2-algo/0019">[0019]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(\log (n))">f(n) = \mathcal {O}(\log (n))</span> est appelée une fonction logarithmique. Sa courbe ressemble à celle d'un logarithme.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/fea428e0ea9828166f3e103eadc2260f.svg"
+loading="lazy"></img></p></div></section><section
+class="block hide-metadata"
+data-taxon="Ordre de grandeur"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001A-2f"><header><h1><span
+class="taxon">Ordre de grandeur. </span>Exponentielle <a
+class="slug"
+href="/cours-polytech-peip2-algo/001A">[001A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 27, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une fonction <span
+class="katex-math"
+data-display="inline"
+data-tex="f">f</span> telle que <span
+class="katex-math"
+data-display="inline"
+data-tex="f(n) = \mathcal {O}(\exp (n))">f(n) = \mathcal {O}(\exp (n))</span> est appelée une fonction exponentielle. Sa courbe ressemble à celle d'une fonction exponentielle.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><img
+src="/cours-polytech-peip2-algo/ab6e2905a1ec0391d37c2eae92910bc0.svg"
+loading="lazy"></img></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004G-2f"><header><h1><span
+class="taxon"></span>Vitesse de croîssance des fonctions usuelles <a
+class="slug"
+href="/cours-polytech-peip2-algo/004G">[004G]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Il est important d'avoir une bonne idée de la vitesse de croissance des différents ordre de grandeurs. La liste suivante les donne donc, en partant du plus lent au plus rapide:
+<ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001J">Constant</a></span>: Les fonctions constantes ne croîssent pas du tout, difficile de faire plus lent.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0019">Logarithmique</a></span>: La fonction logarithmique croît très lentement, sans pour autant tendre vers une valeur finie.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">Linéaire</a></span>: Les fonctions linéaires peuvent commencer à poser problème.</li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="n\log (n)">n\log (n)</span>: C'est une complexité que l'on rencontre souvent, plus élevée que les fonctions linéaires.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0018">Quadratique</a></span>: En général à partir de là, le programme pose problème.</li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="n^3">n^3</span>: Plus on augmente l'exposant, plus ca croît vite.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001A">Exponentielle</a></span> : Plus rapide que toutes les fonctions puissance.</li></ul></p></div></section></div></section></div></section><section
+class="block"><header><h1><span
+class="taxon"></span>Backlinks </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003X-2f"><header><h1><span
+class="taxon"></span>Passage par valeur des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003X">[003X]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Lorsque l'on passe un tableau en argument d'une fonction, le tableau est <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003O">passé par valeur</a></span>. Cela signifie que la fonction crée une variable locale dans le tableau et copie la valeur du tableau dans sa variable locale. Afin d'éviter de recopier toutes les cases du tableau pour appeler la fonction (ce qui induirait un coût <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">linéaire</a></span>), <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> part du principe que la "valeur" d'un tableau est la case mémoire contenant l'adresse de la position à laquelle le tableau est stocké.</p><section
+class="block hide-metadata"
+data-taxon="Exemple"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003V-2f"><header><h1><span
+class="taxon">Exemple. </span>Modification en place des tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/003V">[003V]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Une conséquence de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003F">représentation en mémoire des tableaux</a></span> est que si une fonction effectue une modification sur un tableau via un accès à la zone mémoire contenant les données, cette modification sera visible à l'extérieure de la fonction également.</p><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004P-2f"><header><h1><span
+class="taxon">Algorithme. </span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004P">[004P]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 4, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void echangerPremiers (int x[]){
+  int y = x[0];
+  x[0] = x[1];
+  x[1] = y;
+}
+
+int main (){
+  int a[2] = {0,1};
+  echangerPremiers (a);
+  // a ce point du programme,
+  // a = {1,0}
+  return 0;
+}
+</code></pre></p></div></section><section
+class="block hide-metadata"
+data-taxon="Illustration"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Q-2f"><header><h1><span
+class="taxon">Illustration. </span>Modification en place d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Q">[004Q]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On peut illustrer graphiquement l'algorithme précédent grâce à une série de schémas représentant la mémoire à différents moments de l'exécution du programme.
+<ol><li>Dans la fonction <code>main</code>, avant appel à la fonction <code>echangerPremiers</code>, on a créé le tableau suivant en mémoire:
+<img
+src="/cours-polytech-peip2-algo/a2aac317ee0c8db601bd7ee1f2c12ff0.svg"
+loading="lazy"></img></li>
+<li>Au moment de l'appel à la fonction <code>echangerPremiers</code>, une copie de la variable <code>a</code> est crée, que l'on note ici <code>x</code>, c'est la variable locale à la fonction <code>echangerPremiers</code> qui représente la valeur de son argument
+<img
+src="/cours-polytech-peip2-algo/6e61c42bd526a4418ec544d74ad58f90.svg"
+loading="lazy"></img></li>
+<li>La fonction <code>echangerPremiers</code> performe l'échange des deux premiers éléments dans la zone mémoire pointée par <code>x</code>
+<img
+src="/cours-polytech-peip2-algo/d5a1615c111999eb452dd1de3071dadf.svg"
+loading="lazy"></img></li>
+<li>Après appel à la fonction <code>echangerPremiers</code>, la variable <code>x</code> est effacée. Remarquez que la variable <code>a</code> pointe toujours vers la même zone mémoire, dans laquelle les valeurs <code>0</code> et <code>1</code> ont été échangées:
+<img
+src="/cours-polytech-peip2-algo/2f7ab7f02652dffdde14562766e2c7ee.svg"
+loading="lazy"></img></li></ol></p></div></section></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004G-2f"><header><h1><span
+class="taxon"></span>Vitesse de croîssance des fonctions usuelles <a
+class="slug"
+href="/cours-polytech-peip2-algo/004G">[004G]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Il est important d'avoir une bonne idée de la vitesse de croissance des différents ordre de grandeurs. La liste suivante les donne donc, en partant du plus lent au plus rapide:
+<ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001J">Constant</a></span>: Les fonctions constantes ne croîssent pas du tout, difficile de faire plus lent.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0019">Logarithmique</a></span>: La fonction logarithmique croît très lentement, sans pour autant tendre vers une valeur finie.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">Linéaire</a></span>: Les fonctions linéaires peuvent commencer à poser problème.</li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="n\log (n)">n\log (n)</span>: C'est une complexité que l'on rencontre souvent, plus élevée que les fonctions linéaires.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0018">Quadratique</a></span>: En général à partir de là, le programme pose problème.</li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="n^3">n^3</span>: Plus on augmente l'exposant, plus ca croît vite.</li>
+<li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001A">Exponentielle</a></span> : Plus rapide que toutes les fonctions puissance.</li></ul></p></div></section><section
+class="block"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0030-2f"><header><h1><span
+class="taxon">Algorithme. </span>Trouver le maximum dans un tableau d'entiers <a
+class="slug"
+href="/cours-polytech-peip2-algo/0030">[0030]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrée : Un entier n &gt; 0 et un tableau d'entier tableau de taille n
+// Sortie : Un entier représentant le maximum contenu dans tableau
+int maximum (int n, int tableau[]){
+  int max = tableau [0];
+  // A la fin de la boucle i, max contient le maximum
+  // de tableau situé entre les indices 0 et i
+  for (int i = 1; i &lt; n; i++ ){
+    if (max &lt; tableau[i]){
+      max = tableau[i];
+    }
+  }
+  return max;
+}
+</code></pre>
+<strong>Complexité</strong>: Pour analyser la complexité de cet algorithme, on compte le nombre de comparaison. A chaque passage dans la boucle, on effectue exactement une comparaison (<code>max &lt; tableau[i]</code>), et on fait <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> passages dans la boucle. Cette fonction fera donc toujours exactement <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> comparaisons, ce qui donne une complexité en <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}(n)">\mathcal {O}(n)</span> (<span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">complexité linéaire</a></span>).
+</p></div></section></div></section></footer></article></main></div></body></html>

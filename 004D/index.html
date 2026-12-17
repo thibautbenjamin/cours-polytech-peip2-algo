@@ -1,7 +1,279 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/004D/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Multiplication des polynômes rapide avec l'algorithme de Karatsuba (Difficile)"><meta
+property="og:description"
+content="Pour écrire une fonction de multiplication avec les polynômes qui soit plus rapide, on utilise l'algorithme de Karatsuba. Dans un premier temps, on va…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Pour écrire une fonction de multiplication avec les polynômes qui soit plus rapide, on utilise l'algorithme de Karatsuba. Dans un premier temps, on va…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Multiplication des polynômes rapide avec l'algorithme de Karatsuba (Difficile)</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Multiplication des polynômes rapide avec l'algorithme de Karatsuba (Difficile) <a
+class="slug"
+href="/cours-polytech-peip2-algo/004D">[004D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour écrire une fonction de multiplication avec les polynômes qui soit plus rapide, on utilise l'algorithme de Karatsuba. Dans un premier temps, on va supposer que les polynômes sont représentés par un tableau de même longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, que l'on suppose également être de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>. La stratégie de l'algorithme de Karatsuba est de couper chacun polynômes en 2 "morceaux", qui sont eux même des polynômes, et de calculer le produit des polynômes à partir du produit de leur morceaux. Il s'agit donc d'un algorithme récursif. Pour maximiser l'efficacité de l'algorithme, on veut séparer en deux morceaux qui soient de taille aussi proche que possible.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Etant donné un polynôme <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> de degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>, on sépare le polynôme en deux morceaux <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> de manière à ce que l'on ait <span
+class="katex-math"
+data-display="inline"
+data-tex="P = P_0 + x^{\frac {n+1}{2}}P_1">P = P_0 + x^{\frac {n+1}{2}}P_1</span>. Ecrire les polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> correspondant au polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> suivants:
+<ul><li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x">P = 1 + x</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x + x^2 +x^3">P = 1 + x + x^2 +x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + 2x + 3x^2 + 4x^3">P = 1 + 2x + 3x^2 + 4x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + x + x^3">P = 2 + x + x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5">P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5</span></li></ul></li>
+<li>Etant donné deux polynômes de même degrés écrits sous la forme précédente, calculer (avec une formule mathématique) le produit des deux polynômes en fonction des produits des polynômes apparaîssant dans leur décomposition.</li>
+<li>En déduire (et écrire le code) un algorithme récursif pour calculer la multiplication de deux polynômes de même degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>. Pour couper les polynômes en deux morceaux, on évitera de créer de nouveaux tableaux, et à la place on fera seulement varier des bornes que l'on considère pour le tableau.</li>
+<li>Quelle est la complexité de l'algorithme précédent?</li>
+<li>Remarquer que l'on peut améliorer l'algorithme précédent en réduisant le nombre d'appels récursifs, grâce à la formule mathématique suivante sur les polynômes:
+<span
+class="katex-math"
+data-display="block"
+data-tex="(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1">(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1</span></li>
+<li><strong>(Difficile)</strong>: Quelle est la complexité de l'algorithme amélioré?</li>
+<li>Dans le cas où les polynômes ne sont pas de la même taille, que cette taille n'est pas de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>, quelle astuce peut-on utiliser pour se ramener aux cas précédent, et calculer la multiplication des polynômes de manière efficace?</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004B-2f"><header><h1><span
+class="taxon">Exercice. </span>Multiplication de polynômes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004B">[004B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif ce cet exercice est d'écrire la multiplication des polynômes de la manière la plus rapide possible. Pour représenter un polynôme, on utilisera un tablea contenant les coefficients du polynôme. Par exemple, pour représenter le polynôme <span
+class="katex-math"
+data-display="inline"
+data-tex="5x^3 + 7 x^2 +2x +4">5x^3 + 7 x^2 +2x +4</span>, on utilisera le tableau de taille 4 suivant {[4,2,7,5]}.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004C-2f"><header><h1><span
+class="taxon">Exercice. </span>La multiplication lente des polynômes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004C">[004C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>multiplication</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> vu comme un polynôme, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> vu comme un polynôme et calcule le tableau correspondant au polynôme obtenu en multipliant les deux polynômes originaux.
+<details>
+<summary><strong>[Indice]</strong></summary>
+Commencer en déterminant le degré du polynôme résultant, et déterminer avec des exemples concrets les formules à utiliser.
+</details></li>
+<li>Quelle est la complexité de cette fonction?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004D-2f"><header><h1><span
+class="taxon">Exercice. </span>Multiplication des polynômes rapide avec l'algorithme de Karatsuba (Difficile) <a
+class="slug"
+href="/cours-polytech-peip2-algo/004D">[004D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour écrire une fonction de multiplication avec les polynômes qui soit plus rapide, on utilise l'algorithme de Karatsuba. Dans un premier temps, on va supposer que les polynômes sont représentés par un tableau de même longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, que l'on suppose également être de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>. La stratégie de l'algorithme de Karatsuba est de couper chacun polynômes en 2 "morceaux", qui sont eux même des polynômes, et de calculer le produit des polynômes à partir du produit de leur morceaux. Il s'agit donc d'un algorithme récursif. Pour maximiser l'efficacité de l'algorithme, on veut séparer en deux morceaux qui soient de taille aussi proche que possible.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Etant donné un polynôme <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> de degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>, on sépare le polynôme en deux morceaux <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> de manière à ce que l'on ait <span
+class="katex-math"
+data-display="inline"
+data-tex="P = P_0 + x^{\frac {n+1}{2}}P_1">P = P_0 + x^{\frac {n+1}{2}}P_1</span>. Ecrire les polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P_0">P_0</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="P_1">P_1</span> correspondant au polynômes <span
+class="katex-math"
+data-display="inline"
+data-tex="P">P</span> suivants:
+<ul><li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x">P = 1 + x</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + x + x^2 +x^3">P = 1 + x + x^2 +x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 1 + 2x + 3x^2 + 4x^3">P = 1 + 2x + 3x^2 + 4x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + x + x^3">P = 2 + x + x^3</span></li>
+<li><span
+class="katex-math"
+data-display="inline"
+data-tex="P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5">P = 2 + 4x + x^2 + 3 x^3 + 7x^4 + 9x^5</span></li></ul></li>
+<li>Etant donné deux polynômes de même degrés écrits sous la forme précédente, calculer (avec une formule mathématique) le produit des deux polynômes en fonction des produits des polynômes apparaîssant dans leur décomposition.</li>
+<li>En déduire (et écrire le code) un algorithme récursif pour calculer la multiplication de deux polynômes de même degré <span
+class="katex-math"
+data-display="inline"
+data-tex="n=2^i+1">n=2^i+1</span>. Pour couper les polynômes en deux morceaux, on évitera de créer de nouveaux tableaux, et à la place on fera seulement varier des bornes que l'on considère pour le tableau.</li>
+<li>Quelle est la complexité de l'algorithme précédent?</li>
+<li>Remarquer que l'on peut améliorer l'algorithme précédent en réduisant le nombre d'appels récursifs, grâce à la formule mathématique suivante sur les polynômes:
+<span
+class="katex-math"
+data-display="block"
+data-tex="(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1">(P_0 + P_1) \times  (Q_0 + Q_1) = P_0 \times  Q_1 + P_1 \times  Q_0 + P_0 \times  Q_0 + P_1 \times  Q_1</span></li>
+<li><strong>(Difficile)</strong>: Quelle est la complexité de l'algorithme amélioré?</li>
+<li>Dans le cas où les polynômes ne sont pas de la même taille, que cette taille n'est pas de la forme <span
+class="katex-math"
+data-display="inline"
+data-tex="2^i+1">2^i+1</span>, quelle astuce peut-on utiliser pour se ramener aux cas précédent, et calculer la multiplication des polynômes de manière efficace?</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

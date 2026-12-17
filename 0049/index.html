@@ -1,7 +1,179 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0049/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Lister appariements"><meta
+property="og:description"
+content="Ecrire une fonction paires prenant en entrée un nombre n et un tableau de taille n dont toutes les entrées sont différentes, et affichant toutes les paires…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Ecrire une fonction paires prenant en entrée un nombre n et un tableau de taille n dont toutes les entrées sont différentes, et affichant toutes les paires…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Lister appariements</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Lister appariements <a
+class="slug"
+href="/cours-polytech-peip2-algo/0049">[0049]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>paires</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant toutes les paires d'élements du tableau. Pour cette question, on autorise qu'un élément soit apparié avec lui-même, et on veut lister toutes les paires, même celles qui ont les même éléments mais dans un ordre différent.</li>
+<li>Quelle est la complexité de cette précédente?</li>
+<li>Ecrire une fonction <code>ensemblesADeuxElts</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant tous les ensembles de deux éléments du tableau. Pour cette question, on considère qu'un élément ne peut pas former un ensemble avec lui même, et qu'on ne veut pas lister plusieur fois des ensembles contenant les mêmes éléments.</li>
+<li>Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>triplets</code> similaire à <code>paires</code> mais affichant tous les triplets d'éléments du tableau. Quelle est sa complexité?</li>
+<li>Ecrire une fonction <code>ensembleATroisElts</code> similaire à <code>ensemblesADeuxElts</code> mais affichant tous les ensembles à trois éléments du tableau. Quelle est sa complexité?</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0047-2f"><header><h1><span
+class="taxon">Exercice. </span>Boucles impriquées <a
+class="slug"
+href="/cours-polytech-peip2-algo/0047">[0047]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de consolider les bases d'analyses de complexité, en analysant des programmes présentant des boucles imbriquées.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0048-2f"><header><h1><span
+class="taxon">Exercice. </span>Impression d'une matrice <a
+class="slug"
+href="/cours-polytech-peip2-algo/0048">[0048]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire un programme <code>afficherMatriceCarre</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et une matrice carré de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> représentée sous la forme d'un <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0028">tableau à double entrées</a></span>, et qui affiche la matrice sous la forme d'un tableau de nombres.</li>
+<li>Quelle est la complexité de la fonction <code>afficherMatriceCarre</code>?</li>
+<li>Ecrire un programme <code>afficherMatrice</code> qui prend en entrée deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> et une matrice de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n*m">n*m</span>, et qui affiche la matrice sous la forme d'un tableau de nombres.</li>
+<li>Quelle est la complexité de la fonction <code>afficherMatrice</code>?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0049-2f"><header><h1><span
+class="taxon">Exercice. </span>Lister appariements <a
+class="slug"
+href="/cours-polytech-peip2-algo/0049">[0049]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 13, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>paires</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant toutes les paires d'élements du tableau. Pour cette question, on autorise qu'un élément soit apparié avec lui-même, et on veut lister toutes les paires, même celles qui ont les même éléments mais dans un ordre différent.</li>
+<li>Quelle est la complexité de cette précédente?</li>
+<li>Ecrire une fonction <code>ensemblesADeuxElts</code> prenant en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> dont toutes les entrées sont différentes, et affichant tous les ensembles de deux éléments du tableau. Pour cette question, on considère qu'un élément ne peut pas former un ensemble avec lui même, et qu'on ne veut pas lister plusieur fois des ensembles contenant les mêmes éléments.</li>
+<li>Quelle est la complexité de cette fonction?</li>
+<li>Ecrire une fonction <code>triplets</code> similaire à <code>paires</code> mais affichant tous les triplets d'éléments du tableau. Quelle est sa complexité?</li>
+<li>Ecrire une fonction <code>ensembleATroisElts</code> similaire à <code>ensemblesADeuxElts</code> mais affichant tous les ensembles à trois éléments du tableau. Quelle est sa complexité?</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

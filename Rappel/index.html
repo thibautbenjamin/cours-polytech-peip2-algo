@@ -1,7 +1,3319 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/Rappel/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Anatomie d'un fichier C++"><meta
+property="og:description"
+content="Pour programmer en , vous pouvez utiliser l'environnement de développement en ligne mycompiler. Pour écrire un fichier , on partira toujours de la base…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Pour programmer en , vous pouvez utiliser l'environnement de développement en ligne mycompiler. Pour écrire un fichier , on partira toujours de la base…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Anatomie d'un fichier C++</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Rappel. </span>Anatomie d'un fichier C++ <a
+class="slug"
+href="/cours-polytech-peip2-algo/Rappel">[Rappel]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour programmer en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, vous pouvez utiliser l'environnement de développement en ligne <span
+class="link external"><a
+href="https://www.mycompiler.io/new/cpp">mycompiler</a></span>.  Pour écrire un fichier <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on partira toujours de la base suivante
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+using namespace std;
+
+// la définition des fonction se trouve ici
+
+int main (){
+  // le code dans la fonction main est celui
+  // qui sera exécuté par le programme.
+  return 0;
+}
+</code></pre></p><section
+class="block hide-metadata numbered"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><header><h1><span
+class="taxon">Exercice <span
+class="section-number"></span></span>Compiler votre premier programme <a
+class="slug"
+href="/cours-polytech-peip2-algo/007T">[007T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 17, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Compiler et exécuter un programme qui affiche <code>Hello, World!</code> à l'écran.</p></div></section><section
+class="block hide-metadata numbered"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><header><h1><span
+class="taxon"><span
+class="section-number"></span></span>Remplir un tableau avec des valeurs aléatoires <a
+class="slug"
+href="/cours-polytech-peip2-algo/0044">[0044]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour remplir un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> avec des valeurs générées aléatoirement, on utilisera le code suivant. Notez que pour utiliser ce code, il faut recopier la ligne <code>#include&lt;cstdlib&gt;</code> dans la partie entête de vôtre fichier.
+
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;cstdlib&gt;
+
+void generateur_tableau (int n, int tab[]){
+  for (int i = 0; i &lt; n; i++){
+    tab[i] = rand();
+  }
+ }</code></pre></p></div></section><section
+class="block hide-metadata numbered"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><header><h1><span
+class="taxon"><span
+class="section-number"></span></span>Calculer le temps mis pour exécuter une fonction <a
+class="slug"
+href="/cours-polytech-peip2-algo/0045">[0045]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour mesurer le temps mis par une fonction, on commencera par ajouter les lignes suivantes à l'entête du fichier
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;chrono&gt;
+using namespace std::chrono;</code></pre>
+Puis, pour mesurer le temps pris par la fonction <code>f</code> sur une entrée <code>x</code>, on écrira:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">auto start = high_resolution_clock::now();
+f(x);
+auto stop = high_resolution_clock::now();
+auto duree = duration_cast&lt;microseconds&gt;(stop - start);
+cout &lt;&lt; "la fonction f a pris " &lt;&lt; duree.count() &lt;&lt; " ms";</code></pre></p></div></section><section
+class="block hide-metadata numbered"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><header><h1><span
+class="taxon"><span
+class="section-number"></span></span>Longueur d'une chaîne de caractères <a
+class="slug"
+href="/cours-polytech-peip2-algo/004L">[004L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On rappelle que pour une chaîne de caractères <code>s</code>, on peut accéder à sa longueur en appelant la méthode <code>s.length()</code>.</p></div></section></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TP4-2f"><header><h1><span
+class="taxon"></span>TP 4: La course de Fibonacci <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TP4">[Seance-TP4]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de ce TP est de calculer les nombres de la suite de Fibonacci le plus rapidement possible. Ce TP est en grande partie inspiré par la <span
+class="link external"><a
+href="https://www.youtube.com/watch?v=KzT9I1d-LlQ">vidéo suivante</a></span>, qui présente des méthodes de calcul de plus en plus avancées. La suite de Fibonacci est une suite de nombres définie par la relation de récurrence suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+F(0) &amp;= 0 \\
+F(1) &amp;= 1 \\
+F(n) &amp;= F(n-1)+F(n-2)
+\end {cases}
+">
+\begin {cases}
+F(0) &amp;= 0 \\
+F(1) &amp;= 1 \\
+F(n) &amp;= F(n-1)+F(n-2)
+\end {cases}
+</span>
+Contrairement à ce dont vous pouvez avoir l'habitude, la suite de Fibonacci a deux cas de base. Cela est du au fait que le relation de récurrence qui la définit fait appel à la fois à <span
+class="katex-math"
+data-display="inline"
+data-tex="F(n-1)">F(n-1)</span> et à <span
+class="katex-math"
+data-display="inline"
+data-tex="F(n-2)">F(n-2)</span>.
+</p><section
+class="block hide-metadata"
+data-taxon="Rappel"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fRappel-2f"><header><h1><span
+class="taxon">Rappel. </span>Anatomie d'un fichier C++ <a
+class="slug"
+href="/cours-polytech-peip2-algo/Rappel">[Rappel]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour programmer en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, vous pouvez utiliser l'environnement de développement en ligne <span
+class="link external"><a
+href="https://www.mycompiler.io/new/cpp">mycompiler</a></span>.  Pour écrire un fichier <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on partira toujours de la base suivante
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+using namespace std;
+
+// la définition des fonction se trouve ici
+
+int main (){
+  // le code dans la fonction main est celui
+  // qui sera exécuté par le programme.
+  return 0;
+}
+</code></pre></p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><header><h1><span
+class="taxon">Exercice. </span>Compiler votre premier programme <a
+class="slug"
+href="/cours-polytech-peip2-algo/007T">[007T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 17, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Compiler et exécuter un programme qui affiche <code>Hello, World!</code> à l'écran.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><header><h1><span
+class="taxon"></span>Remplir un tableau avec des valeurs aléatoires <a
+class="slug"
+href="/cours-polytech-peip2-algo/0044">[0044]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour remplir un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> avec des valeurs générées aléatoirement, on utilisera le code suivant. Notez que pour utiliser ce code, il faut recopier la ligne <code>#include&lt;cstdlib&gt;</code> dans la partie entête de vôtre fichier.
+
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;cstdlib&gt;
+
+void generateur_tableau (int n, int tab[]){
+  for (int i = 0; i &lt; n; i++){
+    tab[i] = rand();
+  }
+ }</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><header><h1><span
+class="taxon"></span>Calculer le temps mis pour exécuter une fonction <a
+class="slug"
+href="/cours-polytech-peip2-algo/0045">[0045]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour mesurer le temps mis par une fonction, on commencera par ajouter les lignes suivantes à l'entête du fichier
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;chrono&gt;
+using namespace std::chrono;</code></pre>
+Puis, pour mesurer le temps pris par la fonction <code>f</code> sur une entrée <code>x</code>, on écrira:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">auto start = high_resolution_clock::now();
+f(x);
+auto stop = high_resolution_clock::now();
+auto duree = duration_cast&lt;microseconds&gt;(stop - start);
+cout &lt;&lt; "la fonction f a pris " &lt;&lt; duree.count() &lt;&lt; " ms";</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><header><h1><span
+class="taxon"></span>Longueur d'une chaîne de caractères <a
+class="slug"
+href="/cours-polytech-peip2-algo/004L">[004L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On rappelle que pour une chaîne de caractères <code>s</code>, on peut accéder à sa longueur en appelant la méthode <code>s.length()</code>.</p></div></section></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005H-2f"><header><h1><span
+class="taxon"></span>Manipulation des grands entiers <a
+class="slug"
+href="/cours-polytech-peip2-algo/005H">[005H]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour manipuler des entiers qui dépassent la taille maximale des entiers que l'on représenter normalement en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on utilisera la bibliothèque ttmath. Pour cela, veuillez tout d'abord <span
+class="link external"><a
+href="https://www.ttmath.org/_download">télécharger la dernière version</a></span>. Ensuite, il faudra extraire le dossier appelé ttmath et le placer à la racine de votre projet. Pour utiliser cette bibliothèque, il faudra ajouter la ligne suivante à votre code:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include"ttmath/ttmath.h"
+</code></pre>
+Cela nous donnera accès au type de donnée <code>ttmath::Int&lt;100&gt;</code> que l'on utilisera pour représenter des nombres pouvant devenir très grands. On pourra ensuite utiliser les opérateurs habituels pour manipuler ces nombres, sans risquer d'avoir des résultats faussés par un dépassement arithmétique
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+ttmath::Int&lt;100&gt; a, b;
+a = 123456789101112;
+b = 123456789101113;
+cout &lt;&lt; a * b;
+</code></pre>
+Pour initialiser un nombre avec une valeur supérieure à la valeur maximale d'un entier, on représentera ce nombre par une chaine de caractères:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+ttmath::Int&lt;100&gt; c,d;
+c = "12345630890198039840983091384019384098";
+d = "9876787801900298098309809820980398";
+cout &lt;&lt; c * d;
+</code></pre>
+On peut ensuite utiliser toutes les opérations habituelles sur les entiers, en utilisant le type des grands entiers à la place. Cependant, on ne passera pas de grands entiers comme argument d'une fonction, par contre on peut tout à fait écrire des fonctions qui retournent des grands entiers.
+</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005I-2f"><header><h1><span
+class="taxon">Exercice. </span>Implémentation naïve des suites de Fibonacci <a
+class="slug"
+href="/cours-polytech-peip2-algo/005I">[005I]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour cette exercice, il ne sera pas la peine d'utiliser de grands entiers. L'objectif ici est d'implémenter une version naïve de l'algorithme de Fibonacci.
+<ol><li>Ecrire une fonction <code>fibonacci</code> prenant en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et renvoyant le <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> nombre de Fibonacci, calculé de manière récursive naïve.</li>
+<li>Rappeler la complexité de cette fonction vue en amphi.</li>
+<li>Mesurer le temps mis par cette fonction sur des entrées de tailles diverses et tracer une courbe. Arrêtez vous dès que la fonction dépasse 10 secondes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005R-2f"><header><h1><span
+class="taxon">Exercice. </span>Implémentation mémoisée des suites de Fibonacci <a
+class="slug"
+href="/cours-polytech-peip2-algo/005R">[005R]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">December 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour cette exercice, on utilisera les grands entiers. L'objectif ici est d'implémenter l'algorithme de calcul des suites de Fibonacci grâce à la mémoisation. On rappelle que pour cela on placera les valeurs dans un tableau de grands entiers <code>memo</code>, de telle sorte que <code>memo[n]</code> contienne la valeur de <code>fibonacci(n)</code> si ce dernier a déjà été calculé, ou <span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sinon.
+<ol><li>Ecrire une fonction <code>fibonacciMemoAux</code> prenant en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de grands entiers <code>memo</code> contenant le calcul mémoisé, et renvoyant le <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> nombre de Fibonacci, calculé de manière récursive avec mémoisation. Pensez à bien ajouter le résultat de votre calcul au tableau de mémoisation, si celui n'a pas déjà été mémoisé.</li>
+<li>Ecrire une fonction <code>fibonacciMemo</code> prenant en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et renvoyant un grand entier égal au <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> nombre de Fibonacci calculé avec mémoisation, en appelant la fonction précédente. Pour cela il faudra créer un tableau de mémoisation de la bonne taille et l'initialiser correctement.</li>
+<li>Rappeler la complexité de cette fonction vue en amphi.</li>
+<li>Mesurer le temps mis par cette fonction sur des entrées de tailles diverses et tracer une courbe. Arrêtez vous dès que la fonction dépasse 10 secondes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005S-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Implémentation des suites de Fibonacci à l'aide du calcul matriciel <a
+class="slug"
+href="/cours-polytech-peip2-algo/005S">[005S]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">December 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le calcul des suites de Fibonacci avec la mémoisation est rapide, mais il n'est pas encore optimal. De plus il demande beaucoup de place en mémoire, car il demande, pour calculer une valeur de la suite de fibonacci de stocker en mémoire toutes les valeurs précédentes. En réalité, pour calculer une valeur, il suffit d'avoir accès seulement aux deux valeurs précédentes, il n'est pas nécessaire de stocker toutes les autres. Pour traduire cette contrainte, on va changer de stratégie, et plutôt que de calculer la suite de fibonacci, on va calculer la suite de vecteurs suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="A_n = \begin {bmatrix} F_n \\ F_{n-1} \end {bmatrix}">A_n = \begin {bmatrix} F_n \\ F_{n-1} \end {bmatrix}</span>
+On remarque que la relation de récurrence sur les suites de Fibonacci se traduit en une relation de récurrence sur les <span
+class="katex-math"
+data-display="inline"
+data-tex="A_n">A_n</span>, que l'on peut écrire comme ceci:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {align*}
+A_1 &amp;= \begin {bmatrix} 0 \\ 1 \end {bmatrix}
+&amp; A_n &amp;= \begin {bmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end {bmatrix} A_{n-1}
+\end {align*}
+">
+\begin {align*}
+A_1 &amp;= \begin {bmatrix} 0 \\ 1 \end {bmatrix}
+&amp; A_n &amp;= \begin {bmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end {bmatrix} A_{n-1}
+\end {align*}
+</span>
+
+<ol><li>Ecrire une fonction <code>multiplierMatrices</code> qui réalise la multiplication de deux matrices, qui prend en entrée deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="n_1">n_1</span>, <span
+class="katex-math"
+data-display="inline"
+data-tex="k_1">k_1</span>, une matrice <code>mat1</code> de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n_1\times  k_1">n_1\times  k_1</span>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="k_2">k_2</span>, une matrice <code>mat2</code> de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="k_1 \times  k_2">k_1 \times  k_2</span>, et une matrice <code>res</code> de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n_1\times  k_2">n_1\times  k_2</span>, et qui remplit la matrice <code>res</code> avec le résultat de la multiplication des deux matrices <code>mat1</code> et <code>mat2</code>. Pour déclarer dans une fonction un argument qui est une matrice de grands entiers on écrira
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void f (ttmath::Int&lt;100&gt;** matrice){}</code></pre></li>
+<li>A l'aide de la fonction de multiplication des matrices ci-dessus et de la formule de récurrence, écrire une fonction récursive permettant de calculer grâce à des produit matriciels le <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> terme de la suite de Fibonacci.</li>
+<li>Mesurer le temps mis par cette fonction sur des entrées de tailles diverses et tracer une courbe. Arrêtez vous dès que la fonction dépasse 10 secondes.</li></ol></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le changement de perspective en passant aux matrices nous permet en réalité de gagner encore plus en efficacité. En effet, la suite de vecteurs précédente est en faite une suite géométrique (avec la multiplication des matrices, mais ce n'est pas grave). Cela permet d'écrire une formule close pour la valeur de <span
+class="katex-math"
+data-display="inline"
+data-tex="A_n">A_n</span>:
+<span
+class="katex-math"
+data-display="block"
+data-tex="A_n = \begin {bmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end {bmatrix}^{n-1} A_{1}">A_n = \begin {bmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end {bmatrix}^{n-1} A_{1}</span>
+Notre nouvel algorithme pour calculer le terme de la suite de fibonacci consiste à calculer la valeur de cette formule, grâce à <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004A">l'algorithme récursif d'exponentiation rapide</a></span>.
+<ol><li>Ecrire une fonction <code>puissanceMatrice</code> qui prend en entrée un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span>, une matrice de taille de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="k\times  k">k\times  k</span> et un nombre <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et qui calcule la puissance <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> de la matrice de manière récursive grâce à l'exponentiation rapide.</li>
+<li>A l'aide de la fonction de multiplication des matrices ci-dessus et de la formule de récurrence, écrire une fonction récursive permettant de calculer grâce à des produit matriciels le <span
+class="katex-math"
+data-display="inline"
+data-tex="n^e">n^e</span> terme de la suite de Fibonacci.</li>
+<li>Mesurer le temps mis par cette fonction sur des entrées de tailles diverses et tracer une courbe. Arrêtez vous dès que la fonction dépasse 10 secondes.</li></ol></p></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TP3-2f"><header><h1><span
+class="taxon"></span>TP 3: Les algorithmes de tris récursifs <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TP3">[Seance-TP3]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><section
+class="block hide-metadata"
+data-taxon="Rappel"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fRappel-2f"><header><h1><span
+class="taxon">Rappel. </span>Anatomie d'un fichier C++ <a
+class="slug"
+href="/cours-polytech-peip2-algo/Rappel">[Rappel]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour programmer en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, vous pouvez utiliser l'environnement de développement en ligne <span
+class="link external"><a
+href="https://www.mycompiler.io/new/cpp">mycompiler</a></span>.  Pour écrire un fichier <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on partira toujours de la base suivante
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+using namespace std;
+
+// la définition des fonction se trouve ici
+
+int main (){
+  // le code dans la fonction main est celui
+  // qui sera exécuté par le programme.
+  return 0;
+}
+</code></pre></p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><header><h1><span
+class="taxon">Exercice. </span>Compiler votre premier programme <a
+class="slug"
+href="/cours-polytech-peip2-algo/007T">[007T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 17, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Compiler et exécuter un programme qui affiche <code>Hello, World!</code> à l'écran.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><header><h1><span
+class="taxon"></span>Remplir un tableau avec des valeurs aléatoires <a
+class="slug"
+href="/cours-polytech-peip2-algo/0044">[0044]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour remplir un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> avec des valeurs générées aléatoirement, on utilisera le code suivant. Notez que pour utiliser ce code, il faut recopier la ligne <code>#include&lt;cstdlib&gt;</code> dans la partie entête de vôtre fichier.
+
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;cstdlib&gt;
+
+void generateur_tableau (int n, int tab[]){
+  for (int i = 0; i &lt; n; i++){
+    tab[i] = rand();
+  }
+ }</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><header><h1><span
+class="taxon"></span>Calculer le temps mis pour exécuter une fonction <a
+class="slug"
+href="/cours-polytech-peip2-algo/0045">[0045]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour mesurer le temps mis par une fonction, on commencera par ajouter les lignes suivantes à l'entête du fichier
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;chrono&gt;
+using namespace std::chrono;</code></pre>
+Puis, pour mesurer le temps pris par la fonction <code>f</code> sur une entrée <code>x</code>, on écrira:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">auto start = high_resolution_clock::now();
+f(x);
+auto stop = high_resolution_clock::now();
+auto duree = duration_cast&lt;microseconds&gt;(stop - start);
+cout &lt;&lt; "la fonction f a pris " &lt;&lt; duree.count() &lt;&lt; " ms";</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><header><h1><span
+class="taxon"></span>Longueur d'une chaîne de caractères <a
+class="slug"
+href="/cours-polytech-peip2-algo/004L">[004L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On rappelle que pour une chaîne de caractères <code>s</code>, on peut accéder à sa longueur en appelant la méthode <code>s.length()</code>.</p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Convention"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007U-2f"><header><h1><span
+class="taxon">Convention. </span>Représebtation d'une portion de tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/007U">[007U]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">December 3, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour représenter une portion de tableau, on utilise deux indices que l'on appelle <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>. La portion représentée correspond à la plage d'indices <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,\ldots ,j-1]">[i,\ldots ,j-1]</span>. En d'autre termes, l'indice de gauche est toujours inclus et l'indice de droite est toujours exclus.</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004S-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri fusion <a
+class="slug"
+href="/cours-polytech-peip2-algo/004S">[004S]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri fusion, un algorithme de tri <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004R">récursif</a></span>, qui atteint la meilleure complexité théorique pour un algorithme de tri.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004T-2f"><header><h1><span
+class="taxon"></span>Principe du tri fusion <a
+class="slug"
+href="/cours-polytech-peip2-algo/004T">[004T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri fusion est un algorithme de tri récursif qui repose sur le principe de diviser pour régner. Afin de gagner en efficacité, le principe est de faire beaucoup diminuer la taille du tableau que l'on cherche à trier à chaque appel récursif. Pour cela, on commence par reformuler le problème du tri, en disant qu'étant donné un tableau, on va chercher à trier tous les éléments dont la position est dans l'intervalle <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,...,j-1]">[i,...,j-1]</span>. C'est un problème plus général qui nous donne bien une réponse à notre problème initial: pour trier un tableau de longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tout entier, il suffit en effet de trier tous les éléments dont la position est dans l'intervalle <span
+class="katex-math"
+data-display="inline"
+data-tex="[0,...,n-1]">[0,...,n-1]</span>, puisque ce sont tous les éléments. Pour effectuer le tri fusion, on trie tous les élément du tableau dont la position est dans l'intervalle <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,...,j-1]">[i,...,j-1]</span> comme suit:
+<ul><li><strong>Cas de base:</strong> Si l'intervalle <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,...,j-1]">[i,...,j-1]</span> est de longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>, il s'agit de trier un seul élément. Comme un élément unique est toujours trié, il n'y a rien à faire.</li>
+<li><strong>Cas récursif:</strong> Sinon on divise l'intervalle <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,\ldots ,j-1]">[i,\ldots ,j-1]</span> en deux sous intervalles de même longueur (ou de longueur aussi proche que possible). Cela nous donne l'indice <span
+class="katex-math"
+data-display="inline"
+data-tex="k\in [i,\ldots ,j-1]">k\in [i,\ldots ,j-1]</span>, et on appelle récursivement le tri fusion pour les intervalles <span
+class="katex-math"
+data-display="inline"
+data-tex="[i,\ldots ,k-1]">[i,\ldots ,k-1]</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="k,\ldots ,j-1">k,\ldots ,j-1</span> du tableau. On obtient ainsi deux sous tableau triés, et on appelle ensuite une fonction de fusion qui calcule un tableau trié à partir de ces deux sous-tableaux.</li></ul></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004U-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri fusion <a
+class="slug"
+href="/cours-polytech-peip2-algo/004U">[004U]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les animations suivantes peuvent aider à comprendre le tri fusion. La première est tirée de la page wikipedia, la seconde a été réalisée à l'aide du logiciel <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span> <mark>TODO</mark></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004V-2f"><header><h1><span
+class="taxon">Exercice. </span>La récursion associée au tri fusion <a
+class="slug"
+href="/cours-polytech-peip2-algo/004V">[004V]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Dans un premier temps, on se concentre sur la structure récursive du tri fusion. Pour cela, on va prendre comme fonction de fusion une fonction vide:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+void fusion (int tab[], int i, int j, int k){
+}
+</code></pre>
+Bien sûr, si l'on ne complète pas la fonction de fusion de manière adéquate, notre algorithme récursif ne va pas trier le tableau. Cependant, cela va nous permettre de bien comprendre la structure de la récursion.
+<ol><li>Ecrire un algorithme <code>triFusionRec</code> qui prend en entrée un tableau et deux indices, et qui effectue le tri fusion, en appelant la fausse fonction de fusion (donc qui pour l'instant ne trie pas le tableau, mais met en place le principe récursif du tri fusion). On utilisera la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/007U">convetion</a></span>.</li>
+<li>Ecrire une fonction <code>triFusion</code> qui prend en entrée un entier <code>n</code> et un tableau de taille <code>n</code> et qui appelle <code>triFusionRec</code> avec les bons indices pour parcourir l'ensemble du tableau.</li>
+<li>Tester la fonction <code>triFusion</code> sur quelques exemples. Que fait elle?.</li>
+<li>Ajouter une ligne d'affichage (avec <code>cout</code>) à votre fonction <code>triFusionRec</code> de manière à suivre les appels récursifs et leurs arguments.</li>
+<li>Compter expérimentalement le nombre d'appels récursifs à <code>triFusionRec</code> suivant les entrées, et en déduire une relation entre les entrées et le nombre d'appels récursifs.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004W-2f"><header><h1><span
+class="taxon">Exercice. </span>La fonction de fusion linéaire <a
+class="slug"
+href="/cours-polytech-peip2-algo/004W">[004W]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On va écrire la fonction de fusion de complexité linéaire, qui est la plus simple à écrire et utilise un tableau annexe. Cette fonction prend en entrée un tableau et trois indices <code>i</code>, <code>j</code> et <code>k</code>. Les indices <code>i</code> et <code>j</code> déterminent les bornes de la partie du tableau sur laquelle on fait la fusion, et l'indice <code>k</code> détermine la séparation entre les deux sous-tableaux.
+<ol><li>Cette fonction est appelée dans la fonction <code>triFusionRec</code> après chacun des deux appels récursifs sur les deux sous-tableaux. Quelles sont les conditions que l'entrée de la fonction de fusion va toujours vérifier? (Dans cette question, on attend un description, il ne s'agit pas de vérifier par le code que les conditions sont vérifiées)</li>
+<li>Ecrire la fonction de fusion, en définissant un tableau annexe que l'on va construire au fur et à mesure, et dont on va ensuite recopier le contenu dans notre tableau original.</li>
+<li>Tester l'algorithme <code>triFusion</code> pour vérifier que l'on fait bien le tri.</li>
+<li>Mesurer le temps pris par l'algorithme sur <span
+class="katex-math"
+data-display="inline"
+data-tex="5">5</span> tableaux <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">remplis aléatoirement</a></span> dont les tailles vont de <span
+class="katex-math"
+data-display="inline"
+data-tex="100">100</span> à <span
+class="katex-math"
+data-display="inline"
+data-tex="10000">10000</span>. Tracer la courbe correspondante (vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>).</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004X-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>La fonction de fusion quadratique <a
+class="slug"
+href="/cours-polytech-peip2-algo/004X">[004X]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On va écrire la fonction de fusion qui procède en place, c'est à dire sans utiliser de tableau annexe, et dont la complexité est quadratique.
+<ol><li>Ecrire la fonction <code>deplacer</code> qui prend en entrée un tableau et deux positions <code>i</code> et <code>j</code> et qui insère l'élément en position <code>j</code> dans la position <code>i</code>, et décale tous les éléments dans les positions entre <code>i</code> et <code>j-1</code> de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span> de manière à ne perdre aucun élément.</li>
+<li>Ecrire la fonction de fusion, qui effectue la fusion du tableau en place.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Y-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Comparaison expérimentale des deux versions du tri fusion <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Y">[004Y]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif est de comparer les deux versions du tri fusion expérimentalement. Pour cela, on va mesurer le temps pris par chacune des deux versions de la fusion, en faisant varier la taille (prendre <span
+class="katex-math"
+data-display="inline"
+data-tex="5">5</span> tailles comprises entre <span
+class="katex-math"
+data-display="inline"
+data-tex="100">100</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="10000">10000</span>) dans les conditions suivantes:
+<ol><li>Des tableaux <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générés aléatoirement</a></span>.</li>
+<li>Des tableaux déjà triés dans l'ordre croissant.</li>
+<li>Des tableaux presque triés (pour les obtenir, partir d'un tableau trié, et effectuer <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> transpositions aléatoires, <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> étant la taille du tableau divisée par <span
+class="katex-math"
+data-display="inline"
+data-tex="10">10</span>).</li>
+<li>Des tableaux triés dans l'ordre décroissant.</li></ol></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004Z-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/004Z">[004Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri rapide, un autre algorithme autre de tri récursif, qui atteint la meilleure complexité théorique pour un algorithme de tri.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0050-2f"><header><h1><span
+class="taxon"></span>Principe du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0050">[0050]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le tri rapide est un algorithme de tri récursif, qui fonctionne de manière duale au <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004T">tri fusion</a></span>. En effet, dans le tri fusion, on commence par appeler récursivement la fonction sur deux sous-tableaux, puis on assemble les résultats à l'aide de l'algorithme de fusion. Dans le tri rapide au contraire, on commence par faire un pré-traitement des données, puis on appelle l'algorithme récursivement sur deux sous tableaux. Grâce à notre pré-traitement, on n'aura pas besoin d'assembler les résultats des appels récursifs, car on assurera que si chacun des deux sous-tableaux est trié, alors le tableau complet est trié. Pour que cela soit possible, il faut que tous les éléments du sous-tableau de gauche soient plus petits que tous les éléments du sous-tableau de droite. Le pré-traitement, que l'on appèlera <em>partitionnement</em> s'assure que c'est bien le cas. Pour ce faire, on choisit un élément du tableau, que l'on appelle le <em>pivot</em>, et on créé deux sous-tableaux, l'un contenant tous les éléments plus petits que le pivot, et l'autre contenant tous les éléments plus grands que le pivot. Cela signifie qu'on ne connaît pas à l'avance les tailles des sous-tableaux.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0053-2f"><header><h1><span
+class="taxon"></span>Choix du pivot <a
+class="slug"
+href="/cours-polytech-peip2-algo/0053">[0053]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour un maximum d'efficacité, on voudrait que les deux sous-tableaux aient toujours une taille proche d'être la même, c'est à dire que le pivot soit la médiane du tableau. Si les tableaux que l'on cherche à trier sont aléatoires, ce sera en moyenne le cas, quelque soit le choix du pivot. Il peut arriver que l'on cherche à traiter des tableaux qui ne sont pas complètement aléatoires, auquel cas, on pourra adapter le choix du pivot pour un maximum d'efficacité. Des choix courants consistent à choisir le pivot comme étant soit le premier élément, le dernier élément, un élément aléatoire, ou même la médiane de trois éléments aléatoires. En générale, calculer la médiane du tableau entier pour l'utiliser comme pivot donne la meilleure complexité, mais est associé à une constante élevée qui fait que cela ne vaut pas le coup.</p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour un maximum d'efficacité, on voudrait que les deux sous-tableaux aient toujours une taille proche d'être la même, c'est à dire que le pivot soit la médiane du tableau. Si les tableaux que l'on cherche à trier sont aléatoires, ce sera en moyenne le cas, quelque soit le choix du pivot. Il peut arriver que l'on cherche à traiter des tableaux qui ne sont pas complètement aléatoires, auquel cas, on pourra adapter le choix du pivot pour un maximum d'efficacité. Des choix courants consistent à choisir le pivot comme étant soit le premier élément, le dernier élément, un élément aléatoire, ou même la médiane de trois éléments aléatoires. En générale, calculer la médiane du tableau entier pour l'utiliser comme pivot donne la meilleure complexité, mais est associé à une constante élevée qui fait que cela ne vaut pas le coup.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0051-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0051">[0051]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les animations suivantes peuvent aider à comprendre le tri rapide. La première est tirée de la page wikipedia, la seconde a été réalisée à l'aide du logiciel <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span> <mark>TODO</mark></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0052-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri rapide avec le partitionnement naïf <a
+class="slug"
+href="/cours-polytech-peip2-algo/0052">[0052]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement simple. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son dernier élément, et pour réaliser l'algorithme de partition, on crée un tableau annexe de même taille que notre tableau original, que l'on rempli en parcourant le tableau original de la manière suivante:
+<ul><li>Si l'élément que l'on considère est plus petit que le pivot, on le positionne à la première case non-initialisée du tableau annexe</li>
+<li>Si l'élément que l'on considère est plus grand que le pivot, on le positionne à la dernière case non-initialisée du tableau annexe</li></ul>
+Une fois cela fait, on recopie le tableau annexe dans le tableau courant.
+
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à la nouvelle position de l'élément initialement situé à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span>.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0054-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Le tri rapide avec le partitionnement de Lomuto <a
+class="slug"
+href="/cours-polytech-peip2-algo/0054">[0054]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 20, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Lomuto. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son dernier élément, et on réalise l'algorithme de partition en place. Pour cela, on maintient deux indices <code>petits</code> et <code>i</code>. L'indice <code>petits</code> représente la limite de tous les éléments connus comme étant plus petits que le pivot. C'est à dire qu'à tout moment, tous les éléments d'indice plus petit que <code>petits</code><span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sont effectivement plus petits que le pivot. L'indice <code>i</code> représente l'endroit du tableau que l'on a exploré, il est toujours au moins aussi grand que <code>petits</code>. A chaque étape, on procède ainsi:
+<ul><li>Si l'indice positionné à <code>i</code> est plus petit que le pivot, on l'échange avec celui positionné à <code>petits</code> et on incrémente <code>petits</code> et <code>i</code></li>
+<li>Sinon, on incrémente seulement <code>i</code></li></ul>
+Après avoir parcouru tout le tableau sauf la dernière case, on échange la dernière case (le pivot) avec <code>petits</code>, pour placer le pivot à sa bonne position.
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à la nouvelle position de l'élément initialement situé à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j-1">j-1</span>.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0055-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Tri rapide avec partitionnement de Hoare <a
+class="slug"
+href="/cours-polytech-peip2-algo/0055">[0055]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de programmer le tri fusion, en utilisant un algorithme de partitionnement de Hoare. Pour cet exercice, on va choisir le pivot d'un tableau comme étant son premier élément, et on réalise l'algorithme de partition en place. Pour cela, on maintient deux indices <code>petits</code> et <code>grands</code>. L'indice <code>petits</code> parcourt le tableau à l'endroit et représente la limite de tous les les éléments connus comme étant plus petits que le pivot, c'est à dire qu'à tout moment, tous les éléments d'indice plus petit que <code>petits</code><span
+class="katex-math"
+data-display="inline"
+data-tex="-1">-1</span> sont effectivement plus petits que le pivot. L'indice <code>grands</code> est symmétrique: il parcourt le tableau à l'envers et représente la limite des éléments connus comme étant plus grands que le pivot, c'est à dire qu'à tout moment, les éléments d'indice plus grand que <code>grands</code><span
+class="katex-math"
+data-display="inline"
+data-tex="+1">+1</span> sont tous plus grands que le pivot. Pour cette version, il est important de préciser que les éléments égaux au pivot peuvent être positionnés dans n'importe lequel des deux sous-tableaux. A chaque étape, on procède ainsi:
+<ul><li>On incrémente <code>petits</code> jusqu'à tomber sur un élément supérieur ou égal au pivot, et on décrémente <code>j</code> jusqu'à tomber sur un élément inférieur ou égal au pivot</li>
+<li>On échange les éléments situés en position <code>petits</code> et <code>grands</code></li></ul>
+Puis on répète jusqu'à ce que les indices <code>petits</code> et <code>grands</code> se rencontrent ou se croisent.
+<ol><li>Ecrire une fonction <code>partition</code> qui prend en entrée un tableau et deux positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>, et qui modifie le tableau de manière à le séparer avec d'un côté tous les éléments plus petits que celui initialement situé en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de l'autre tous les éléments plus grand que celui-ci. Cette fonction renverra un entier correspondant à l'indice du premier élément du sous-tableaux de droite.</li>
+<li>Ecrire la fonction <code>triRapide</code> qui effectue l'algorithme de tri rapide.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (optionnel)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0056-2f"><header><h1><span
+class="taxon">Exercice (optionnel). </span>Comparaison expérimentale des implémentations du tri rapide <a
+class="slug"
+href="/cours-polytech-peip2-algo/0056">[0056]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>
+Mesurer expérimentalement le temps pris par chacune des versions du tri fusion, sur des tableaux de différentes tailles avec les propriétés suivantes:
+<ol><li>Des tableaux générés aléatoirement</li>
+<li>Des tableaux déjà triés par ordre croissant</li>
+<li>Des tableaux presque triés (pour les obtenir, partir d'un tableau trié, et effectuer <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> transpositions aléatoires, <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> étant la taille du tableau divisée par <span
+class="katex-math"
+data-display="inline"
+data-tex="10">10</span>).</li>
+<li>Des tableaux triés dans l'ordre décroissant.</li></ol></li>
+<li>Quelle amélioration pouvez-vous proposer pour améliorer la complexité des algorithmes dans les 3 derniers cas. Implémentez et testez expérimentalement vos idées.</li></ol></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice (bonus)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0057-2f"><header><h1><span
+class="taxon">Exercice (bonus). </span>Calcul des suites de Hofstadter <a
+class="slug"
+href="/cours-polytech-peip2-algo/0057">[0057]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter les <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Suite_de_Hofstadter">suites de Hofstadter</a></span>, des suites d'entiers définies par des relations de récurrence élaborées.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005A-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005A">[005A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+G(0) &amp;= 0 \\
+G(n) &amp;= n - G(G(n-1))
+\end {cases}">
+\begin {cases}
+G(0) &amp;= 0 \\
+G(n) &amp;= n - G(G(n-1))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterG</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0058-2f"><header><h1><span
+class="taxon">Exercice. </span>Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/0058">[0058]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span> sont deux suites définies ensemble, par les formules suivantes
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+M(0) &amp;= 0 \\
+M(n) &amp;= n - F(M(n-1))
+\end {cases}
+\qquad 
+\begin {cases}
+F(0) &amp;= 1 \\
+F(n) &amp;= n - M(F(n-1))
+\end {cases}
+">
+\begin {cases}
+M(0) &amp;= 0 \\
+M(n) &amp;= n - F(M(n-1))
+\end {cases}
+\qquad 
+\begin {cases}
+F(0) &amp;= 1 \\
+F(n) &amp;= n - M(F(n-1))
+\end {cases}
+</span>
+Pour calculer ces suites, on utilisera donc deux fonctions <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0059">mutuellement récursives</a></span>!
+<ol><li>Implémenter des fonctions <code>hofstadterM</code> et <code>hofstadterF</code> permettant de cacluler la valeur des suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span>.</li>
+<li>Afficher les premiers éléments de chaque suite.</li>
+<li>Mesurer expérimentalement le temps pris par ces fonctions lorsque les entrées deviennent grandes. </li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005B-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005B">[005B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+H(0) &amp;= 0 \\
+H(n) &amp;= n - H(H(H(n-1)))
+\end {cases}">
+\begin {cases}
+H(0) &amp;= 0 \\
+H(n) &amp;= n - H(H(H(n-1)))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterH</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005C-2f"><header><h1><span
+class="taxon">Exercice. </span>Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005C">[005C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span> sont deux suites définies ensembles, par les formules suivantes
+<img
+src="/cours-polytech-peip2-algo/a6deec03e4daf4c2a53a914fb3966e53.svg"
+loading="lazy"></img>
+Pour calculer ces suites, on utilisera donc deux fonctions <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0059">mutuellement récursives</a></span>!
+<ol><li>Implémenter des fonctions <code>hofstadterR</code> et <code>hofstadterS</code> permettant de cacluler la valeur des suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span>.</li>
+<li>Afficher les premiers éléments de chaque suite.</li>
+<li>Mesurer expérimentalement le temps pris par ces fonctions lorsque les entrées deviennent grandes. </li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005D-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005D">[005D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}">
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterQ</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li>
+<li>Proposer et implémenter une amélioration permettant de calculer la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> de manière plus rapide.</li></ol></p></div></section></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TP2-2f"><header><h1><span
+class="taxon"></span>TP2 : Algorithmes de recherche de sous-chaîne <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TP2">[Seance-TP2]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, with contributions from <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004H-2f"><header><h1><span
+class="taxon"></span>Le problème de la recherche de sous-chaînes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004H">[004H]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Un problème de <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Algorithme_de_recherche_de_sous-cha%C3%AEne">recherche de sous-chaîne</a></span> (ou en anglais <em>string-matching problem</em>) est un problème dans lequel on dispose une chaîne de charactère que l'on appellera le <em>motif</em>, et l'on donne une chaîne de chacactères <span
+class="katex-math"
+data-display="inline"
+data-tex="s">s</span> en entrée. Le problème consiste à trouver toutes les occurrences (ou parfois simplement la première occurrence) du motif dans la chaîne de charactère <span
+class="katex-math"
+data-display="inline"
+data-tex="s">s</span>.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Par exemple, supposons que le motif soit la chaîne de charactère "ille" et que la chaîne donnée en entrée soit "La vieille maison dans la ville." alors le motif apparaît aux deux positions affichées en gras: "La vie<strong>ille</strong> maison dans la v<strong>ille</strong>". Un algorithme de recherche de sous-chaîne devra alors renvoyer les positions de début des deux sous-chaînes en gras, (ou alors seulement la position de la première)</p></div></section><section
+class="block hide-metadata"
+data-taxon="Rappel"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fRappel-2f"><header><h1><span
+class="taxon">Rappel. </span>Anatomie d'un fichier C++ <a
+class="slug"
+href="/cours-polytech-peip2-algo/Rappel">[Rappel]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour programmer en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, vous pouvez utiliser l'environnement de développement en ligne <span
+class="link external"><a
+href="https://www.mycompiler.io/new/cpp">mycompiler</a></span>.  Pour écrire un fichier <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on partira toujours de la base suivante
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+using namespace std;
+
+// la définition des fonction se trouve ici
+
+int main (){
+  // le code dans la fonction main est celui
+  // qui sera exécuté par le programme.
+  return 0;
+}
+</code></pre></p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><header><h1><span
+class="taxon">Exercice. </span>Compiler votre premier programme <a
+class="slug"
+href="/cours-polytech-peip2-algo/007T">[007T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 17, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Compiler et exécuter un programme qui affiche <code>Hello, World!</code> à l'écran.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><header><h1><span
+class="taxon"></span>Remplir un tableau avec des valeurs aléatoires <a
+class="slug"
+href="/cours-polytech-peip2-algo/0044">[0044]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour remplir un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> avec des valeurs générées aléatoirement, on utilisera le code suivant. Notez que pour utiliser ce code, il faut recopier la ligne <code>#include&lt;cstdlib&gt;</code> dans la partie entête de vôtre fichier.
+
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;cstdlib&gt;
+
+void generateur_tableau (int n, int tab[]){
+  for (int i = 0; i &lt; n; i++){
+    tab[i] = rand();
+  }
+ }</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><header><h1><span
+class="taxon"></span>Calculer le temps mis pour exécuter une fonction <a
+class="slug"
+href="/cours-polytech-peip2-algo/0045">[0045]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour mesurer le temps mis par une fonction, on commencera par ajouter les lignes suivantes à l'entête du fichier
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;chrono&gt;
+using namespace std::chrono;</code></pre>
+Puis, pour mesurer le temps pris par la fonction <code>f</code> sur une entrée <code>x</code>, on écrira:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">auto start = high_resolution_clock::now();
+f(x);
+auto stop = high_resolution_clock::now();
+auto duree = duration_cast&lt;microseconds&gt;(stop - start);
+cout &lt;&lt; "la fonction f a pris " &lt;&lt; duree.count() &lt;&lt; " ms";</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><header><h1><span
+class="taxon"></span>Longueur d'une chaîne de caractères <a
+class="slug"
+href="/cours-polytech-peip2-algo/004L">[004L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On rappelle que pour une chaîne de caractères <code>s</code>, on peut accéder à sa longueur en appelant la méthode <code>s.length()</code>.</p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004I-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme naïf de recherche de sous-chaînes <a
+class="slug"
+href="/cours-polytech-peip2-algo/004I">[004I]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Objectif</strong>: Le but de cet exercice est d'implémenter un algorithme naïf de recherche de sous-chaînes, consistant à tester toutes les positions possibles, jusqu'à en trouver une qui fonctionne.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>matchPosition</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, et qui renvoie <code>true</code> si le motif apparaît en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> dans la chaîne <code>s</code> et <code>false</code> sinon. On pourra supposer que <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> est plus petit que la différence entre la longueur de <code>s</code> et celle de <code>motif</code>.</li>
+<li>Ecrire une fonction <code>rechercheSousChaines</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et qui affiche à l'écran toutes les positions de la chaîne <code>s</code> à laquelle le motif apparaît.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li>
+<li>Quelle est la complexité de cette fonction?
+<details>
+<summary><strong>[Indice]</strong></summary>
+Pensez à trouver le pire des cas, pour chacune des deux fonctions ci-dessus, et à comment les combiner.
+</details></li></ol></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Cet algorithme est en pratique peu optimal: en effet, dans l'éventualité où la première lettre du motif correspond à la première lettre de la position courante, on va comparer la seconde lettre du motif et la seconde lettre de la position courante. Puis, à l'itération suivante, à l'étape suivante, cette même lettre sera à nouveau comparée, mais cette fois avec la première lettre du motif. Cela fait plus de comparaisons que nécessaire. Autrement dit: il n'y a pas de propagation d'information d'une itération à l'autre.</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004J-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme de Rabin-Karp <a
+class="slug"
+href="/cours-polytech-peip2-algo/004J">[004J]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'algorithme de Rabin-Karp est un algorithme pour résoudre le problème de la recherche de sous-chaîne qui améliore <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004I">l'algorithme naïf</a></span> en introduisant une heuristique pour éviter de faire certaines comparaisons. Pour que cette algorithme soit efficace, il faut que le calcule de cette heuristique soit plus rapide que la comparaison des chaînes de caractères. Pour cela, on va introduire une notion de signature (appelée <em>hach</em>) associée à une chaîne de caractère, et avant de comparer deux chaînes de caractères, on va calculer leur hach et les comparer entre eux. Si les haches sont différents, on sait que les chaînes de caractères seront différentes sans même avoir besoin de les comparer. Si les haches sont les mêmes, alors il faudra comparer les chaînes de caractères pour savoir si elles sont les mêmes. Toute l'astuce de cet algorithme est de choisir une <em>fonction de hachage</em> (c'est à dire une manière de calculer le hach) qui soit efficace à calculer à partir du hach associé à l'étape précédente.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+On commence par écrire la logique de l'algorithme sans se préoccuper du choix de la fonction de hachage. Pour cela on écrit les fonctions de hachage suivantes:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+int hachage (string s){
+  return 0;
+}
+
+int nouveauHach (int ancientHach, string s, int ancientDebut, int nouvelleFin){
+  return 0;
+}
+</code></pre>
+<ol><li>Ecrire une fonction <code>matchPosition</code> qui prend en entrée une chaîne de caractère <code>motif</code>, un entier <code>hachMotif</code> qui est le hach de <code>motif</code>, une chaîne de caractère <code>s</code>, un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et un entier <code>hachCandidat</code> qui est le hach de la sous-chaîne de <code>s</code> de la même longueur que <code>motif</code> démarrant à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.
+</li>
+<li>Ecrire une fonction <code>rabinKarp</code> qui prend en entrée une chaîne de caractères <code>motif</code>, une chaîne de caractères <code>s</code> et qui affiche à l'écran toutes les positions de la chaîne <code>s</code> à laquelle le motif apparaît, à l'aide de l'algorithme de Rabin-Karp. Attention à bien penser à recalculer le hache lorsque cela est nécessaire, même si avec la fonction courante le calcul est inutile.</li></ol>
+On souhaite travailler sur la fonction de hachage: Avec la fonction renvoyant toujours <code>0</code>, l'algorithme fonctionne, mais à aucun moment il ne détecte des haches différents. Pour coder la fonction de hachage, on va s'appuyer sur le fait que les caractères en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> sont aussi des entiers, et on va donc faire des opérations avec.
+<ol><li>La première fonction de hachage que l'on va considérer est la fonction consistant à faire la somme de tous les caractères d'une chaîne de caractères.
+<ol><li>Remplir la fonction <code>hachage</code> de manière à calculer le hach d'une chaîne de caractères.</li>
+<li>Remplir la fonction <code>nouveahHach</code> de manière à recalculer le hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i+1,\ldots ,j]">s[i+1,\ldots ,j]</span> à partir du hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i,\ldots ,j-1]">s[i,\ldots ,j-1]</span>, de <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>. Attention à le recalculer de manière efficace, et donc à ne pas simplement utiliser la fonction <code>hachage</code>.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li></ol></li>
+<li>La seconde fonction de hachage consiste à représenter chacun des caractères comme un chiffre en base <span
+class="katex-math"
+data-display="inline"
+data-tex="256">256</span> ( le nombre de symboles que l'on peut encoder dans un <code>char</code>), et à prendre l'ensemble modulo une constante, que l'on fixera à <span
+class="katex-math"
+data-display="inline"
+data-tex="17">17</span>.
+<ol><li>Remplir la fonction <code>hachage</code> de manière à calculer le hach d'une chaîne de caractères.</li>
+<li>Remplir la fonction <code>nouveauHach</code> de manière à recalculer le hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i+1,\ldots ,j]">s[i+1,\ldots ,j]</span> à partir du hach de la chaîne <span
+class="katex-math"
+data-display="inline"
+data-tex="s[i,\ldots ,j-1]">s[i,\ldots ,j-1]</span>, de <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et de <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>. Attention à le recalculer de manière efficace, et donc à ne pas simplement utiliser la fonction <code>hachage</code>.</li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li></ol></li></ol>
+On termine cette exercice par quelques questions concernant la complexité pratique de cet algorithme
+<ol><li>Quelle est la complexité de cet algorithme?</li>
+<li>Cet algorithme est-il plus ou moins rapide que l'algorithme naïf en pratique?</li>
+<li>On a considéré l'algorithme avec deux fonctions de hach différentes, qu'est-ce qui fait qu'une fonction de hach est meilleure qu'une autre en pratique?</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004M-2f"><header><h1><span
+class="taxon">Exercice. </span>Algorithme de Knuth-Morris-Pratt <a
+class="slug"
+href="/cours-polytech-peip2-algo/004M">[004M]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span>, <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/violettechateau">Violette Chateau</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Principe</strong>: L'algorithme de Knuth-Morris-Pratt améliore l'algorithme naïf de la recherche de sous-chaînes en utilisant une idée simple. Si l'on a trouvé une correspondance entre les deux premières lettres du motif et une position, mais que la troisième lettre du motif ne correspond pas, et que par ailleurs les deux premières lettres sont différentes, alors plutôt que de décaler de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>, l'on décale directement de <span
+class="katex-math"
+data-display="inline"
+data-tex="2">2</span>. En effet, on sait déjà que la position suivante ne va pas contenir le motif, puisque sa première lettre est la deuxième lettre du motif, qui est différente de la première lettre. L'idée de cet algorithme est de généraliser cette observation, et de toujours décaler le motif au maximum lorsqu'on trouve des morceaux de correspondance. Pour cela, on commence par faire une analyse sur le motif, avant de rechercher les sous-chaînes, pour savoir de combien décaler en fonction de la taille du match. Pour cela on utilise une notion de plus grand préfixe-suffixe. On dit qu'un mot <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span> est un préfixe-suffixe d'un autre mot <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span>, s'il est à la fois un préfixe et un suffixe, c'est à dire que <span
+class="katex-math"
+data-display="inline"
+data-tex="m">m</span> commence et termine par <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span>.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Construire une fonction <code>prefixeSuffixe</code> qui prend en entrée une chaîne de caractères <code>motif</code>, et un tableau d'entiers <code>prefixe</code> de même longueur que la chaîne de caractères, et qui remplit le tableau avec, en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> la longueur du plus long préfixe-suffixe du préfixe de <code>motif</code> de longueur <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.</li>
+<li>Ecrire une fonction <code>matchPositionPrefixe</code> qui prend en entrée deux chaînes de caractères <code>motif</code> et <code>texte</code> et un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et qui renvoie la longueur du plus grand préfixe de <code>motif</code> qui matche avec <code>texte</code> à partir de la position <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span>.</li>
+<li>Ecrire une fonction <code>kmp</code> qui prend en entrée deux chaînes de caractères <code>motif</code> et <code>texte</code> et effectue l'algorithme de Knuth-Morris-Pratt. Pour cela, on commencera par remplir un tableau <code>prefixe</code> grâce à la fonction <code>prefixeSuffixe</code>, pour connaître la longueur du plus grand préfixe-suffixe associé à tous les matchs potentiels du motif. On appellera la fonction <code>matchPositionPrefixe</code>, et on fera les choses suivantes en fonction du résultat.
+<ul><li>Si le résultat est <span
+class="katex-math"
+data-display="inline"
+data-tex="0">0</span>, cela signifie que les deux premières lettres ne coincident pas, on décalera donc le motif de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span>.</li>
+<li>Si le résultat est la longueur du motif, cela signifie que l'on a eu un match complet, et on affichera ce match, puis on décalera le motif, comme indiqué au point suivant.</li>
+<li>Si le résultat <span
+class="katex-math"
+data-display="inline"
+data-tex="\ell ">\ell </span> est de longueur non-nul, on a eu un match partiel, et on souhaite donc décaler le motif. Idéalement on vooudrait décaler le motif de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell ">1+\ell </span>, pour directement continuer de chercher des matchs dans la fin du texte. Cependent, on risque de sauter des matchs si l'on fait cela, car il est possible qu'un match débute entre la position courante et la position décalée de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell ">1+\ell </span>. Pour y remédier, on décale seulement de <span
+class="katex-math"
+data-display="inline"
+data-tex="1+\ell -p">1+\ell -p</span> où <span
+class="katex-math"
+data-display="inline"
+data-tex="p">p</span> est la longueur du plus grand préfixe-suffixe du préfixe du motif qui a eu un match. Cette valeur se trouve en position <span
+class="katex-math"
+data-display="inline"
+data-tex="\ell ">\ell </span> dans le tableau <code>prefixe</code>.</li></ul></li>
+<li>Télécharger les fichiers de test suivants dans le répertoire de travail.
+  <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacia6jwfkpr5wtvs2ni6kqhsqsekjetwy7qzndc5gdras4ruz426l7lym5fithjjvj3hvldd7s25n5bjg4mvttfuk43jcmkzwcvt6x32kb.txt">fichier1</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibav2r4ybvcn47ujsmyy4it6whqsvoflrm5ojdkpf5vjwrojyjwqglir3tagnnhhhimuvks3ypd4il2rjmvi755yxgqcz2mgbe2m3o5n.txt">fichier2</a></span></li>
+    <li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/bafkyrzacibpo542q25rswsm5mcvruiwfvnhwvbqtx4hb2him6bdibwb7ct4vn7nmgu3g2fe47swob5fmikyf2ofdt2smv2gxfvnok3ustfspyv7k.txt">fichier3</a></span></li></ul>
+A l'aide de la <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/004K">fonction de lecture dans un fichier</a></span>, rechercher toutes les occurrences du mot "algorithme" dans chacun de ces fichiers.</li>
+<li>La fonction précédente peut encore être améliorée: Dans le cas d'un match partiel avec la version actuelle, on revient au début du plus grand préfixe-suffixe, car on sait que l'on a eu un début de match à cet endroit, mais on teste à nouveau les premiers caractères, dont on sait qu'ils matchent. Pour éviter cela, écrire une amélioration où l'on maintient deux curseurs indépendants, l'un pour le texte et l'autre pour le motif.</li></ol></p></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fSeance-TP1-2f"><header><h1><span
+class="taxon"></span>TP 1 : Tri par sélection et tri par insertion <a
+class="slug"
+href="/cours-polytech-peip2-algo/Seance-TP1">[Seance-TP1]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><strong>Objectif:</strong> Le but de ce TP est d'implémenter quelques algorithmes de tri itératifs classiques sur les tableaux, en particulier le tri par sélection et le tri par insertion. Cela permettra de faire une comparaison théorique de complexité entre ces deux algorithmes, et de mesurer la différence en pratique, sur des problèmes de tri concrets.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">On commence par quelques rappels concernant le langage <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img></p><section
+class="block hide-metadata"
+data-taxon="Rappel"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2fRappel-2f"><header><h1><span
+class="taxon">Rappel. </span>Anatomie d'un fichier C++ <a
+class="slug"
+href="/cours-polytech-peip2-algo/Rappel">[Rappel]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour programmer en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, vous pouvez utiliser l'environnement de développement en ligne <span
+class="link external"><a
+href="https://www.mycompiler.io/new/cpp">mycompiler</a></span>.  Pour écrire un fichier <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, on partira toujours de la base suivante
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+#include &lt;iostream&gt;
+using namespace std;
+
+// la définition des fonction se trouve ici
+
+int main (){
+  // le code dans la fonction main est celui
+  // qui sera exécuté par le programme.
+  return 0;
+}
+</code></pre></p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><header><h1><span
+class="taxon">Exercice. </span>Compiler votre premier programme <a
+class="slug"
+href="/cours-polytech-peip2-algo/007T">[007T]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 17, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Compiler et exécuter un programme qui affiche <code>Hello, World!</code> à l'écran.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><header><h1><span
+class="taxon"></span>Remplir un tableau avec des valeurs aléatoires <a
+class="slug"
+href="/cours-polytech-peip2-algo/0044">[0044]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour remplir un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> avec des valeurs générées aléatoirement, on utilisera le code suivant. Notez que pour utiliser ce code, il faut recopier la ligne <code>#include&lt;cstdlib&gt;</code> dans la partie entête de vôtre fichier.
+
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;cstdlib&gt;
+
+void generateur_tableau (int n, int tab[]){
+  for (int i = 0; i &lt; n; i++){
+    tab[i] = rand();
+  }
+ }</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><header><h1><span
+class="taxon"></span>Calculer le temps mis pour exécuter une fonction <a
+class="slug"
+href="/cours-polytech-peip2-algo/0045">[0045]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">
+Pour mesurer le temps mis par une fonction, on commencera par ajouter les lignes suivantes à l'entête du fichier
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">#include &lt;chrono&gt;
+using namespace std::chrono;</code></pre>
+Puis, pour mesurer le temps pris par la fonction <code>f</code> sur une entrée <code>x</code>, on écrira:
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">auto start = high_resolution_clock::now();
+f(x);
+auto stop = high_resolution_clock::now();
+auto duree = duration_cast&lt;microseconds&gt;(stop - start);
+cout &lt;&lt; "la fonction f a pris " &lt;&lt; duree.count() &lt;&lt; " ms";</code></pre></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><header><h1><span
+class="taxon"></span>Longueur d'une chaîne de caractères <a
+class="slug"
+href="/cours-polytech-peip2-algo/004L">[004L]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 15, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">On rappelle que pour une chaîne de caractères <code>s</code>, on peut accéder à sa longueur en appelant la méthode <code>s.length()</code>.</p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0033-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0033">[0033]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri par sélection</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0034-2f"><header><h1><span
+class="taxon"></span>Le principe du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0034">[0034]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_par_s%C3%A9lection">tri par sélection</a></span> est certainement l'algorithme de tri le plus intuitif. On trie le tableau en d'abord le plus petit élément dans la première case, puis le deuxième plus petit dans la deuxième case, puis le troisième plus petit dans la troisième case etc. Concrètement, à l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, on aura déjà rangé par ordre croissant tous les <span
+class="katex-math"
+data-display="inline"
+data-tex="i-1">i-1</span> plus petits éléments du tableau dans les <span
+class="katex-math"
+data-display="inline"
+data-tex="i-1">i-1</span> premières cases du tableau. On va alors parcourir toutes les cases restantes dans le tableau, pour trouver l'indice du minimum des cases restante, et échanger la valeur de la case <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> courante avec la valeur de la case contenant le minimum. A la fin de l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, on aura ainsi placé le <span
+class="katex-math"
+data-display="inline"
+data-tex="i^{\textnormal {ème}}">i^{\textnormal {ème}}</span> plus petit élément dans la case <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0035-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0035">[0035]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une animation pour aider à comprendre le tri par sélection, sur un
+exemple concret:
+<figure>
+<img
+src="/cours-polytech-peip2-algo/bafkyrzacicscpa6zvt37ejjxs363pa7bne4a2m3ihp2l3p5wua5tlus5rctsgj23kubrvqtrr42vn3bo7zvdxlcpec7burofjgqqtg5bfwgexlem.gif"
+loading="lazy"></img>
+<figcaption>Tri par sélection d'un tableau contenant les nombres de 0 à 9 (source: Wikipedia)</figcaption>
+</figure>
+Vous pouvez aussi <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=selection-sort">cliquer ici</a></span> pour faire vos propres essais et générer vos propres animations à l'aide du site internet <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0031-2f"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0037-2f"><header><h1><span
+class="taxon">Exercice. </span>Echange de deux cases dans un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0037">[0037]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction qui prend en argument un tableau d'entiers, et deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> tout deux strictement inférieurs à la taille du tableau, et qui échange le contenu des positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> dans le tableau.</li>
+<li>Evaluer la complexité de cette fonction.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0038-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0038">[0038]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>triselection</code> prenant en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau d'entier de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et effectuant le tri par sélection de ce tableau.</li>
+<li>Evaluer la complexité de cette fonction, en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par la fonction de tri, en fonction de la taille du tableau en entrée sur une courbe.</li>
+<li>Tracer la courbe et la comparer avec la complexité théorique attendue. Pour tracer la courbe, vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>.</li></ol></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0039-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par insertion <a
+class="slug"
+href="/cours-polytech-peip2-algo/0039">[0039]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri par insertion</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003A-2f"><header><h1><span
+class="taxon"></span>Le principe du tri par insertion <a
+class="slug"
+href="/cours-polytech-peip2-algo/003A">[003A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_par_insertion">tri par insertion</a></span> consistant à trier d'abord les deux premières cases du tableau, puis à trier les 3 premières cases en insérant la 3e à la bonne place, puis la 4e en l'insérant à la bonne place, etc. Concrètement avant l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, on aura trié les <span
+class="katex-math"
+data-display="inline"
+data-tex="i-1">i-1</span> premières cases du tableau. On va alors regarder la case en position <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et comparer son contenu avec toutes les cases des positions <span
+class="katex-math"
+data-display="inline"
+data-tex="0,...,i-1">0,...,i-1</span>, jusqu'à trouver la position <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> à laquelle cette case doit être insérée, pour que le tableau soit trié. Finalement, on va insérer une la valeur de la case <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> en position <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span>, et pour se faire, il faudra aussi décaler toutes les valeurs dans les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k,...,i-1">k,...,i-1</span> de <span
+class="katex-math"
+data-display="inline"
+data-tex="1">1</span> vers la droite. Cela termine l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, à l'issue de laquelle on aura effectivement trié les <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> premières cases du tableau.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003B-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri par insertion <a
+class="slug"
+href="/cours-polytech-peip2-algo/003B">[003B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une animation pour aider à comprendre le tri par insertion, sur un
+exemple concret:
+<figure>
+<img
+src="/cours-polytech-peip2-algo/bafkyrzacibqzj7mdrwu4xc6q5ikwxnma7kry2hiynuor54upixroa6tud3f23mmgciux2plo62x4t2vlyfps7dqbx3lhkzlkbamrfoy675z6yvzc.gif"
+loading="lazy"></img>
+<figcaption>Tri par insertion d'un tableau contenant les nombres de 1 à 8 (source: Wikipedia)</figcaption>
+</figure>
+Vous pouvez aussi <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=insertion-sort">cliquer ici</a></span> pour faire vos propres essais et générer vos propres animations à l'aide du site internet <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003C-2f"><header><h1><span
+class="taxon">Exercice. </span>Insertion dans un tableau trié <a
+class="slug"
+href="/cours-polytech-peip2-algo/003C">[003C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>inserer</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span>, un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="&gt; k">&gt; k</span> dont les <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> premières entrées sont triées, et qui insère le contenu de la position <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> à la bonne place, de manière à ce qu'ensuite les <span
+class="katex-math"
+data-display="inline"
+data-tex="k+1">k+1</span> prmières entrées du tableau soient triées</li>
+<li>Evaluer la complexité de cette fonction.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003D-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri par insertion <a
+class="slug"
+href="/cours-polytech-peip2-algo/003D">[003D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>triInsertion</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui effectue le tri par insertion sur ce tableau.</li>
+<li>Evaluer la complexité de cet algorithme en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par la fonction de tri, en fonction de la taille du tableau en entrée sur une courbe.</li>
+<li>Tracer la courbe et la comparer avec la complexité théorique attendue. Pour tracer la courbe, vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>.</li></ol></p></div></section></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0040-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri a bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0040">[0040]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri à bulles</p><section
+class="block hide-metadata"
+data-taxon="Meme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0071-2f"><header><h1><span
+class="taxon">Meme. </span>Le tri à bulles n'est pas une bonne méthode <a
+class="slug"
+href="/cours-polytech-peip2-algo/0071">[0071]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 29, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><span
+class="link external"><a
+href="https://www.youtube.com/shorts/eNNQU0Ys404">D'après Obama</a></span></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0041-2f"><header><h1><span
+class="taxon"></span>Le principe du tri à bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0041">[0041]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles">tri à bulles</a></span> consiste à parcourir le tableau en faisant "remonter" les valeur les plus grandes du tableau au fur et à mesure. A chaque étape du parcours, on compare la case courante à la case suivante, et si la case courante est plus grande que la case suivante, on échange les deux, puis on passe à la case suivante et on recommence l'opération. On peut se convaincre qu'après un parcours complet du tableau, la plus grande valeur se trouvera toujours en dernière position. On effectue ensuite autant de parcours que nécessaire pour que le tableau soit trié.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0042-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0042">[0042]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une animation pour aider à comprendre le tri à bulles, sur un
+exemple concret:
+<figure>
+<img
+src="/cours-polytech-peip2-algo/bafkyrzaciageh2pvluseiy3a2npinm4wuxequsbubvdjif4vfffl3tdbddjizxmj3wjrmqw3n3st6yn4zw4qchno7fnpyhl7n4zvwog6z3nfli2f.gif"
+loading="lazy"></img>
+<figcaption>Tri à bulles d'un tableau contenant les nombres de 0 à 9 (source: Wikipedia)</figcaption>
+</figure>
+Vous pouvez aussi <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=bubble-sort">cliquer ici</a></span> pour faire vos propres essais et générer vos propres animations à l'aide du site internet <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0043-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri à bulles <a
+class="slug"
+href="/cours-polytech-peip2-algo/0043">[0043]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 12, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>triBulles1</code> qui prend en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui effectue le tri à bulles, en parcourant le tableau entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> fois.</li>
+<li>Améliorer l'algorithme précédent, et écrire une fonction <code>triBulles2</code>: Après la <span
+class="katex-math"
+data-display="inline"
+data-tex="k^e">k^e</span> itération, les <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> plus grands éléments de ce tableau sont à la bonne position, on peut donc arrêter le parcours à la position <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span></li>
+<li>Ecrire une dernière amélioration <code>triBulles3</code> qui s'arrête dès que l'on fait un parcours qui ne fait aucun échange, même si l'on n'a pas fait <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> itérations.</li>
+<li>Evaluer la complexité de ces 3 algorithmes en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier avec chacunes des 3 fonctions et et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par les fonctions <code>triBulles1</code>, <code>triBulles2</code> et <code>triBulles3</code> en fonction de la taille des tableaux en entrée sur une courbe.</li>
+<li>Tracer les courbe et les comparer avec la complexité théorique attendue. Pour tracer les courbes, vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>.</li></ol></p></div></section></div></section></div></section></div></section></footer></article><nav
+id="toc"><div
+class="block"><h1>Table of Contents</h1><ul
+class="block"><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/007T"
+title="Compiler votre premier programme[007T]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007T-2f"><span
+class="taxon">Exercice <span
+class="section-number"></span></span>Compiler votre premier programme</span></li><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/0044"
+title="Remplir un tableau avec des valeurs aléatoires[0044]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0044-2f"><span
+class="taxon"><span
+class="section-number"></span></span>Remplir un tableau avec des valeurs aléatoires</span></li><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/0045"
+title="Calculer le temps mis pour exécuter une fonction[0045]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0045-2f"><span
+class="taxon"><span
+class="section-number"></span></span>Calculer le temps mis pour exécuter une fonction</span></li><li
+class="numbered"><a
+class="bullet"
+href="/cours-polytech-peip2-algo/004L"
+title="Longueur d'une chaîne de caractères[004L]">■</a><span
+class="link local"
+data-target="#id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f004L-2f"><span
+class="taxon"><span
+class="section-number"></span></span>Longueur d'une chaîne de caractères</span></li></ul></div></nav></main></div></body></html>

@@ -1,7 +1,263 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/000E/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Les types de données de base"><meta
+property="og:description"
+content="Les types de données de base de que nous allons utiliser sont les booléens bool (qui ne peuvent prendre que 2 valeurs, true et false), les entiers int, et les…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Les types de données de base de que nous allons utiliser sont les booléens bool (qui ne peuvent prendre que 2 valeurs, true et false), les entiers int, et les…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Les types de données de base</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon"></span>Les types de données de base <a
+class="slug"
+href="/cours-polytech-peip2-algo/000E">[000E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les types de données de base de <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> que nous allons utiliser sont les booléens <code>bool</code> (qui ne peuvent prendre que 2 valeurs, <code>true</code> et <code>false</code>), les entiers <code>int</code>, et les caractères <code>char</code> (comme par exemple <code>'a'</code>, <code>'*'</code>, <code>'5'</code>...). Pour les besoins de ce cours, nous allons ignorer les limitations liées aux dépassement arithémtiques, et, sauf mention explicite du contraire, nous considérerons que les valeurs de type <code>int</code> peuvent être n'importe quel nombre entier. Nous ignorerons également que les caractères sont aussi des entiers, et considéreront donc par exemple qu'additionner deux caractères n'a pas de sens.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Il existe en réalité beaucoup de types de données de base en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, en particulier les nombres flottants, permettant de représenter des nombres décimaux, mais ils ne nous seront pas utiles dans ce cours.</p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000D-2f"><header><h1><span
+class="taxon"></span>Les types de données <a
+class="slug"
+href="/cours-polytech-peip2-algo/000D">[000D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Selon le proverbe, il ne faut pas mélanger les torchons et les serviettes. Ce sont là des types de données. Ils servent à se rappeler de quelle nature est l'objet qu'une variable doit représenter, afin d'éviter de faire des opérations n'ayant pas de sens, comme additionner une chaîne de caractères avec un nombre.</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000E-2f"><header><h1><span
+class="taxon"></span>Les types de données de base <a
+class="slug"
+href="/cours-polytech-peip2-algo/000E">[000E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les types de données de base de <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img> que nous allons utiliser sont les booléens <code>bool</code> (qui ne peuvent prendre que 2 valeurs, <code>true</code> et <code>false</code>), les entiers <code>int</code>, et les caractères <code>char</code> (comme par exemple <code>'a'</code>, <code>'*'</code>, <code>'5'</code>...). Pour les besoins de ce cours, nous allons ignorer les limitations liées aux dépassement arithémtiques, et, sauf mention explicite du contraire, nous considérerons que les valeurs de type <code>int</code> peuvent être n'importe quel nombre entier. Nous ignorerons également que les caractères sont aussi des entiers, et considéreront donc par exemple qu'additionner deux caractères n'a pas de sens.</p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Il existe en réalité beaucoup de types de données de base en <img
+src="/cours-polytech-peip2-algo/9fd1e57f01dc7c94ca6f284db6e1aabb.svg"
+loading="lazy"></img>, en particulier les nombres flottants, permettant de représenter des nombres décimaux, mais ils ne nous seront pas utiles dans ce cours.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000F-2f"><header><h1><span
+class="taxon"></span>Les types de données composés <a
+class="slug"
+href="/cours-polytech-peip2-algo/000F">[000F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Aux types de données de base s'ajoutent d'autres types de données composés, que l'on construit à partir de ces types primitifs <ul><li><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/001U">Les tableaux</a></span></li>
+<li>Les listes <mark>TODO</mark></li>
+<li>Les arbres <mark>TODO</mark></li>
+<li>Les chaînes de caractères <mark>TODO</mark></li></ul></p></div></section><p
+xmlns:html="http://www.w3.org/1999/xhtml">Notons l'absence de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/003U">pointeurs</a></span>: On y fera quelques mentions, mais ce n'est pas le point central de ce cours. Les types de données composés présentés ci-dessus sont secrètement des pointeurs: une valeur de ce type est une adresse mémoire contenant les données prescrites.</p></div></section></div></section><section
+class="block"><header><h1><span
+class="taxon"></span>Backlinks </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f000I-2f"><header><h1><span
+class="taxon"></span>Valeurs de base et comparaison <a
+class="slug"
+href="/cours-polytech-peip2-algo/000I">[000I]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 7, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les valeurs de base sont les valeurs d'un <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/000E">type de base</a></span>. Les trois principaux moyens d'obtenir une valeur de base sont les suivant:
+<ul><li>Un litéral, qui peut être: <ol><li><code>true</code> ou <code>false</code> de type <code>bool</code></li>
+<li>un entier <code>1</code>, <code>2</code>, <code>3</code>,... de type <code>int</code></li>
+<li>un caractère <code>'A'</code>, <code>'*'</code>, <code>'b'</code>,... de type <code>char</code></li></ol></li>
+<li>Une variable, dont le type a été déclaré</li>
+<li>Un appel de fonction</li></ul></p><p
+xmlns:html="http://www.w3.org/1999/xhtml">Pour comparer des valeurs de base, l'on utilise l'opérateur <code>==</code>, qui renvoie le booléen <code>true</code> si les deux valeurs sont égales, et <code>false</code> si les deux valeurs sont différentes. Ceci est illustré ci-dessous
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">int x = 5;
+x == 5 // cette comparaison est vraie</code></pre>
+
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">int x = 6;
+x == 5 // cette comparaison est fausse</code></pre></p><section
+class="block hide-metadata"
+data-taxon="Remarque"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f001Z-2f"><header><h1><span
+class="taxon">Remarque. </span>Affectation et comparaison <a
+class="slug"
+href="/cours-polytech-peip2-algo/001Z">[001Z]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Attention à ne pas comfondre les opérateurs d'affectation <code>=</code> et de comparaison <code>==</code>!</p></div></section></div></section></div></section></footer></article></main></div></body></html>

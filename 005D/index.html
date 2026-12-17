@@ -1,7 +1,352 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/005D/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="La suite Q"><meta
+property="og:description"
+content="La suite Q est définie par récurrence de la manière suivante: \begin {cases} Q(1) &amp;= 1 \\ Q(2) &amp;= 1 \\ Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2)) \end {cases}…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="La suite Q est définie par récurrence de la manière suivante: \begin {cases} Q(1) &amp;= 1 \\ Q(2) &amp;= 1 \\ Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2)) \end {cases}…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>La suite Q</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005D">[005D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}">
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterQ</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li>
+<li>Proposer et implémenter une amélioration permettant de calculer la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> de manière plus rapide.</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice (bonus)"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0057-2f"><header><h1><span
+class="taxon">Exercice (bonus). </span>Calcul des suites de Hofstadter <a
+class="slug"
+href="/cours-polytech-peip2-algo/0057">[0057]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter les <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Suite_de_Hofstadter">suites de Hofstadter</a></span>, des suites d'entiers définies par des relations de récurrence élaborées.</p><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005A-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005A">[005A]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+G(0) &amp;= 0 \\
+G(n) &amp;= n - G(G(n-1))
+\end {cases}">
+\begin {cases}
+G(0) &amp;= 0 \\
+G(n) &amp;= n - G(G(n-1))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterG</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="G">G</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0058-2f"><header><h1><span
+class="taxon">Exercice. </span>Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/0058">[0058]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span> sont deux suites définies ensemble, par les formules suivantes
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+M(0) &amp;= 0 \\
+M(n) &amp;= n - F(M(n-1))
+\end {cases}
+\qquad 
+\begin {cases}
+F(0) &amp;= 1 \\
+F(n) &amp;= n - M(F(n-1))
+\end {cases}
+">
+\begin {cases}
+M(0) &amp;= 0 \\
+M(n) &amp;= n - F(M(n-1))
+\end {cases}
+\qquad 
+\begin {cases}
+F(0) &amp;= 1 \\
+F(n) &amp;= n - M(F(n-1))
+\end {cases}
+</span>
+Pour calculer ces suites, on utilisera donc deux fonctions <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0059">mutuellement récursives</a></span>!
+<ol><li>Implémenter des fonctions <code>hofstadterM</code> et <code>hofstadterF</code> permettant de cacluler la valeur des suites <span
+class="katex-math"
+data-display="inline"
+data-tex="M">M</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="F">F</span>.</li>
+<li>Afficher les premiers éléments de chaque suite.</li>
+<li>Mesurer expérimentalement le temps pris par ces fonctions lorsque les entrées deviennent grandes. </li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005B-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005B">[005B]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+H(0) &amp;= 0 \\
+H(n) &amp;= n - H(H(H(n-1)))
+\end {cases}">
+\begin {cases}
+H(0) &amp;= 0 \\
+H(n) &amp;= n - H(H(H(n-1)))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterH</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="H">H</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005C-2f"><header><h1><span
+class="taxon">Exercice. </span>Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005C">[005C]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Les suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span> sont deux suites définies ensembles, par les formules suivantes
+<img
+src="/cours-polytech-peip2-algo/a6deec03e4daf4c2a53a914fb3966e53.svg"
+loading="lazy"></img>
+Pour calculer ces suites, on utilisera donc deux fonctions <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0059">mutuellement récursives</a></span>!
+<ol><li>Implémenter des fonctions <code>hofstadterR</code> et <code>hofstadterS</code> permettant de cacluler la valeur des suites <span
+class="katex-math"
+data-display="inline"
+data-tex="R">R</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="S">S</span>.</li>
+<li>Afficher les premiers éléments de chaque suite.</li>
+<li>Mesurer expérimentalement le temps pris par ces fonctions lorsque les entrées deviennent grandes. </li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f005D-2f"><header><h1><span
+class="taxon">Exercice. </span>La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> <a
+class="slug"
+href="/cours-polytech-peip2-algo/005D">[005D]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 21, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">La suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> est définie par récurrence de la manière suivante:
+<span
+class="katex-math"
+data-display="block"
+data-tex="
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}">
+\begin {cases}
+Q(1) &amp;= 1 \\
+Q(2) &amp;= 1 \\
+Q(n) &amp;= Q(n-Q(n-1)) + Q(n-Q(n-2))
+\end {cases}</span>
+<ol><li>Implémenter la fonction <code>hofstadterQ</code> permettant de calculer la valeur de la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span>.</li>
+<li>Afficher les premiers éléments de la suite.</li>
+<li>Mesurer expérimentalement le temps pris par cette fonction lorsque les entrées deviennent grandes.</li>
+<li>Proposer et implémenter une amélioration permettant de calculer la suite <span
+class="katex-math"
+data-display="inline"
+data-tex="Q">Q</span> de manière plus rapide.</li></ol></p></div></section></div></section></div></section></footer></article></main></div></body></html>

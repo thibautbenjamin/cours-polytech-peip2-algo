@@ -1,7 +1,659 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta http-equiv="refresh" content="0;url=/cours-polytech-peip2-algo/0031/index.xml" />
-    <meta charset="utf-8" />
-  </head>
-</html>
+<html
+lang="fr"><head><meta
+charset="utf-8"><meta
+property="og:title"
+content="Minimum d'un tableau"><meta
+property="og:description"
+content="Ecrire une fonction minimum qui prend en argument un entier n et un tableau de taille n, et qui renvoie le minimum de ce tableau Ecrire une fonction…"><meta
+property="og:image"
+content="http://thibautbenjamin.github.io/cours-polytech-peip2-algo/og-image.png"><meta
+property="og:image:width"
+content="1200"><meta
+property="og:image:height"
+content="630"><meta
+property="og:type"
+content="article"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"><meta
+name="description"
+content="Ecrire une fonction minimum qui prend en argument un entier n et un tableau de taille n, et qui renvoie le minimum de ce tableau Ecrire une fonction…"><link
+rel="icon"
+sizes="any"
+href="/cours-polytech-peip2-algo/favicon.ico"><link
+rel="icon"
+type="image/png"
+sizes="32x32"
+href="/cours-polytech-peip2-algo/favicon-32x32.png"><link
+rel="icon"
+type="image/png"
+sizes="16x16"
+href="/cours-polytech-peip2-algo/favicon-16x16.png"><link
+rel="apple-touch-icon"
+href="/cours-polytech-peip2-algo/apple-touch-icon.png"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-regular.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-300.woff2"><link
+rel="preload"
+as="font"
+type="font/woff2"
+crossorigin="anonymous"
+href="/cours-polytech-peip2-algo/fonts/inria-sans-v14-latin_latin-ext-700.woff2"><script
+type="module">window.manifestHref = '/cours-polytech-peip2-algo/forest.json';</script><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/style.css"><link
+rel="stylesheet"
+href="/cours-polytech-peip2-algo/katex.min.css"><script
+src="/cours-polytech-peip2-algo/katex.min.js"
+defer></script><script
+type="module"
+src="/cours-polytech-peip2-algo/min.js"></script><title>Minimum d'un tableau</title></head><body><div
+id="main-wrapper"><header
+class="header"><nav
+id="home-link"
+class="nav"><div
+class="logo"><a
+href="/cours-polytech-peip2-algo/index"
+title="home"
+data-hx-target="#main-wrapper"
+data-hx-swap="morph:innerHTML show:window:top">« Home</a></div></nav></header><main
+id="grid-wrapper"><article><section
+class="block"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><footer><section
+class="block"><header><h1><span
+class="taxon"></span>Context </h1><div
+class="metadata"><ul></ul></div></header><div
+class="mainmatter"><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007F-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par sélection récursif <a
+class="slug"
+href="/cours-polytech-peip2-algo/007F">[007F]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 30, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est de donner une version récursive du <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0033">tri par sélection</a></span></p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007G-2f"><header><h1><span
+class="taxon"></span>Principe récursif du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/007G">[007G]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 30, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le principe récursif à suivre pour écrire le tri par sélection est le suivant: Pour trier un tableau à <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> éléments, il suffit de placer le plus petit élément en première position, puis de trier le tableau à <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> éléments restants, constitué de tous les éléments sauf le plus petit.</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0031-2f"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0037-2f"><header><h1><span
+class="taxon">Exercice. </span>Echange de deux cases dans un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0037">[0037]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction qui prend en argument un tableau d'entiers, et deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> tout deux strictement inférieurs à la taille du tableau, et qui échange le contenu des positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> dans le tableau.</li>
+<li>Evaluer la complexité de cette fonction.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f007H-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri par sélection récursif <a
+class="slug"
+href="/cours-polytech-peip2-algo/007H">[007H]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">October 30, 2026</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction récursive <code>triselection</code> prenant en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau d'entier de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et effectuant le tri par sélection de ce tableau de manière récursive.</li>
+<li>Evaluer la complexité de cette fonction, en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>Comparer cette comlpexité avec celle de <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0038">la version itérative</a></span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par la fonction de tri, en fonction de la taille du tableau en entrée sur une courbe.</li>
+<li>Comparer la courbe obtenue avec la complexité théorique attendue.</li></ol></p></div></section></div></section><section
+class="block"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0033-2f"><header><h1><span
+class="taxon">Exercice. </span>Tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0033">[0033]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cet exercice est d'implémenter le tri par sélection</p><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0034-2f"><header><h1><span
+class="taxon"></span>Le principe du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0034">[0034]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Le <span
+class="link external"><a
+href="https://fr.wikipedia.org/wiki/Tri_par_s%C3%A9lection">tri par sélection</a></span> est certainement l'algorithme de tri le plus intuitif. On trie le tableau en d'abord le plus petit élément dans la première case, puis le deuxième plus petit dans la deuxième case, puis le troisième plus petit dans la troisième case etc. Concrètement, à l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, on aura déjà rangé par ordre croissant tous les <span
+class="katex-math"
+data-display="inline"
+data-tex="i-1">i-1</span> plus petits éléments du tableau dans les <span
+class="katex-math"
+data-display="inline"
+data-tex="i-1">i-1</span> premières cases du tableau. On va alors parcourir toutes les cases restantes dans le tableau, pour trouver l'indice du minimum des cases restante, et échanger la valeur de la case <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> courante avec la valeur de la case contenant le minimum. A la fin de l'étape <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>, on aura ainsi placé le <span
+class="katex-math"
+data-display="inline"
+data-tex="i^{\textnormal {ème}}">i^{\textnormal {ème}}</span> plus petit élément dans la case <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span>.</p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0035-2f"><header><h1><span
+class="taxon"></span>Illustrations du tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0035">[0035]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml">Voici une animation pour aider à comprendre le tri par sélection, sur un
+exemple concret:
+<figure>
+<img
+src="/cours-polytech-peip2-algo/bafkyrzacicscpa6zvt37ejjxs363pa7bne4a2m3ihp2l3p5wua5tlus5rctsgj23kubrvqtrr42vn3bo7zvdxlcpec7burofjgqqtg5bfwgexlem.gif"
+loading="lazy"></img>
+<figcaption>Tri par sélection d'un tableau contenant les nombres de 0 à 9 (source: Wikipedia)</figcaption>
+</figure>
+Vous pouvez aussi <span
+class="link external"><a
+href="https://mszula.github.io/visual-sorting/?algorithm=selection-sort">cliquer ici</a></span> pour faire vos propres essais et générer vos propres animations à l'aide du site internet <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0036">sound of sorting</a></span></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0031-2f"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0037-2f"><header><h1><span
+class="taxon">Exercice. </span>Echange de deux cases dans un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0037">[0037]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction qui prend en argument un tableau d'entiers, et deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> tout deux strictement inférieurs à la taille du tableau, et qui échange le contenu des positions <span
+class="katex-math"
+data-display="inline"
+data-tex="i">i</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="j">j</span> dans le tableau.</li>
+<li>Evaluer la complexité de cette fonction.</li></ol></p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0038-2f"><header><h1><span
+class="taxon">Exercice. </span>Le tri par sélection <a
+class="slug"
+href="/cours-polytech-peip2-algo/0038">[0038]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>triselection</code> prenant en entrée un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau d'entier de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et effectuant le tri par sélection de ce tableau.</li>
+<li>Evaluer la complexité de cette fonction, en fonction de <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer un tableau puis le trier et afficher les résultat pour vérifier qu'ils sont effectivement triés.</li>
+<li>En utilisant le <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0044">générateur de tableau aléatoires</a></span>, générer des tableaux de différentes tailles, et <span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0045">afficher le temps</a></span> mis par la fonction de tri, en fonction de la taille du tableau en entrée sur une courbe.</li>
+<li>Tracer la courbe et la comparer avec la complexité théorique attendue. Pour tracer la courbe, vous pouvez utiliser <span
+class="link external"><a
+href="https://www.desmos.com/calculator">desmos</a></span>.</li></ol></p></div></section></div></section><section
+class="block"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0029-2f"><header><h1><span
+class="taxon"></span>Algorithmes classiques sur les tableaux <a
+class="slug"
+href="/cours-polytech-peip2-algo/0029">[0029]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter collapsed"><p
+xmlns:html="http://www.w3.org/1999/xhtml">L'objectif de cette section est de se familiariser avec les tableaux, grâce à plusieurs algorithmes classiques sur ces derniers. Beaucoup de ces algorithmes sont donnés en exercices.</p><section
+class="block hide-metadata"
+data-taxon="Algorithme"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0030-2f"><header><h1><span
+class="taxon">Algorithme. </span>Trouver le maximum dans un tableau d'entiers <a
+class="slug"
+href="/cours-polytech-peip2-algo/0030">[0030]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.css"></link>
+        <link
+rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.css"></link>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/autoloader/prism-autoloader.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/normalize-whitespace/prism-normalize-whitespace.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/toolbar/prism-toolbar.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/show-language/prism-show-language.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/match-braces/prism-match-braces.min.js"></script>
+        <script
+src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+        <script>
+                Prism.plugins.NormalizeWhitespace.setDefaults({
+                        "remove-trailing": true,
+                        "remove-indent": true,
+                        "left-trim": true,
+                        "right-trim": true,
+                });</script>
+        <pre><code
+class="language-cpp rainbow-braces line-numbers"
+data-prismjs-copy="Copier"
+data-prismjs-copy-error="Erreur"
+data-prismjs-copy-success="Copié">
+// Entrée : Un entier n &gt; 0 et un tableau d'entier tableau de taille n
+// Sortie : Un entier représentant le maximum contenu dans tableau
+int maximum (int n, int tableau[]){
+  int max = tableau [0];
+  // A la fin de la boucle i, max contient le maximum
+  // de tableau situé entre les indices 0 et i
+  for (int i = 1; i &lt; n; i++ ){
+    if (max &lt; tableau[i]){
+      max = tableau[i];
+    }
+  }
+  return max;
+}
+</code></pre>
+<strong>Complexité</strong>: Pour analyser la complexité de cet algorithme, on compte le nombre de comparaison. A chaque passage dans la boucle, on effectue exactement une comparaison (<code>max &lt; tableau[i]</code>), et on fait <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> passages dans la boucle. Cette fonction fera donc toujours exactement <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span> comparaisons, ce qui donne une complexité en <span
+class="katex-math"
+data-display="inline"
+data-tex="\mathcal {O}(n)">\mathcal {O}(n)</span> (<span
+class="link local"><a
+href="/cours-polytech-peip2-algo/0017">complexité linéaire</a></span>).
+</p></div></section><section
+class="block hide-metadata"
+data-taxon="Exercice"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0031-2f"><header><h1><span
+class="taxon">Exercice. </span>Minimum d'un tableau <a
+class="slug"
+href="/cours-polytech-peip2-algo/0031">[0031]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 1, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><ol><li>Ecrire une fonction <code>minimum</code> qui prend en argument un entier <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> et un tableau de taille <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum de ce tableau</li>
+<li>Ecrire une fonction <code>minimumParmi</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie le minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Ecrire une fonction <code>indiceMinimum</code> qui prend en argument deux entiers <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span> tels que <span
+class="katex-math"
+data-display="inline"
+data-tex="k&lt;n">k&lt;n</span>, et un tableau de taille au moins <span
+class="katex-math"
+data-display="inline"
+data-tex="n">n</span>, et qui renvoie la position à laquelle se situe minimum parmis tous les éléments de ce tableau situé entre les positions <span
+class="katex-math"
+data-display="inline"
+data-tex="k">k</span> et <span
+class="katex-math"
+data-display="inline"
+data-tex="n-1">n-1</span>.</li>
+<li>Donner une estimation de la complexité de chacune de ces fonctions.</li></ol></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f0032-2f"><header><h1><span
+class="taxon"></span>Crible d'Erathostene <a
+class="slug"
+href="/cours-polytech-peip2-algo/0032">[0032]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><mark>TODO</mark></p></div></section><section
+class="block hide-metadata"
+id="id-http-3a-2f-2fthibautbenjamin-2egithub-2eio-2fcours-polytech-peip2-algo-2f003E-2f"><header><h1><span
+class="taxon"></span>Vérifier si un tableau est trié <a
+class="slug"
+href="/cours-polytech-peip2-algo/003E">[003E]</a></h1><div
+class="metadata"><ul><li
+class="meta-item">November 2, 2025</li><li
+class="meta-item"><address
+class="author"><span
+class="link local"><a
+href="/cours-polytech-peip2-algo/thibautbenjamin">Thibaut Benjamin</a></span></address></li></ul></div></header><div
+class="mainmatter"><p
+xmlns:html="http://www.w3.org/1999/xhtml"><mark>TODO</mark></p></div></section></div></section></div></section></footer></article></main></div></body></html>
